@@ -1,0 +1,202 @@
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import { spawn } from "node:child_process";
+import assert from "node:assert/strict";
+import { setTimeout as pause } from "node:timers/promises";
+
+const root = process.cwd();
+const proof = path.join(root, "target", "browser-evidence");
+fs.mkdirSync(proof, { recursive: true });
+const java = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, "bin", "java.exe") : "java";
+const edgePath = process.env.CAREERSHIELD_EDGE_PATH ?? "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
+const app = spawn(java, ["-jar", "target/careershield-ai-0.1.0-SNAPSHOT.jar", "--server.address=127.0.0.1", "--server.port=0"], { windowsHide: true });
+let appLog = "";
+app.stdout.on("data", data => appLog += data);
+app.stderr.on("data", data => appLog += data);
+let edge;
+let profile;
+let browserIdentity;
+let startupError;
+app.on("error", error => { startupError = error; });
+let socket;
+try {
+    async function until(action, label) {
+        for (let attempt = 0; attempt < 160; attempt++) {
+            if (startupError) throw startupError;
+            const result = await action();
+            if (result) return result;
+            await pause(200);
+        }
+        throw new Error("Timed out: " + label);
+    }
+    const port = await until(() => appLog.match(/Tomcat started on port (\d+)/)?.[1], "Spring Boot startup");
+    const origin = "http://127.0.0.1:" + port;
+    profile = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), "careershield-edge-"));
+    edge = spawn(edgePath, ["--headless=new", "--disable-gpu", "--disable-background-networking", "--no-first-run",
+        "--remote-debugging-port=0", "--user-data-dir=" + profile, "about:blank"], { windowsHide: true, stdio: "ignore" });
+    edge.on("error", error => { startupError = error; });
+    browserIdentity = await until(() => {
+        return readBrowserIdentity(profile);
+    }, "Edge DevTools");
+    const pages = await (await fetch(browserIdentity.origin + "/json/list", { signal: AbortSignal.timeout(3000) })).json();
+    socket = await openSocket(pages.find(tab => tab.type === "page").webSocketDebuggerUrl);
+    const pending = new Map(), pageRequests = [];
+    let id = 0;
+    socket.addEventListener("message", ({ data }) => {
+        const message = JSON.parse(data);
+        if (message.method === "Network.requestWillBeSent") pageRequests.push(message.params.request.url);
+        const request = pending.get(message.id);
+        if (request) {
+            pending.delete(message.id);
+            if (message.error) request.reject(new Error(JSON.stringify(message.error)));
+            else request.resolve(message.result);
+        }
+    });
+    function send(method, params) {
+        return new Promise((resolve, reject) => {
+            const commandId = ++id;
+            const timer = setTimeout(() => {
+                pending.delete(commandId);
+                reject(new Error("DevTools command timed out: " + method));
+            }, 5000);
+            pending.set(commandId, {
+                resolve(value) { clearTimeout(timer); resolve(value); },
+                reject(error) { clearTimeout(timer); reject(error); }
+            });
+            socket.send(JSON.stringify({ id: commandId, method, params }));
+        });
+    }
+    async function evalPage(expression) {
+        const answer = await send("Runtime.evaluate", { expression, returnByValue: true });
+        if (answer.exceptionDetails) throw new Error(JSON.stringify(answer.exceptionDetails));
+        return answer.result.value;
+    }
+    async function screenshot(name, fullPage) {
+        await evalPage("window.scrollTo(0, 0)");
+        const viewport = await send("Page.getLayoutMetrics");
+        const clip = fullPage ? { x: 0, y: 0, width: viewport.cssContentSize.width, height: viewport.cssContentSize.height, scale: 1 } : undefined;
+        const shot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: fullPage, clip });
+        fs.writeFileSync(path.join(proof, name), Buffer.from(shot.data, "base64"));
+    }
+    await send("Page.enable");
+    await send("Network.enable");
+    async function setViewport(width, height, mobile) {
+        await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile });
+    }
+    async function simulate(name, source, finding) {
+        await send("Page.navigate", { url: origin + "/" });
+        await until(() => evalPage("document.readyState === 'complete' && !!document.querySelector('[data-demo=" + name + "]') && !document.querySelector('#report')"), "landing for " + name);
+        await evalPage("document.querySelector('[data-demo=" + name + "]').click()");
+        assert.equal(await evalPage("document.querySelector('#source').value"), source);
+        assert.ok(await evalPage("document.querySelector('#messageText').value.length > 0"));
+        await evalPage("document.querySelector('button[type=submit]').click()");
+        await until(() => evalPage("document.readyState === 'complete' && !!document.querySelector('#report')"), "report for " + name);
+        const report = await evalPage("document.querySelector('#report').innerText");
+        assert.ok(report.includes("Unresolved information") && report.includes("Confirmed evidence"));
+        if (finding) assert.ok(report.includes(finding), report);
+        else assert.ok(report.includes("No suspicious indicators"), report);
+        console.log(name + ": " + (finding ?? "no rule indicator") + ", opening and recruiter unresolved");
+    }
+    await setViewport(1440, 1000, false);
+    await simulate("package", "LINKEDIN", "PAY-002");
+    await screenshot("ui-desktop.png", true);
+    await simulate("interview", "EMAIL", null);
+    await simulate("ambiguous", "WHATSAPP", null);
+    await setViewport(360, 800, true);
+    await simulate("fee", "NAUKRI", "PAY-001");
+    const size = await evalPage("({width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth})");
+    assert.deepEqual(size, { width: 360, scroll: 360 });
+    await screenshot("ui-mobile.png", true);
+    assert.ok(pageRequests.every(url => url.startsWith(origin + "/") || url === "about:blank" || url.startsWith("data:image/")), pageRequests.join("\n"));
+    for (const width of [768, 1280]) {
+        await setViewport(width, 900, false);
+        const metrics = await evalPage("({width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth})");
+        assert.equal(metrics.width, metrics.scroll);
+        console.log(width + " px viewport: no horizontal overflow");
+    }
+    const marker = "FICTIONAL_BROWSER_LOG_PROBE";
+    const reply = await fetch(origin + "/api/v1/checks", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messageText: "Share your password: " + marker + " for the interview." }) });
+    assert.equal(reply.status, 200);
+    assert.ok(!(await reply.text()).includes(marker));
+    assert.ok(!appLog.includes(marker));
+    console.log("Headless Edge: 360 px viewport, no horizontal overflow. Page requests stayed local.");
+    console.log("Real HTTP JSON check: 200; fictional sensitive marker absent from response and captured application output.");
+    console.log("Saved target/browser-evidence/ui-desktop.png and ui-mobile.png");
+} finally {
+    socket?.close();
+    try {
+        // Edge can relaunch under a new PID. Close the instance identified by this run's profile.
+        const identity = browserIdentity ?? (profile && readBrowserIdentity(profile));
+        if (identity) {
+            await closeBrowser(identity);
+        } else if (edge?.pid && edge.exitCode === null && edge.signalCode === null) {
+            edge.kill();
+        }
+    } finally {
+        if (app.pid && app.exitCode === null && app.signalCode === null) app.kill();
+        if (profile) {
+            await removeProfile(profile);
+            console.log("Removed the temporary Edge profile.");
+        }
+    }
+}
+
+function readBrowserIdentity(profileDirectory) {
+    const file = path.join(profileDirectory, "DevToolsActivePort");
+    if (!fs.existsSync(file)) return null;
+    const [port, browserPath] = fs.readFileSync(file, "utf8").trim().split(/\r?\n/);
+    if (!/^\d{1,5}$/.test(port) || !/^\/devtools\/browser\/[\w-]+$/.test(browserPath)) return null;
+    return { origin: "http://127.0.0.1:" + port, socketUrl: "ws://127.0.0.1:" + port + browserPath };
+}
+
+async function closeBrowser(identity) {
+    let version;
+    try {
+        const response = await fetch(identity.origin + "/json/version", { signal: AbortSignal.timeout(2000) });
+        version = await response.json();
+    } catch {
+        return; // The owned browser may have exited before cleanup.
+    }
+    if (version.webSocketDebuggerUrl !== identity.socketUrl) {
+        throw new Error("DevTools no longer identifies the temporary test browser.");
+    }
+    const browser = await openSocket(identity.socketUrl);
+    try {
+        const closed = new Promise((resolve, reject) => {
+            const timer = setTimeout(() => reject(new Error("Test browser did not close in time.")), 5000);
+            browser.addEventListener("close", () => { clearTimeout(timer); resolve(); }, { once: true });
+        });
+        browser.send(JSON.stringify({ id: 1, method: "Browser.close" }));
+        await closed;
+    } finally {
+        browser.close();
+    }
+}
+
+async function openSocket(url) {
+    const connection = new WebSocket(url);
+    try {
+        await new Promise((resolve, reject) => {
+            const timer = setTimeout(() => reject(new Error("Timed out connecting to the test browser.")), 3000);
+            connection.addEventListener("open", () => { clearTimeout(timer); resolve(); }, { once: true });
+            connection.addEventListener("error", () => { clearTimeout(timer); reject(new Error("Could not reach the test browser.")); }, { once: true });
+        });
+        return connection;
+    } catch (error) {
+        connection.close();
+        throw error;
+    }
+}
+
+async function removeProfile(profileDirectory) {
+    const temp = fs.realpathSync(os.tmpdir());
+    const resolved = fs.realpathSync(profileDirectory);
+    if (path.dirname(resolved) !== temp || !path.basename(resolved).startsWith("careershield-edge-")
+            || fs.lstatSync(profileDirectory).isSymbolicLink()) {
+        throw new Error("Refusing to remove a directory outside the owned Edge test profile.");
+    }
+    await fs.promises.rm(resolved, { recursive: true, force: true, maxRetries: 12, retryDelay: 250 });
+    if (fs.existsSync(resolved)) throw new Error("The temporary Edge profile was not removed.");
+}

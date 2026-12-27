@@ -19,5 +19,6 @@
 ## Tests and evidence
 
 - Run Maven verify for each implementation milestone. Use JUnit, Mockito as needed and MockMvc for MVC behavior. Include negative cases for evidence, privacy and fallback behavior when those features are added.
+- For the Windows browser smoke, build the JAR and run `node scripts/ui-smoke.mjs` with Node 22+ and Edge. The runner owns and cleans a unique temporary profile and writes screenshots under target/browser-evidence.
 - Record actual commands, observed results, changed files, decisions, blockers and commit references in CODEX-EVIDENCE.md. Record the visible Codex model and reasoning effort with rationale when available. Label missing settings and unrun checks explicitly.
 - Preserve the discovery, planning and design history. Track model settings for Codex separately from any product runtime model.
