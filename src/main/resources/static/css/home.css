@@ -71,6 +71,10 @@ textarea.form-control { resize: vertical; }
 .finding blockquote { border-left: 3px solid #a8c8b6; background: #f4f8f4; margin: 0 0 .55rem; padding: .55rem .8rem; overflow-wrap: anywhere; }
 .next-step { margin-bottom: 0; }
 .next-step strong { display: block; }
+.ai-details { margin-top: 1.2rem; }
+#ai-consent-panel { margin-top: 1rem; }
+#ai-excerpt { white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem; background: var(--surface); }
+#ai-findings { overflow-wrap: anywhere; }
 @media (max-width: 420px) {
     .example-grid { grid-template-columns: 1fr; }
     .check-button { width: 100%; }

@@ -115,7 +115,7 @@ class GreenhouseEmployerAdapterTest {
         loopback.start();
         try {
             assertThatThrownBy(() -> GreenhouseTransport.boundedHttpClient().get(loopbackUri(loopback)))
-                    .isInstanceOf(IOException.class).hasStackTraceContaining("Employer response exceeded the byte limit");
+                    .isInstanceOf(IOException.class).hasStackTraceContaining("HTTP response exceeded the byte limit");
         } finally {
             loopback.stop(0);
         }

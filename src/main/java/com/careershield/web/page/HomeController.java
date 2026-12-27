@@ -1,5 +1,6 @@
 package com.careershield.web.page;
 
+import com.careershield.ai.AiWorkflow;
 import com.careershield.employer.Employer;
 import com.careershield.employer.EmployerRegistry;
 import com.careershield.verification.CheckRequest;
@@ -19,10 +20,17 @@ class HomeController {
 
     private final VerificationService service;
     private final EmployerRegistry employers;
+    private final AiWorkflow ai;
 
-    HomeController(VerificationService service, EmployerRegistry employers) {
+    HomeController(VerificationService service, EmployerRegistry employers, AiWorkflow ai) {
         this.service = service;
         this.employers = employers;
+        this.ai = ai;
+    }
+
+    @ModelAttribute("aiAvailable")
+    boolean aiAvailable() {
+        return ai.available();
     }
 
     @ModelAttribute("reviewedEmployers")

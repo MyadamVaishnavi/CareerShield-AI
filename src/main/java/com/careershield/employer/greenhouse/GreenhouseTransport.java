@@ -1,18 +1,14 @@
 package com.careershield.employer.greenhouse;
 
-import java.io.ByteArrayOutputStream;
+import com.careershield.security.BoundedHttpBody;
+
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.nio.ByteBuffer;
 import java.time.Duration;
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.CompletionStage;
 import java.util.concurrent.ExecutionException;
-import java.util.concurrent.Flow;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
@@ -33,8 +29,8 @@ interface GreenhouseTransport {
         return endpoint -> {
             var request = HttpRequest.newBuilder(endpoint).timeout(Duration.ofSeconds(3))
                     .header("Accept", "application/json").GET().build();
-            var pending = client.sendAsync(request, info -> new BoundedBody(info.statusCode() == 200,
-                    info.headers().firstValueAsLong("Content-Length").orElse(-1)));
+            var pending = client.sendAsync(request, info -> new BoundedHttpBody(info.statusCode() == 200,
+                    info.headers().firstValueAsLong("Content-Length").orElse(-1), MAX_BYTES));
             try {
                 var response = pending.get(3, TimeUnit.SECONDS);
                 return new Response(response.statusCode(), response.headers().firstValue("Content-Type").orElse(null),
@@ -50,66 +46,5 @@ interface GreenhouseTransport {
                 }
             }
         };
-    }
-
-    /** Cancellation, rather than draining an oversized body, enforces the actual receive cap. */
-    final class BoundedBody implements HttpResponse.BodySubscriber<byte[]> {
-        private final CompletableFuture<byte[]> body = new CompletableFuture<>();
-        private final ByteArrayOutputStream buffer = new ByteArrayOutputStream();
-        private final boolean collect;
-        private final long advertisedLength;
-        private Flow.Subscription subscription;
-
-        BoundedBody(boolean collect, long advertisedLength) {
-            this.collect = collect;
-            this.advertisedLength = advertisedLength;
-        }
-
-        @Override
-        public CompletionStage<byte[]> getBody() {
-            return body;
-        }
-
-        @Override
-        public void onSubscribe(Flow.Subscription next) {
-            subscription = next;
-            if (!collect) {
-                body.complete(new byte[0]);
-                next.cancel();
-            } else if (advertisedLength > MAX_BYTES) {
-                oversized();
-            } else {
-                next.request(1);
-            }
-        }
-
-        @Override
-        public void onNext(List<ByteBuffer> chunks) {
-            for (ByteBuffer chunk : chunks) {
-                if (chunk.remaining() > MAX_BYTES - buffer.size()) {
-                    oversized();
-                    return;
-                }
-                byte[] bytes = new byte[chunk.remaining()];
-                chunk.get(bytes);
-                buffer.writeBytes(bytes);
-            }
-            subscription.request(1);
-        }
-
-        private void oversized() {
-            body.completeExceptionally(new IOException("Employer response exceeded the byte limit"));
-            subscription.cancel();
-        }
-
-        @Override
-        public void onError(Throwable error) {
-            body.completeExceptionally(error);
-        }
-
-        @Override
-        public void onComplete() {
-            body.complete(buffer.toByteArray());
-        }
     }
 }

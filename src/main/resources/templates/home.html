@@ -7,6 +7,7 @@
     <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/home.css}">
     <script th:src="@{/js/home.js}" defer></script>
+    <script th:if="${aiAvailable}" th:src="@{/js/ai.js}" defer></script>
 </head>
 <body>
     <header class="masthead">
@@ -67,6 +68,29 @@
                             </div>
                         </details>
                         <button class="btn check-button" type="submit">Check evidence <span aria-hidden="true">↗</span></button>
+                        <details class="details ai-details">
+                            <summary>Optional AI extraction</summary>
+                            <p th:unless="${aiAvailable}" class="form-text">Hosted AI is disabled. Use Check evidence for the local rules and employer guidance.</p>
+                            <div th:if="${aiAvailable}" id="ai-workflow"
+                                 th:attr="data-preview-url=@{/api/v1/ai/previews},data-extract-url=@{/api/v1/ai/extractions}">
+                                <p class="form-text">Review the redacted text and recipient before you decide whether to send it. Remove anything private from the message first.</p>
+                                <button type="button" class="btn btn-outline-secondary" id="ai-preview">Review redacted text</button>
+                                <div id="ai-consent-panel" hidden>
+                                    <h3>Exact text to be sent</h3>
+                                    <pre id="ai-excerpt"></pre>
+                                    <p id="ai-recipient" class="form-text"></p>
+                                    <div class="form-check mb-2">
+                                        <input type="checkbox" class="form-check-input" id="ai-consent">
+                                        <label class="form-check-label" for="ai-consent">I consent to sending this exact redacted excerpt to the recipient above.</label>
+                                    </div>
+                                    <button type="button" class="btn btn-outline-secondary" id="ai-send" disabled>Send approved excerpt</button>
+                                    <button type="button" class="btn btn-link" id="ai-cancel">Cancel</button>
+                                </div>
+                                <p id="ai-status" class="form-text" role="status"></p>
+                                <ul id="ai-findings" aria-label="Supplemental AI excerpts"></ul>
+                                <noscript><p>JavaScript is required to review and send an AI excerpt. The baseline check still works.</p></noscript>
+                            </div>
+                        </details>
                     </form>
                 </div>
             </section>

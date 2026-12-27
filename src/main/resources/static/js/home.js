@@ -30,6 +30,7 @@ document.querySelectorAll("[data-demo]").forEach((button) => {
         const sample = fictionalSamples[button.dataset.demo];
         document.getElementById("source").value = sample.source;
         document.getElementById("messageText").value = sample.message;
+        document.getElementById("messageText").dispatchEvent(new Event("input"));
         document.getElementById("employer").value = sample.employer ?? "";
         document.getElementById("recruiterDomain").value = sample.domain ?? "";
         document.getElementById("jobUrl").value = sample.url ?? "";

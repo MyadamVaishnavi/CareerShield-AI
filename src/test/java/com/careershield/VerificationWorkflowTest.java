@@ -131,4 +131,14 @@ class VerificationWorkflowTest {
                         .header("Sec-Fetch-Site", "cross-site").content("{}"))
                 .andExpect(status().isForbidden());
     }
+
+    @Test
+    void defaultHostedAiIsDisabledWhileBaselineReportsRemainAvailable() throws Exception {
+        mvc.perform(get("/")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Hosted AI is disabled")));
+        mvc.perform(post("/api/v1/ai/previews").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"messageText\":\"Fictional excerpt\"}"))
+                .andExpect(status().isServiceUnavailable())
+                .andExpect(jsonPath("$.code").value("AI_DISABLED"));
+    }
 }
