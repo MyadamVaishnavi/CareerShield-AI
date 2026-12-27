@@ -57,6 +57,9 @@ textarea.form-control { resize: vertical; }
 .unresolved-list { padding-left: 1.1rem; }
 .unresolved-list li + li { margin-top: .65rem; }
 .unresolved-list small { display: block; color: var(--muted); }
+.opening-guidance { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .8rem; }
+.opening-guidance h4 { font-size: 1rem; font-weight: 700; }
+.opening-guidance a, .report-summary a { color: var(--green); overflow-wrap: anywhere; }
 .findings { margin-top: 1rem; }
 .findings > p:last-child { margin-bottom: 0; }
 .finding { border-top: 1px solid var(--line); padding: 1rem 0; }

@@ -47,7 +47,10 @@
                             <div class="row g-3 pt-3">
                                 <div class="col-sm-6">
                                     <label class="form-label" for="employer">Employer name</label>
-                                    <input class="form-control" id="employer" th:field="*{employer}" maxlength="120" placeholder="Example Systems">
+                                    <input class="form-control" id="employer" th:field="*{employer}" list="reviewed-employers" maxlength="120" placeholder="Employer name">
+                                    <datalist id="reviewed-employers">
+                                        <option th:each="employer : ${reviewedEmployers}" th:value="${employer.name}"></option>
+                                    </datalist>
                                 </div>
                                 <div class="col-sm-6">
                                     <label class="form-label" for="recruiterDomain">Recruiter email domain</label>
@@ -87,9 +90,17 @@
             <p class="report-note" th:each="limitation : ${report.limitations}" th:text="${limitation}"></p>
             <div class="row g-3">
                 <section class="col-lg-6">
-                    <div class="panel report-summary">
+                    <div class="panel report-summary" th:with="opening=${report.opening}">
                         <h3>Confirmed evidence</h3>
-                        <p>No opening or recruiter has been independently verified in this report.</p>
+                        <div th:if="${opening.outcome.name() == 'EXACT_OFFICIAL_MATCH'}">
+                            <p><strong th:text="${opening.posting.title}"></strong></p>
+                            <p th:text="${opening.employerName}"></p>
+                            <p th:if="${opening.posting.location}" th:text="${opening.posting.location}"></p>
+                            <a th:href="${opening.posting.sourceUrl}">Official opening <span th:text="${opening.posting.postingId}"></span></a>
+                            <p><span th:text="${opening.freshnessLabel}"></span> ·
+                                <time th:datetime="${opening.retrievedAt}" th:text="${opening.retrievedAt}"></time></p>
+                        </div>
+                        <p th:unless="${opening.outcome.name() == 'EXACT_OFFICIAL_MATCH'}">No opening or recruiter has been independently verified in this report.</p>
                     </div>
                 </section>
                 <section class="col-lg-6">
@@ -101,6 +112,22 @@
                                 <small th:text="${check.nextStep}"></small>
                             </li>
                         </ul>
+                        <div class="opening-guidance" th:with="opening=${report.opening}" th:if="${report.opening.careersUrl != null}">
+                            <h4 th:text="${opening.employerName} + ' official sources'"></h4>
+                            <p th:if="${opening.requisitionFormat}" th:text="${opening.requisitionFormat}"></p>
+                            <ul>
+                                <li><a th:href="${opening.careersUrl}">Official careers site</a></li>
+                                <li th:if="${opening.advisoryUrl}"><a th:href="${opening.advisoryUrl}" th:text="${opening.advisoryLabel}"></a></li>
+                            </ul>
+                            <p th:if="${opening.outcome.name() != 'EXACT_OFFICIAL_MATCH' and opening.retrievedAt != null}">
+                                <span th:text="${opening.freshnessLabel}"></span> ·
+                                <time th:datetime="${opening.retrievedAt}" th:text="${opening.retrievedAt}"></time>
+                            </p>
+                            <p th:if="${opening.outcome.name() == 'STALE_EVIDENCE' and opening.posting != null}">
+                                Historical record: <a th:href="${opening.posting.sourceUrl}" th:text="${opening.posting.title}"></a>
+                            </p>
+                            <p th:if="${opening.outcome.name() == 'SOURCE_UNAVAILABLE'}" th:text="${opening.freshnessLabel}"></p>
+                        </div>
                     </div>
                 </section>
             </div>

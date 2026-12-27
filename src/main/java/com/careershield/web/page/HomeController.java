@@ -1,5 +1,7 @@
 package com.careershield.web.page;
 
+import com.careershield.employer.Employer;
+import com.careershield.employer.EmployerRegistry;
 import com.careershield.verification.CheckRequest;
 import com.careershield.verification.InvalidCheckException;
 import com.careershield.verification.VerificationService;
@@ -10,13 +12,22 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import java.util.List;
+
 @Controller
 class HomeController {
 
     private final VerificationService service;
+    private final EmployerRegistry employers;
 
-    HomeController(VerificationService service) {
+    HomeController(VerificationService service, EmployerRegistry employers) {
         this.service = service;
+        this.employers = employers;
+    }
+
+    @ModelAttribute("reviewedEmployers")
+    List<Employer> reviewedEmployers() {
+        return employers.reviewedEmployers();
     }
 
     @GetMapping("/")

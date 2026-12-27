@@ -1,10 +1,11 @@
 package com.careershield.verification;
 
 import com.careershield.risk.RiskFinding;
+import com.careershield.employer.OpeningResult;
 
 import java.util.List;
 
-public record VerificationReport(String mode, List<Check> checks, List<String> limitations) {
+public record VerificationReport(String mode, List<Check> checks, List<String> limitations, OpeningResult opening) {
 
     public record Check(String check, State state, String code, String message,
                         List<RiskFinding.Evidence> evidence, String nextStep, List<RiskFinding> indicators) {
