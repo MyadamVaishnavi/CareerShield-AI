@@ -1,5 +1,21 @@
 # CareerShield AI · Codex Evidence Pack
 
+## Stage 4 · Build · Rule-Based Risk Detection Engine
+
+**Builder decisions:** Approved Project Foundation at `2c648aa` and authorized this milestone only. Preserve `milestone-foundation` at that commit. Keep the engine usable for any employer without AI, keep evaluation data separate, and pause before the next milestone.
+
+**Codex session 010:** Exact visible model and reasoning effort were unavailable to the agent and were not changed. A focused implementation and verification pass was used because contextual negatives and local hostname handling can be exercised with small deterministic tests. Rechecked Spring's official stable release announcement and Java compatibility. Retained Spring Boot 4.2.0 and Java 17 because the release supports Java 17 and the approved Spring MVC stack. [Official release](https://spring.io/blog/2026/11/19/spring-boot-4-2-0-available-now/) · [System requirements](https://docs.spring.io/spring-boot/system-requirements.html)
+
+**Files and rationale:** Added `RiskInput`, `RiskFinding`, `RiskRule`, `RuleBasedRiskEngine`, `MessageRules` and `HostRules` under `com.careershield.risk`, and one JUnit test class in the matching test package. A rule catalog centralizes stable IDs, explanations, severity and next actions. Separate text and hostname checks make their evidence easy to distinguish. The engine combines findings and caps retained evidence. It performs no network access and has no employer or AI dependency. Host evidence omits paths, queries and credentials. Message evidence masks common sensitive values and carries original input offsets. These checks do not replace consent-time redaction or the later HTTP intake and rendering controls.
+
+**Evaluation separation:** The JUnit cases are fictional development regressions. None is a held-out evaluation result. The planned independent pilot set and acceptance metrics were not created, accessed or run here. The text rules cover selected English patterns and cannot infer intent or detect every paraphrase. Unknown external hosts and unsupported inputs do not establish trust.
+
+**Commands and outcomes:** Inspected the clean workspace and checked the foundation tag using Git. The first targeted Maven compile rejected an enum initializer whose category name collided with its rule constant. Qualified the category and the subsequent targeted run returned BUILD SUCCESS with 53 cases, 0 failures, 0 errors and 0 skipped. Added a regression for adjacent recruitment context and evidence offsets after that run. Full build and commit confirmation are recorded below.
+
+**Final verification:** Ran `mvnw.cmd --offline --batch-mode --no-transfer-progress clean verify` on Java 17.0.21.1. BUILD SUCCESS, with 55 risk tests and one Spring startup test, 0 failures, 0 errors and 0 skipped. The final run includes a negative case for a routine application condition, so it does not trigger pressure solely by mentioning rejection.
+
+**Commit reference:** The local `milestone-risk-engine` tag identifies the focused follow-up commit. Foundation commit `2c648aa` and its tag remain intact. No remote push, UI or REST integration, hosted AI, live employer checks or held-out evaluation took place.
+
 ## Stage 4 · Build · Project Foundation
 
 **Scope:** Local Git foundation, Maven/Spring Boot skeleton, landing page, startup smoke test and CI definition. Risk detection, employer integrations, consent workflows, and submission UI are deferred to later milestones. No repository publication, purchase or deployment.
