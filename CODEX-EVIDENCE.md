@@ -1,0 +1,345 @@
+# CareerShield AI · Codex Evidence Pack
+
+## Stage 4 · Build · Project Foundation
+
+**Scope:** Local Git foundation, Maven/Spring Boot skeleton, landing page, startup smoke test and CI definition. Risk detection, employer integrations, consent workflows, and submission UI are deferred to later milestones. No repository publication, purchase or deployment.
+
+**Codex session 009:** Model and reasoning effort were not visible to the agent in this session. The model and effort were not changed. A focused build-and-verify pass was chosen because the milestone is bounded and has observable startup and rendering behavior.
+
+**Files:** Added AGENTS.md, .gitignore, pom.xml, the application entry point, MVC page controller, Thymeleaf template, local CSS, JUnit/MockMvc test and .github/workflows/verify.yml. Updated this pack and the design approval. The foundation instantiates only the root and page packages. Empty future packages would give the false impression of implemented components and will be added when needed.
+
+**Human decisions:** Builder approved Stage 3 and authorized Project Foundation only. The four safeguards below apply to later verification and demo code. Thymeleaf and a small local CSS file serve the initial landing page. Bootstrap and JavaScript are reserved for the interactive UI milestone. Spring Boot 4.2.0 supports Java 17 and supplies compatible versions for MVC, Thymeleaf and testing. [Spring Boot requirements](https://docs.spring.io/spring-boot/system-requirements.html)
+
+**Commands and observations:** Inspected the workspace and verified its Git root with git rev-parse after git init -b main. Git reported 2.53.0.windows.1. The installed JDK reported 17.0.21.1 and Maven reported 3.9.9 after setting JAVA_HOME for the command session. Offline Maven verify confirmed the Thymeleaf starter was absent from the cache. A first online run was blocked by cache permissions. The authorized Maven run resolved dependencies and completed with BUILD SUCCESS, 1 test, 0 failures, 0 errors, 0 skipped. The test started the Spring context and rendered the Thymeleaf route with MockMvc. Ran the packaged JAR bound to 127.0.0.1 on an assigned port and observed HTTP 200 for the rendered landing page and CSS, then stopped the process. Generated the official script-only Maven Wrapper 3.3.4, pinned to Maven 3.9.9, and configured the CI workflow to use it. GitHub Actions has not run.
+
+**Wrapper verification:** Ran `mvnw.cmd -version` and confirmed the wrapper uses Maven 3.9.9 and Java 17.0.21.1. A restricted offline verification stalled during test initialization and was stopped. Repeating `mvnw.cmd --offline --batch-mode --no-transfer-progress verify` with authorized local process permissions returned BUILD SUCCESS and 1 test with 0 failures, 0 errors and 0 skipped. Reviewed the staged file list and ran `git diff --cached --check`.
+
+**Commit reference:** Local tag `milestone-foundation` identifies the reviewed foundation commit. No remotes were configured. Model/effort evidence, implementation of the approved safeguards, feed eligibility, hosted-model privacy controls and public-deployment validation remain open as applicable.
+
+## Stage 3 · Design approval
+
+**Status:** Approved. The [Stage 3 design](./CAREERSHIELD-DESIGN.md) covers the system and component architecture, request flows, Java packages, REST contracts, adapters, local risk engine, evidence models, AI consent, mobile wireframes, threat model, fallbacks, ADRs, test and deployment design, and requirements traceability.
+
+The builder approved the architecture and authorized only the Project Foundation milestone first. The design now explicitly requires source retrieval times and fresh/cached/unavailable labels, stable rule IDs with explanations and evidence, independently verified facts that AI cannot overwrite, and fictional judge cases. These decisions preserve evidence provenance, keep rule outputs traceable, and let judges exercise the product without submitting their information. Employer access and coverage, runtime model settings and retention, host controls, pilot availability, official lifecycle labels, and Codex model/effort capture remain open.
+
+**Codex session 008:** Recorded Stage 2 approval, checked Spring and OWASP guidance, and prepared the design for builder review. No application artifacts, repository setup, deployment, provider tests, user validation or purchases. Confirmed provider terms, coverage, privacy settings, hosting capabilities, official stage names and exact Codex model/effort all remain open.
+
+## Stage 2 · Planning baseline for approval
+
+**Status:** Approved by the builder with the constraints below. Design authorized. Implementation awaits explicit Stage 3 approval. Stage names remain provisional pending the official rubric.
+
+**Approval record:** Builder approved the MVP priorities, 30-day roadmap, source fallback, testing, Git workflow, evidence strategy and deliverables. Locked Java 17, Spring Boot, Thymeleaf, HTML/CSS/JavaScript/Bootstrap, Maven, Spring RestClient or justified equivalent, JUnit 5/Mockito/MockMvc, GitHub Actions and Docker. Retain one service and no database unless demonstrated need. Optional hosted AI remains consent-gated and the baseline works independently. This reduces deployment and maintenance time for a solo developer.
+
+**Capacity adjustment:** Two hours per weekday plus five per weekend day is approximately 20 hours per week, or 84–90 hours across 30 days depending on calendar alignment. Plan 76 hours of scheduled work (14 for setup and source checks, 18 for baseline, 18 for sources and AI, 16 for validation, 10 for release) plus eight hours of contingency. Fit those work blocks around the actual weekday and weekend slots, overlapping short reviews and release preparation where needed. Drop should/could scope or move optional polish first when hours are constrained. Preserve the source eligibility checkpoint and must-have release gates. The earlier estimate below is retained as planning history.
+
+**Budget and security:** Prefer free tools, local execution and free hosting where practical. Paid hosting, credits, subscriptions and domains require explicit builder approval. Require rate and payload limits, secure rendering, prompt-injection defenses, client timeouts, secrets controls, configurable usage limits, restricted destinations and no sensitive recruitment data in logs or telemetry. These are acceptance requirements, with tests proposed in the Stage 3 design.
+
+**Dependencies carried forward:** Eligible automated employer and documented conditions of use, repeatable India coverage, fallback approval if the gate cannot be met, hosting and egress feasibility within budget, hosted AI retention and consent verification, pilot participants, test results, official challenge labels and visible Codex settings. None has been closed by approval.
+
+### Priorities and architecture boundaries
+
+| Priority | Scope |
+| --- | --- |
+| Must have | Responsive public form and results for all approved textual inputs. Employer-independent rule analysis, exact supporting evidence and a next step for every suspicious indicator. Five official guided routes. A documented and approved automated source with interchangeable adapters. Independent job, contact, payment, URL and misleading-claim/sensitive-data findings. Consent-gated AI extraction with a fully usable rules-only flow. Privacy controls, passing release gates, and competition artifacts. |
+| Should have | Fictional demo cases selectable from the landing page, a concise guide to interpreting findings, and operational counters containing no submission text. |
+| Could have | Screenshot OCR, evaluated only after the core release gates pass. A second automated adapter only if needed for coverage or it fits the remaining contingency. |
+| Out of scope | Job discovery, inbox or WhatsApp integrations, account history, raw message storage, opening or scanning submitted destinations, automated employer contact or fraud reports, and employer blacklists. |
+
+Use Java 17, a supported compatible Spring Boot release, Maven Wrapper, an MVC form with server-rendered responsive HTML and lightweight CSS, and one container. Keep verification rules, official-source adapters, optional model extraction, and evidence presentation separate inside the application. Use a small reviewed employer registry and a bounded in-memory cache for public source metadata. Defer a database unless a proven requirement emerges. A source adapter returns normalized employer and posting identifiers, source URL, retrieval time and explicit availability status. A static guided route remains independently available during adapter failure.
+
+### 30-day roadmap and effort
+
+Assume one developer working 22 sessions averaging four focused hours. Estimate 80 hours of planned work plus eight hours of contingency. The calendar includes external waiting time and flex days. Start only after plan approval.
+
+| Calendar | Deliverable and checkpoint | Effort |
+| --- | --- | --- |
+| Days 1–5 | Confirm provider terms and source mapping, sample India postings, choose the first host and runtime-model candidate, confirm data flow and evidence states, set up repository and delivery checklist, and start recruiting pilot participants. Source decision checkpoint on day 5. | 14 h |
+| Days 6–12 | Build responsive intake and evidence views, arbitrary-employer rules, guided links, and illustrative fixtures. Demonstrate the two original scenarios without hosted AI. | 20 h |
+| Days 13–19 | Add registry-backed automated matching, model preview and consent, degradation states, and defensive controls. Verify exact and ambiguous matching and AI-off behavior. | 20 h |
+| Days 20–25 | Run held-out and mobile checks, execute public-service smoke tests in a controlled test deployment, run applicant walkthroughs, and fix release-blocking failures. | 16 h |
+| Days 26–30 | Release approved build, publish reproducible instructions and evidence, check live URL, tag release and rehearse the judge demo. | 10 h |
+| Across the month | Contingency reserved for source changes, failed gates or calendar slippage. | 8 h |
+
+### Dependencies and source fallback
+
+- **Source eligibility:** Check Glean first, with HackerRank in parallel as backup. Record provider terms or permission, employer-to-board linkage, sample India roles and IDs, rate limits and permitted caching/display. Re-observe at least five exact India matches across two days and check missing, stale and unavailable states. Prior research observed Glean JSON and a HackerRank board. It did not qualify either source for release.
+- **Day 5 fallback:** If neither passes, first look for another India-relevant employer on documented Greenhouse, Lever or Ashby feeds and apply the identical gate. Continue rules and guided work independently while qualifying the replacement. If no source qualifies by day 12, prepare a public rules-and-guided MVP and a clearly labeled synthetic adapter demo. Ask the builder to approve a reduced release gate or defer release until a source qualifies. Synthetic data never count as live validation. [Greenhouse](https://docs.greenhouse.io/job-board) · [Lever](https://github.com/lever/postings-api) · [Ashby](https://developers.ashbyhq.com/docs/public-job-posting-api)
+- **Model and deployment:** Confirm redaction, reviewed payload, model retention, cost controls and secret handling before live submissions. Disable the hosted model if that path is unavailable and preserve the public baseline. Confirm HTTPS, Java 17 container memory, cold starts, health endpoints, outbound allowlisting, bounded rate limits and body-free logs. Hosting, model keys, provider usage approval and pilot availability are dependencies, not completed checks.
+
+### User stories and acceptance
+
+| Story | Done when |
+| --- | --- |
+| As an applicant, I can check a message from any employer. | Text, domain, URL or ID can be entered from a phone. A mandatory interview fee triggers a cited finding plus an action even with AI off and an unknown employer. No-fee wording and optional services are tested separately. |
+| As an applicant, I can check a claimed vacancy. | An approved fresh exact match shows the employer, identifier, source URL and retrieval time. Possible, missing, unsupported and unavailable matches stay distinguishable. Five original employers provide guided official routes. |
+| As an applicant, I can assess outreach independently. | A copied genuine posting with suspicious contact or payment evidence still displays those indicators and never receives a safety guarantee. Each suspicious finding explains the evidence and provides a next step. |
+| As an applicant, I can inspect a link without opening it. | The interface displays the parsed host and supported discrepancies. Shortened links stay unresolved. No submitted destination is fetched or activated and trusted alternatives come from the registry. |
+| As an applicant, I control what AI sees. | The exact redacted payload is previewed, edits invalidate consent, decline/timeout still returns rules-only findings, and tests show withheld data never enters AI calls or persistence. |
+| As a maintainer, I can add an employer source. | A second test adapter can be registered through the adapter contract without changing the risk engine or result view. Contract tests cover exact matches, ambiguity and outages. |
+| As a mobile visitor or judge, I can complete the flow. | A 360 px viewport has no horizontal overflow for the core flow, controls are labeled and keyboard operable, and all findings and actions are visible at 360, 768 and 1280 px. |
+
+### Risks and mitigation
+
+| Risk | Owner action and trigger |
+| --- | --- |
+| Source rights, coverage or instability | Builder verifies access and India-role sample early. Switch candidates at day 5, escalate gate decision at day 12, show source freshness and retain guided routes. |
+| False reassurance or false positives | Separate findings, quote evidence and avoid global safety verdicts. Freeze held-out cases before tuning and include negative/ambiguous controls and copied jobs. |
+| Sensitive data in logs or model traffic | Keep inputs ephemeral, redact and preview remotely submitted excerpts, require explicit consent, inspect logs with seeded markers, and disable hosted calls if controls fail. |
+| Untrusted links or instructions | Render input as text, never fetch submitted URLs, restrict egress to reviewed sources, validate model output and test the relevant defensive boundaries. |
+| Schedule, cost or public abuse | Protect rules-only workflow first. Drop OCR and second-provider scope, reserve eight hours, bound requests and AI usage, and offer independently functioning guided routes during failures. |
+| Pilot availability and unconfirmed rubric | Recruit early, report actual participant counts and measured outcomes, and retain provisional stage mapping until official labels are confirmed. |
+
+### Testing, Git and Codex
+
+- Separate synthetic development fixtures from a frozen held-out set of at least 60 cases. Use unit checks for deterministic rules, contract and integration checks with stub feeds/models, and end-to-end browser checks for consent, mobile, keyboard and failure paths. Check seeded markers in outbound payloads, app logs, analytics and storage. Run sanctioned read-only live lookups separately from CI. Measure the approved thresholds and capture confusion counts, limitations and coverage by dimension. Conduct paired walkthroughs with at least five target users, compare time and decision accuracy with manual checks, and record anonymized results. Synthetic or stub success does not establish live provider behavior.
+- Keep main releasable. Use short branches for the form/rules, sources, AI privacy, and release work, with focused commits and pull-request review before merge. Preserve meaningful history. Run Maven verification in CI and keep real data and secrets out of Git. Tag a reviewed release, link the commit and smoke-test record, and retain a rollback target. No public repository or branch was created in Planning.
+- Use a faster available Codex model/profile for well-scoped edits and routine checks. Use deeper reasoning where available for source fallbacks, privacy design, conflicting evidence and failures. In Build and Test, record commands and observed outputs. In Review, use a separate review pass and capture human decisions. In Deploy and Operate, log smoke checks, approved changes and incident outcomes. Record the exact visible model and effort and why chosen per session. All actual settings are pending confirmation. Choose and evaluate the product runtime model separately. [OpenAI Codex](https://openai.com/codex/)
+
+### Deployment and operating estimates
+
+| Option | Planning estimate and trade-off |
+| --- | --- |
+| Render Free | USD 0 for eligible compute within limits. Free service sleeps after 15 idle minutes. Suitable for staging or a budget-constrained demo if the Java memory and startup checks pass. [Free web services](https://render.com/docs/free) |
+| Render paid web service | Budget USD 7–15/month for a small instance as a planning allowance. Recheck the actual selected tier and JVM headroom before purchase and prefer an awake service for judging. [Render pricing](https://render.com/pricing) |
+| Railway Hobby | USD 5/month minimum with usage credited toward the minimum. Actual CPU, memory and egress can increase the bill. Consider if Render memory or deployment fit is poor. [Railway pricing](https://docs.railway.com/pricing) |
+
+Illustrative runtime AI cost is USD 1.10 per 1,000 consented requests at 2,000 input and 300 output tokens per call, using an example tariff of USD 0.25 and USD 2 per million input and output tokens respectively. Recheck the selected model's rates and billable tokens before release. Rules-only adds no model charges. Budget roughly USD 8–17/month for small paid hosting plus 1,000 such calls, excluding taxes, overages and any custom domain. Use application-level request and token caps. No paid plan or model has been selected. [Example OpenAI rates](https://openai.com/index/introducing-gpt-5-for-developers/)
+
+### Competition deliverable checklist
+
+- [ ] Public GitHub repo with meaningful history, AGENTS.md, setup instructions and a tagged runnable release.
+- [ ] Public live URL with clean-browser smoke check and mobile demo. Keep a runnable release available as the challenge fallback.
+- [ ] Evidence for all eight stages, with exact model/effort where verified, artifacts, decisions, commands, results and human review.
+- [ ] Source eligibility record, held-out evaluation, participant results, privacy validation and known limits.
+- [ ] Demo script covering both discovery cases, a genuine third-party invite, an official match with suspicious outreach, and rules-only operation.
+- [ ] Final rubric mapping against 30 lifecycle, 25 capability use, 20 discipline, 15 working result and 10 originality marks. Confirm official stage labels and model settings separately.
+
+**Codex session 007:** Recorded the approval and drafted this plan. Reviewed published pricing and fallback feed documentation. Tests, validation, hosting purchase, exact model and reasoning effort remain pending. No implementation.
+
+## Stage 1 · Final requirements for approval
+
+**Status:** Approved by the builder with the additions recorded below. Stage 2 planning authorized. Implementation awaits explicit Stage 2 plan approval. Earlier discovery remains below.
+
+**Approval record:** The builder approved the India 0–5-year audience, public MVP, five guided employers, conditional Glean primary and HackerRank backup, inputs, evidence and privacy model, release gates and validation targets. They added risk analysis for any employer, citation and next step for each indicator, independent rules-only operation, interchangeable adapters, no safety guarantee based on a listing, responsive mobile UI, optional OCR, and an automated-source fallback. These choices keep the service useful with uneven source coverage, protect user choice around AI and keep expansion independent of the initial employer set. All prior validation tasks, dependencies and unresolved risks stay open.
+
+### Audience, launch and use cases
+
+The public MVP serves India-based freshers and IT professionals with 0–5 years of experience and must be usable by judges and prospective users. The first demo follows a LinkedIn opening into a WhatsApp channel selling job-access packages. The second follows a Naukri application into an interview invitation requiring a platform fee. Use fictionalized inputs for both, alongside a genuine external interview invitation and a copied genuine requisition with unsupported outreach.
+
+Accept pasted job descriptions, LinkedIn and Naukri posting text, WhatsApp messages, email excerpts, interview invitations and payment requests. Also accept job URLs, recruiter email domains and requisition IDs. A URL-only submission can return hostname findings and an official search link. It can trigger a posting lookup only when a supported employer and identifier can be safely derived and checked against an approved source. Screenshots and OCR are optional after the core. Accounts, inbox connections, public accusations, automated reporting and job discovery are outside the one-month scope.
+
+### Employer coverage assessment
+
+Desk research checked employer careers sources, sample listings or identification routes, and available feed documentation. Human-facing access was established for all five original employers. No documented, permitted third-party posting feed for these five was identified in this review. Publicly accessible pages and browser endpoints alone do not establish automation or republication permission. Launch with guided official checks for the five. Promote individual employers to automated coverage when the access and data gates below pass.
+
+| Employer | Official source and feasibility | Initial coverage |
+| --- | --- | --- |
+| Accenture | India careers search and recruiting FAQ explicitly support job-number searches. An approved third-party feed is unconfirmed. | Guided job-number search and official employment scam guidance. [Search](https://www.accenture.com/in-en/careers/jobsearch) · [FAQ](https://www.accenture.com/in-en/careers/explore-careers/area-of-interest/journey-to-accenture) · [Scam notice](https://www.accenture.com/en/support/email-employment-investment-scam-alert) |
+| Amazon | Amazon Jobs publishes listings with numeric job IDs. The India fraud advisory provides a separate official route for offer documents. The public search site's underlying interfaces were not established as approved third-party APIs. | Guided search by job ID and link to official fraud guidance. [Job search](https://www.amazon.jobs/en/search) · [Example listing](https://www.amazon.jobs/en/jobs/3134249/associate-ml-data-operations-go-ai-operations) · [India fraud advisory](https://www.aboutamazon.in/news/amazon-india-news/identifying-and-protecting-against-recruitment-fraud) |
+| Walmart | Walmart Global Tech has a careers entry point and a sample India vacancy is on Walmart's external Workday tenant with an R-number. A tenant-specific authorized feed for this use is unconfirmed. | Guided Global Tech careers check with the R-number. [Global Tech Careers](https://tech.walmart.com/content/walmart-global-tech/en_us/careers.html) · [India sample](https://walmart.wd504.myworkdayjobs.com/en-US/walmartexternal/job/IN-KA-BANGALORE-Home-Office-Building-11/XMLNAME--IND--STAFF--SOFTWARE--ENGINEER_R-2711086) |
+| CGI | Official careers portal and India jobs on CGI's Njoyn board expose J-number job IDs. Public candidate access and vendor documentation reviewed did not establish third-party feed access. | Guided CGI careers check using the published J-number. [CGI Careers](https://www.cgi.com/en/careers) · [India sample](https://cgi.njoyn.com/corp/xweb/xweb.asp?BRID=1326319&Jobid=J0626-1196&NTKN=c&Page=JobDetails&clid=21001&lang=1) |
+| Infosys | Official India listings plus a distinct employer-operated offer validation route linked from the fraud advisory. A documented third-party India listing feed is unconfirmed. | Guided India careers search and outbound link to the official offer validator. CareerShield collects no offer-validation credentials or documents. [India job list](https://career.infosys.com/joblist?countrycode=IN&type=ALL) · [Fraud advisory and offer validation](https://www.infosys.com/careers/apply/recruitment-fraud-alert.html) |
+
+**Alternative for automated evidence:** Prioritize Glean. Its official careers page links to Greenhouse, a backend role was observed on its board, and its documented public jobs endpoint returned JSON during the check. Confirm India-role sample, permissible public MVP use, stable identity mapping and failure behavior before publishing. HackerRank is a secondary candidate. Its Greenhouse board showed Bangalore roles including SDET II, but the JSON endpoint was not accessible through the research tool. Confirm the employer-to-board link and endpoint response before committing. Keep the same provider adapter for additional qualified employers. [Glean careers](https://www.glean.com/careers) · [Glean feed](https://boards-api.greenhouse.io/v1/boards/gleanwork/jobs) · [HackerRank careers](https://www.hackerrank.com/careers) · [HackerRank board](https://job-boards.greenhouse.io/hackerrank/) · [Greenhouse Job Board API](https://docs.greenhouse.io/job-board)
+
+### Verification and privacy requirements
+
+- Check five dimensions independently: official opening, contact-channel corroboration, payment requests, URL/domain inconsistencies, and misleading claims or sensitive-data requests. A contact-domain match supports the channel only. It cannot authenticate the individual or invitation. Pay-to-interview, paid job access, guaranteed placement and early requests for sensitive data are examples to check in context.
+- Report confirmed evidence, suspicious indicators and unresolved information with supporting excerpts or source links, timestamps where relevant, and a safe next step. An absent, stale, unsupported or unavailable listing remains unresolved. Distinguish exact employer plus source ID from possible title/location matches. Mark guided checks as awaiting user verification. A matched listing can coexist with suspicious outreach.
+- Treat submitted URLs as inert text. Compare the visible hostname against independently configured employer and partner sources. Flag observable mismatches and leave shortened or unknown destinations unresolved. Only trusted registry links appear as navigation. Never fetch user-supplied destinations.
+- Before hosted AI processing, redact the excerpt, show the exact outgoing content with the option to edit, and obtain explicit consent for that submission. Editing requires a fresh preview before sending. Keep baseline source, domain and rules checks usable without consent or during model failure. Validate AI findings and cited excerpts against the supplied content.
+- Keep raw inputs, credentials supplied by users, sensitive personal data and documents out of persistent storage, logs, telemetry and the public Evidence Pack by default. Cache public listing metadata only. Confirm provider retention, public privacy notice, traffic limits, logging configuration and applicable privacy obligations before launch.
+
+### One-month scope and proposed release gates
+
+Use Java 17 and one Spring Boot application with a public paste-and-check interface, an employer registry, one authorized job-board adapter, deterministic verification, and consented AI claim extraction. Week 1 after approval confirms data access, human-guided sources, fixtures and design. Week 2 delivers the core evidence flow. Week 3 adds AI extraction, defensive checks and test coverage. Week 4 evaluates the public release and collects demo evidence.
+
+| Gate | Proposed acceptance criterion |
+| --- | --- |
+| Input and coverage | All eight requested input types are exercised and all five checks produce a finding or explicit unresolved reason. All five original employers have a reviewed official guided route. At least one approved automated source passes five exact checks on live India posting IDs sampled across two days, using minimal public metadata. Demonstrate expiry and source failure. A guided route never reports an automated match. |
+| Evidence integrity | 100% of exact matches cite employer, ID, source and retrieval time. 100% of suspicious findings cite the supporting excerpt or hostname comparison. Zero exact matches for wrong employer, ambiguous ID, stale-only result or unavailable source. Zero sender authorizations inferred from a job match. Zero fraud claims based solely on a missing listing. |
+| Detection | Use at least 60 held-out synthetic or consented, redacted cases with at least 20 explicit mandatory-fee cases and 20 fee-free cases. Target at least 90% recall for mandatory fees and at most 10% false-positive rate on fee-free cases. Include at least 10 explicit misleading-claim or sensitive-data cases and 10 hostname inconsistency cases, with at least 90% recall per group and explicit clean controls. Categories may overlap. Report counts, errors and coverage per check. |
+| Privacy and resilience | Zero hosted AI requests before consent or after it is declined. Payload equals the final redacted preview. Zero seeded sensitive markers in persistent storage, logs, telemetry or outgoing AI payloads. Zero user-URL fetches. Model and feed failures produce a degraded result with explicit unresolved states. |
+| User outcome | Paired, counterbalanced test with at least five target applicants. At least four distinguish job corroboration from sender authorization. Target a 30% reduction in median time to find an official next step versus manual checking, with decision accuracy maintained. |
+| Public deliverables | Public GitHub repository with meaningful commit history and AGENTS.md, updated Codex Evidence Pack, and public MVP URL. Run an end-to-end smoke check from a clean browser. A runnable release is also accepted by the challenge as reported by the builder, while the project baseline targets a live MVP. |
+
+### Challenge evidence and remaining dependencies
+
+Builder-provided scoring: Lifecycle Coverage and Depth 30, Codex Capability Use and Fit 25, Model and Reasoning-Effort Discipline 20, Working Result and Engineering Craft 15, Problem Worth Solving and Originality 10. The existing eight-stage evidence map is provisional. Capture official names and exact visible model and reasoning effort when confirmed. Record the reason for each setting, the prompt or session reference, artifacts and observed outcomes. The Codex model and the product's runtime model are separate.
+
+Release dependencies: verify approved use and repeatable India coverage for at least one automated source, confirm model retention and deployment settings, schedule the applicant walkthroughs, and confirm the official rubric labels and app settings. If data-source approval or coverage fails, guided checks can still be demonstrated. The automated verification release gate stays open until an eligible source is found or the builder approves a revised baseline.
+
+**Codex session 006:** Read official employer sources and public board documentation, observed a Glean JSON response, and incorporated the builder's audience, inputs, verification, privacy and judging decisions. No automated integration, permission agreement, fixture run, or user test has been completed. Exact model and reasoning effort pending. No implementation.
+
+## Stage 1 · CareerShield AI requirements draft
+
+**Status:** Awaiting builder decisions and explicit requirements approval. Implementation has not started. The CareerPilot discovery record follows this draft.
+
+### User and decision
+
+Proposed pilot audience: India-based applicants encountering a paid job funnel or suspicious outreach after using LinkedIn or Naukri. The user needs to decide whether to proceed, pause, or contact an employer independently before paying, opening a link, or sharing information. The initial cases are the builder's LinkedIn-to-WhatsApp paid package and Naukri-to-interview-platform fee. Include a copied real requisition paired with uncorroborated outreach, a genuine third-party invitation, and an old or privately sourced job. The builder's two experiences establish discovery inputs, with ground truth about the companies and messages still unavailable.
+
+### Market and differentiation
+
+| Existing option | Publicly documented scope and implications |
+| --- | --- |
+| LinkedIn | Job badges attest to certain company or poster information on LinkedIn. Independently corroborating a subsequent WhatsApp channel or a fee request is a separate check. [LinkedIn Help](https://www.linkedin.com/help/linkedin/answer/a1497886) |
+| Naukri and National Career Service | Publish warning signs and recommend due diligence. Applicants still have to check the specific role, message and channel in their own case. [Naukri Security Centre](https://company.naukri.com/landing-page/fakejobtrend/new/index.html) · [NCS advisory](https://jan-sampark.nic.in/campaigns/2023/16-Aug/NCS3/index.html) |
+| Scamio | Analyzes pasted text, links, images and QR codes across scam categories. Its public overview does not describe role-level corroboration against employer requisition data. [Bitdefender Scamio](https://www.bitdefender.com/en-us/consumer/scamio) |
+| JobCop and RoleScoop | JobCop advertises job text, domain, recruiter and prior report checks. RoleScoop provides risk signals and a verification checklist. This is direct overlap. Their public pages leave open how consistently they display fresh, exact employer requisition matches independently of sender and payment evidence. [JobCop](https://www.jobcop.com/job-verification) · [RoleScoop](https://rolescoop.com/tools/job-offer-scam-checker/) |
+
+Differentiation hypothesis: show a dated official job record, evaluate the outreach and payment request independently, and give one next step linked to a trusted source. Test the same fictional cases across the documented workflows where available. Compare evidence quality, unsupported assurances, and time to reach an official channel. Novelty and demand remain unvalidated.
+
+### Verification contract
+
+| Check | Evidence and outcome |
+| --- | --- |
+| Opening | Curate 5–10 employers after a coverage sample. Link each official careers site to its employer-controlled board before ingestion. Use one documented public board adapter first. Match employer plus exact posting/requisition ID when present. A unique title/location match without an ID is a possible match. Report matched as of the check time, possible match, no matching record in sources checked, unsupported employer, or source unavailable. Use a proposed 24-hour freshness limit for positive current matches and show stale cache as historical evidence. Public listings establish publication only. |
+| Contact and interview channel | Compare the displayed sender domain, interview host, or agency channel to independently published employer or partner information. Show what matches and which source confirms it. A matching domain or vendor can corroborate a channel but cannot authenticate a sender, prove authorization for a particular requisition, or validate an invitation. Free email, WhatsApp, and a legitimate third-party interview service can appear in genuine hiring. Offer an independently sourced careers/contact route when available. |
+| Payments and links | Cite the fee, deposit, package, or sensitive-data request in context. Distinguish a demand to pay for an interview or access to jobs from voluntary services, warnings about scams, and statements that no fee is charged. Parse user URLs as inert text and compare hostnames to trusted sources. Short links and unknown destinations remain unresolved. User-supplied links are not fetched, rendered as clickable destinations, or sent to a scanner in the pilot. |
+
+Greenhouse and Lever expose employer-specific public posting feeds. Coverage depends on a validated employer-to-board mapping, source terms, and local hiring coverage. Internal roles, removed postings, and live hiring activity remain outside what the feeds can establish. Assess selected boards for India roles and relevant IDs before fixing the allowlist. [Greenhouse](https://docs.greenhouse.io/job-board) · [Lever](https://github.com/lever/postings-api)
+
+### Proposed four-week MVP
+
+One Spring Boot service on Java 17, with a simple paste-and-check web page, employer/source registry, one official board integration, and one evidence report. Inputs are redacted text and optional employer, requisition ID, displayed sender domain, or URL. AI extracts claims and exact excerpts into a bounded format. Application logic checks fees in context, validates excerpts, matches source records, and assigns evidence states. If model extraction fails, show available deterministic findings and surface the missing check. Only cache public employer records. Exclude accounts, inbox integration, document uploads, public accusations, automated reports, and job discovery from the pilot.
+
+1. Week 1 after approval: sample employer boards, confirm authorization and source mapping, label fixtures, and design the report.
+2. Week 2: build input, official-source lookup and evidence states.
+3. Week 3: add bounded AI extraction, payment and URL checks, fallback behavior, and edge-case testing.
+4. Week 4: run held-out evaluation, conduct pilot walkthroughs, fix issues, and prepare the approved demo and evidence.
+
+### Privacy, security and false positives
+
+- Prompt users to redact names, phone numbers, email local parts, ID and bank details, and tokens in links. Preview the exact payload before remote model submission. Keep raw messages out of persistence, telemetry, prompts in the Evidence Pack, and routine logs. Confirm runtime model retention and deployment before processing real submissions. [OpenAI API data controls](https://developers.openai.com/api/docs/guides/your-data)
+- Render excerpts as text, validate AI fields against original input, and give the model no tools or influence over outbound requests. Restrict server egress to configured official feeds and approved model endpoints, bound input size and traffic, and keep provider secrets server-side. [OWASP SSRF guidance](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html)
+- Avoid verdicts like genuine, safe, or fake company. Distinguish conflicting, missing, and stale evidence. Validate negations, voluntary services, normal third-party invitations, same-title requisitions, copied jobs, and source outages.
+
+### Proposed stage acceptance and validation
+
+Use a held-out set of at least 60 labeled synthetic or consented redacted cases with at least 20 payment-demand and 20 fee-free examples. Label exact-match, ambiguous, outside-coverage, and unavailable-source cases in advance. Record counts and errors separately for each dimension. These are pilot thresholds and do not establish population-level performance.
+
+| Measure | Proposed target |
+| --- | --- |
+| Evidence traceability and uncertainty | Every official match cites the source and retrieval time. Every payment flag quotes an exact excerpt. Zero official matches for wrong-company, ambiguous, stale-only, or out-of-scope cases. Zero sender confirmations inferred from a matched role. |
+| Payment check | At least 90% recall for explicit required fees and at most 10% false-positive rate on labeled fee-free controls. Include no-fee wording, optional services, and payment warnings. |
+| Privacy and resilience | Zero outbound fetches to submitted destinations during checks. Zero test message markers in logs, telemetry, or storage. Expected degraded report on model timeout and feed outage. |
+| User outcome | In a paired, counterbalanced walkthrough with at least five applicants, at least four distinguish opening corroboration from sender authorization. Target at least 30% lower median time than manual checking to find an official next step, with no lower decision accuracy on the paired cases. |
+
+### Codex capabilities and evidence across eight stages
+
+| Stage | Codex capability and artifact |
+| --- | --- |
+| Understand | Source research, competitor comparison, use-case synthesis, provisional requirements |
+| Plan | Backlog sequencing, estimates, dependencies, coverage gate and scope decisions |
+| Design | Data flow, trust boundaries, evidence rules, architecture and threat-model review |
+| Build | Workspace inspection and edits, dependency integration, build commands, reviewed diffs |
+| Test | Fixture design, test execution, measured results and failure diagnosis |
+| Review | Diff and requirement review, defensive security and privacy review, human disposition |
+| Deploy | Deployment preparation, configuration review, authorized smoke checks |
+| Operate and reflect | Redacted diagnostics, retry and outage walkthroughs, pilot results, retrospective |
+
+Use higher reasoning effort when available for architecture, threat modeling and ambiguous failure analysis. Use standard effort for routine edits and focused execution. Capture the actual model and effort visible in the app for each session, the reason for selection, prompt reference, artifacts, observed results, and human decisions. Keep the product runtime model separate. Eight labels remain provisional pending the official rubric. [OpenAI Codex](https://openai.com/codex/)
+
+**Codex session 005:** Reviewed public competitor, employer API, privacy and security documentation. Drafted the scoped requirements and proposed acceptance targets. Employer coverage, competitor behavior on shared fixtures, and user outcomes remain untested. Exact visible model and effort pending. Requirements approval pending. No implementation.
+
+## Stage 1 · Understand
+
+### Discovery update · Job verification pivot
+
+The builder challenged the value of discovery because LinkedIn and Naukri already surface openings. The proposed focus is checking a job or recruiting message before a candidate shares sensitive information, pays, or follows a link. The earlier CareerPilot proposal below remains the discovery record. Requirements for the new direction are provisional.
+
+**Problem worth testing:** Can an applicant quickly establish whether a claimed opening exists on an official employer source, whether the outreach channel has independent corroboration, and what to do with unresolved evidence?
+
+Naukri publishes fraud guidance, India's National Career Service warns about phishing and advance fees, and Bitdefender Scamio already analyzes suspicious messages and links. The proposed differentiation is matching the specific requisition to an employer-controlled source, checking the contact channel independently, and citing both in a single result. [Naukri Security Centre](https://company.naukri.com/landing-page/fakejobtrend/new/index.html) · [National Career Service advisory](https://jan-sampark.nic.in/campaigns/2023/16-Aug/NCS3/index.html) · [Bitdefender Scamio](https://www.bitdefender.com/en-us/consumer/scamio)
+
+**Proposed one-month boundary:** An India-focused pilot for a small employer allowlist. Accept pasted job text or a redacted recruiting message, with optional sender domain and requisition ID. Java 17 and Spring Boot handle official feed ingestion, source matching, rules and evidence presentation. AI extracts claims and highlights supporting text. Rule-based checks flag payment requests and discrepancies. Validate destination hostnames from pasted URLs without loading them. Keep raw messages out of persistent storage and logs by default. Use synthetic or consented, redacted material for demos.
+
+**Evidence model:** Record opening corroboration, contact-channel corroboration and risk signals independently. An official job match cannot authenticate a sender. An unavailable feed or absent match leaves the opening unconfirmed. Stale, filled, privately recruited and intentionally misleading roles can look similar from public data. Offer a next step through an independently sourced employer contact.
+
+**Feasibility:** Moderate for a curated demo. Broad verification is high complexity because of fragmented employer coverage, conflicting information, and limited visibility into recruiters and hiring intent. Originality is moderate and user value is potentially high before a costly or irreversible step. Validate with genuine postings, copied roles paired with impersonation, stale listings, and legitimate third-party or private postings. Track supported employer coverage, false reassurance, and time to find an official next step versus manual checking. No user or integration tests performed in this pass.
+
+**Codex session 003:** Evaluated the builder's pivot and reviewed existing tools and public advisories. Proposed independent evidence checks and an abstention state. Updated this pack. Exact visible model and reasoning effort remain pending. No implementation. Scope choice pending builder feedback.
+
+### Builder examples and proposed first demo
+
+- **Lead scenario:** A LinkedIn post advertised a role for someone with 2+ years of experience and directed applicants to WhatsApp. The channel advertised paid packages for access to jobs at other companies. Flag the shift from a specific opening to a paid package and leave the opening and contact channel unconfirmed unless independently corroborated.
+- **Second scenario:** After applying through Naukri, the builder received a shortlist message with an external interview link and a required platform fee. Flag the fee as a condition of attending the interview. Check the employer's official job source and any published confirmation of the interview provider. Treat a missing confirmation as unresolved.
+
+These are builder-reported experiences. The companies, links, and underlying intent were not independently verified. Use fictionalized versions in the demo and add a genuine third-party interview invitation as a comparison case. Treat WhatsApp and external interview providers as context. The key signal in these examples is the request for payment. The result should cite the pasted evidence and point to an independently sourced employer channel for confirmation.
+
+**Codex session 004:** Recorded the builder's discovery evidence and proposed demo order. Exact visible model and reasoning effort remain pending. No implementation.
+
+**Status:** Discovery complete for this pass. Requirements are provisional pending the builder's answers and user validation.
+
+### Problem and initial audience
+
+Active applicants spread job discovery, application status, and learning across job boards, inboxes, and notes. The product hypothesis is that early-career backend developers juggling multiple applications will benefit from one short daily list of decisions alongside the evidence behind each item.
+
+Start with Java/Spring Boot developers with roughly 1–4 years of experience in one market. This is a proposed segment, chosen for the builder's domain familiarity and the ability to curate a useful set of postings and learning resources. Validate the pain with 3–5 applicants. Ask them to walk through their last job search session, show how they tracked the most recent application status, and describe a follow-up or learning decision they delayed. Then test the same tasks with a mock daily view.
+
+### Existing solutions and originality
+
+| Product | Relevant overlap |
+| --- | --- |
+| Simplify | Job matches, tracking, and Gmail-based status suggestions. [Simplify tracker comparison](https://simplify.jobs/blog/best-job-application-trackers-2026) |
+| Teal | Job tracking, match scoring, recruiter guidance, and stage-based next steps. [Teal job tracker](https://www.tealhq.com/tools/job-tracker) · [Stage guidance](https://help.tealhq.com/en/articles/9530119-job-tracker-guidance) |
+| Jobscan | Resume-based job ranking, match-rate analysis, and tracking. [Job Matcher](https://www.jobscan.co/job-search) · [Job Tracker](https://www.jobscan.co/job-tracker) |
+
+**Assessment:** The feature list has substantial overlap. User value is potentially high for people with several active applications, pending discovery. The strongest differentiation hypothesis is a daily queue that prioritizes apply, learn, and follow-up decisions together, with a posting requirement, recurring skill signal, or application event behind each suggestion. For example, show that Kafka appeared as a required skill in three recent target roles, link each role, and offer one curated exercise. Validate whether this changes what applicants do next compared with their current tools.
+
+### Provisional requirements and feasibility
+
+Assume one developer and four weeks. Java 17 and Spring Boot are a good fit for scheduled imports, application workflows, and consistent rule-based ranking. Use a modular monolith with PostgreSQL as a provisional architecture. AI can extract structured signals from job descriptions and candidate-selected messages and draft follow-ups. Application state, eligibility rules, and reminder timing should be governed by application logic and user decisions.
+
+| Capability | Proposed boundary and acceptance example | Complexity |
+| --- | --- | --- |
+| Daily discovery | Refresh a curated set of employer boards once a day. Deduplicate and show the source, last checked time, match reasons, and explicit trade-offs for skills, experience, location, salary, and preferences. Unknown salary remains unknown. A failed refresh preserves the previous data and displays its age. | Medium. Feed coverage for the chosen market needs a sample. [Greenhouse Job Board API](https://docs.greenhouse.io/job-board) · [Lever Postings API](https://github.com/lever/postings-api) |
+| Skill gaps and resources | Separate required and preferred skills, cite the relevant listing text, and show skills as unconfirmed when the profile has insufficient evidence. Prioritize recurring gaps and recommend only links from a curated catalog. | Medium. Skill aliases and ambiguous requirements need review. |
+| Application status | Start with manual tracking and a candidate-selected recruiting email excerpt. Suggest a status with a supporting signal. If two applications fit the same message, ask the user. Apply status changes after confirmation and prevent duplicate events. | Medium for selected excerpts. High for live inbox authorization, sync, and event matching. The excerpt flow is a fallback and only partially fulfills the authorized integration goal. |
+| Stale applications | Use a configurable waiting period based on the last meaningful event and respect promised reply dates, closed statuses, and snoozes. Label a stale record as having no update recorded. | Low to medium. Inbox coverage affects how much the label can tell the applicant. |
+| Recruiter channels and drafts | Prefer the relevant application thread or an official careers/contact page. Show the source for any published professional contact and surface when no channel is available. Draft from confirmed role, company, and timeline details for the user to edit and send. | Medium with curated channels. High and unreliable for broad contact discovery. |
+| Dashboard and notifications | Group matched roles, learning priorities, and follow-ups into a single daily in-app digest in the user's time zone. A repeated scheduled run produces one digest for the same day. | Low to medium. External delivery can follow scope confirmation. |
+
+### Privacy and constraints
+
+- Gmail read-only access is restricted. Public use requires verification as applicable, and server storage or transmission of restricted-scope data can trigger a security assessment. Microsoft Graph has delegated Mail.Read, which grants access to the signed-in user's mail, and a basic delegated scope that excludes the body. Confirm provider policies and the intended launch audience before committing to a live connector or passing its data to a model. [Gmail scopes](https://developers.google.com/workspace/gmail/api/auth/scopes) · [Microsoft Graph permissions](https://learn.microsoft.com/en-gb/graph/permissions-reference)
+- Keep mailbox access opt-in with visible scope and disconnect controls. For selected excerpts, preview the exact data before any model transfer. Minimize and redact it, exclude attachments and unrelated text, and store derived events by default. Define retention and deletion for user records and integration data before build. Store credentials securely, isolate each user's records, and keep message content and secrets out of logs and evidence.
+- Prefer employer-posted channels and role-relevant contacts explicitly published for recruiting. Account for missing contacts and unavailable or stale listings. Review feed usage terms before public deployment.
+- Treat email and postings as untrusted input. Validate model output against the available sources and supported statuses. Preserve user control of transitions and outbound messages. Treat missing salary, unclear seniority, and ambiguous emails as unknown.
+
+### Validation plan and stage exit
+
+1. Confirm the first user segment, market, and deliverable with the builder.
+2. Sample employer feeds in that market for matching roles, salary availability, duplicate postings, and official recruitment channels.
+3. Run user interviews and a walkthrough against each candidate's usual workflow. Capture which recommended actions they would take and why.
+4. Proposed MVP validation targets are at least three useful results in the top five where five are available, at least 90% correct suggested status changes on a labeled synthetic set with suggestion coverage reported separately, and a shorter time to choose the next action than in the user's current workflow. Test that ambiguous events stay pending, and check drafts for invented facts. These are proposed targets, with zero measured outcomes so far.
+
+## Eight-stage evidence index
+
+The labels below are a provisional working sequence. Align them to the challenge's official rubric when available. The public [GeeksforGeeks activation guide](https://media.geeksforgeeks.org/auth-dashboard-uploads/main.pdf#page=1) identifies the one-month challenge. The definitive eight labels for this submission are still to be confirmed.
+
+| Stage | Status | Evidence planned |
+| --- | --- | --- |
+| 1. Understand | Approved | Problem, discovery inputs, competitor sources, approved requirements and decisions |
+| 2. Plan | Approved | Prioritized backlog, schedule, dependencies, release gates and capacity adjustment |
+| 3. Design | Approved | Architecture, data flows, threat model, decision records, AI boundaries and traceability |
+| 4. Build | Project Foundation | Prompt references, reviewed changes, commit references, feature demo |
+| 5. Test | Pending | Test setup, fixtures, commands, observed results, defects |
+| 6. Review | Pending | Review findings, accepted fixes, remaining risks and decisions |
+| 7. Deploy | Pending | Deployment configuration, smoke checks, demo URL or recording |
+| 8. Operate and reflect | Pending | Operational checks, user feedback, measured outcomes, retrospective |
+
+## Codex session log
+
+| Field | Entry 001 |
+| --- | --- |
+| Stage and task | Understand. Evaluate the CareerPilot AI proposal and prepare discovery and requirements evidence without implementation. |
+| Model selection | Codex session. Exact model picker label pending capture from the app. |
+| Reasoning effort | App setting pending capture. Record the visible setting separately from the model label. |
+| Codex actions | Checked workspace, reviewed competitor and provider sources, drafted this pack. |
+| Candidate decisions and rationale | Narrow the segment and feed scope to make relevance measurable. Keep human confirmation for status changes. Design around user-selected email excerpts while the live connector decision is open. |
+| Outcome and verification | Created a Markdown discovery and evidence record. Source claims were checked against linked documentation. User demand, data coverage, and integration behavior remain to be tested. |
+| Human review and artifacts | Requirements pending builder feedback. Attach a redacted screenshot or chat reference for the prompt and result, and capture the model picker and effort if visible. |
+
+For each later Codex session, append the stage, date, prompt or chat reference, exact visible model and effort, why they were selected, tools and resulting artifacts, human decisions, and verified outcome or blocker. Keep Codex authoring settings distinct from the product's runtime model. Record short decision rationales and redact credentials and personal data.

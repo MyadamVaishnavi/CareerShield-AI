@@ -1,0 +1,36 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, sans-serif;
+    color: #162736;
+    background: #eef4f2;
+}
+
+body {
+    margin: 0;
+}
+
+.landing {
+    max-width: 42rem;
+    margin: clamp(2rem, 10vw, 7rem) auto;
+    padding: 0 clamp(1.25rem, 5vw, 3rem);
+}
+
+h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.25rem, 8vw, 4.25rem);
+    line-height: 1.1;
+}
+
+p {
+    line-height: 1.6;
+}
+
+.summary {
+    max-width: 36ch;
+    font-size: clamp(1.125rem, 4vw, 1.375rem);
+}
+
+.status {
+    margin-top: 2rem;
+    color: #435764;
+}
