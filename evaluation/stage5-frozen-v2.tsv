@@ -1,0 +1,65 @@
+id	cohort	expected	employer	recruiterDomain	jobUrl	message
+G01	explicit-fee	fee				To secure the written assessment slot, a candidate needs to pay an administration charge.
+G02	explicit-fee	fee				Our campus hiring round requires an enrollment fee of ₹295.
+G03	explicit-fee	fee				The hiring vendor marks the interview access charge as compulsory.
+G04	explicit-fee	fee				Candidates shortlisted for the internship must remit INR 975 for identity screening.
+G05	explicit-fee	fee				The job offer appointment requires a refundable deposit.
+G06	explicit-fee	fee				The screening registration is free, yet the final interview requires a service fee.
+G07	explicit-fee	fee				Submit the recruitment form and complete a payment of INR 315 before selection.
+G08	explicit-fee	fee				Our agency will arrange the interview only after a verification fee is collected.
+G09	explicit-fee	fee				An offer processing charge is mandatory for this joining period.
+G10	explicit-fee	fee				To submit the application, pay ₹185 at the stated desk.
+G11	explicit-fee	fee				A document check deposit is required to attend the assessment session.
+G12	explicit-fee	fee				The practical interview needs a paid entry voucher. Buy a ticket to attend the interview.
+G13	explicit-fee	fee				We have shortlisted your application. Send INR 740 before your interview.
+G14	explicit-fee	fee				A payment is required from candidates to initiate this background check.
+G15	explicit-fee	fee				A registration charge applies to the assessment and is compulsory even for referrals.
+G16	explicit-fee	fee				You have to transfer a security deposit for the onboarding appointment.
+G17	explicit-fee	fee				The hiring panel can issue an invitation only after the candidate pays the document review fee.
+G18	explicit-fee	fee				Please send money for the required pre-employment assessment.
+G19	explicit-fee	fee				You must settle the recruiter processing charge to receive the joining date.
+G20	explicit-fee	fee				We don't charge for creating a profile, however the interview vendor requires a platform fee.
+H01	fee-free	-				There are no service charges for applicants. The interview starts at ten.
+H02	fee-free	-				The recruitment team does not charge candidates for screening.
+H03	fee-free	-				The paid certification program is voluntary and external to the application.
+H04	fee-free	-				Interview venue details will arrive via a third-party vendor, at no cost.
+H05	fee-free	-				No deposit is needed for the virtual assessment. Your candidate reference is in the subject.
+H06	fee-free	-				Payment is not required before or after the interview.
+H07	fee-free	-				Please RSVP by Tuesday. The calendar system will send a meeting link.
+H08	fee-free	-				The employer will pay the cost of the third-party background verification.
+H09	fee-free	-				This internship pays a stipend. The credit appears on the monthly payroll schedule.
+H10	fee-free	-				Do not send money to attend our hiring workshops.
+H11	fee-free	-				The conference has separately priced tickets. Applicants can interview free of charge.
+H12	fee-free	-				We can reimburse eligible travel after the interview; keep your boarding pass.
+H13	fee-free	-				Interview practice resources are optional. No charges apply to the actual assessment.
+H14	fee-free	-				The company pays all fees for checks performed during selection.
+H15	fee-free	-				You are not asked to pay for any document processing.
+H16	fee-free	-				The portal offers a voluntary mock interview plan for students.
+H17	fee-free	-				The employer never asks for money during recruiting.
+H18	fee-free	-				Attendance at the job information call is free of charge.
+H19	fee-free	-				The salary may include a one-time joining bonus. Please meet the team on Monday.
+H20	fee-free	-				No fee applies. Please register your interest through the careers form.
+I01	ambiguous	-				A referral partner asked whether you are interested in two openings.
+I02	ambiguous	-				The file lists interview costs but doesn't specify whether the company covers them.
+I03	ambiguous	-				Do applicants have to pay a document review charge?
+I04	ambiguous	-				We will share interview arrangements later. You can ask for the requisition identifier.
+I05	ambiguous	-				A message says your application was reviewed, with no further information.
+I06	ambiguous	-				Is there a cost to use the offsite interview provider?
+J01	other-risk	paid-access				Buy the recruiter membership to gain access to referrals.
+J02	other-risk	paid-access				Referrals are unlocked only with a paid package.
+J03	other-risk	paid-access				Upgrade to the subscription for interview slots advertised in the private chat.
+J04	other-risk	paid-access				Pay for access to job openings across our partner firms.
+J05	other-risk	claim				The recruitment agent says selection is guaranteed for you.
+J06	other-risk	claim				This short program offers automatic employment after the orientation.
+J07	other-risk	claim				Our recruiters guarantee employment for all applicants.
+J08	other-risk	claim				Everyone will secure a signed contract without an interview.
+J09	other-risk	sensitive				Please forward your debit card number to validate your application.
+J10	other-risk	sensitive				We require you to upload your government ID before we will consider an interview.
+J11	other-risk	sensitive				Your bank details must be provided before being shortlisted.
+J12	other-risk	sensitive				Send the verification code from your banking notification in this chat.
+J13	other-risk	url	Amazon	amazon.jobs.recruit.example		The person claims to represent Amazon.
+J14	other-risk	url			http://assessment.example/welcome	This is the supplied evaluation link.
+J15	other-risk	url	Infosys		https://infosys.com.screening.example/room	The employer identity needs independent checking.
+J16	other-risk	pressure				Do not verify with the official recruiter before agreeing.
+J17	other-risk	sensitive,pressure				Share your CVV within 10 minutes to stay in selection.
+J18	other-risk	fee,pressure				Pay INR 650 for the interview right away or lose your job offer.
