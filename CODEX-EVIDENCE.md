@@ -32,6 +32,21 @@ Glean same-day sample: the job board displayed five Bangalore entries. Individua
 
 **Unresolved gate:** Record explicit applicable permission and a repeatable first-party board mapping for one source, then verify at least five live India IDs across two distinct days. Keep the app guided until both gates pass. The fallback choice is an alternative explicitly authorized source with India coverage, or builder approval of a revised release gate if no eligible source is found. Synthetic test data never count toward the live release gate.
 
+### Day 1 direct public-source probe · 2026-12-27
+
+**Codex session 013:** The builder clarified that first-day verification should continue, the second day must occur on a distinct real date, and no source may be enabled before every requirement passes. Exact visible Codex model and reasoning effort remain unavailable. The documented public URLs were each queried once from the shell with curl, a 12-second timeout, a 512 KiB cap, and no redirect following, credentials or retries. Response bodies were examined in memory. Timestamps below are local UTC clock readings at successful response completion. They do not assert when upstream content was published or cached.
+
+| Candidate | UTC retrieval | HTTP outcome and India evidence |
+| --- | --- | --- |
+| Glean | 2026-12-27T17:12:41.5309763Z | HTTP 200 with JSON. 13 postings had India, Bangalore, or Bengaluru in the location field. Six sampled exact IDs were present with Bangalore, India: `4766971005`, `4755669005`, `4762047005`, `4006731005`, `4012745005`, `4747460005`. This includes the ID the earlier web tool could not open individually. [Public endpoint](https://boards-api.greenhouse.io/v1/boards/gleanwork/jobs) |
+| HackerRank | 2026-12-27T17:12:42.4574383Z | HTTP 200 with JSON. 17 postings had India, Bangalore, or Bengaluru in the location field. Five sampled exact IDs were present: `8232868`, `6993983`, `8273522`, `7824249` in Bangalore, and `7461142` in Bengaluru. This resolves the earlier uncertainty about direct JSON accessibility for today only. [Public endpoint](https://boards-api.greenhouse.io/v1/boards/hackerrank/jobs) |
+
+**Completed:** First-day read-only probe, registry inspection and previous guided/adapter/evidence implementation. Direct feed accessibility and India coverage were observed for both candidates on this date. No production employer route has an adapter binding. Added a deterministic guard test in `OpeningVerifierTest` that requires bindings to remain empty while eligibility is open.
+
+**Regression result:** `mvnw.cmd --offline --batch-mode --no-transfer-progress verify` on Java 17.0.21.1 returned BUILD SUCCESS with 102 tests, zero failures, zero errors, and zero skips. This includes the production registry guard and does not contact the candidate boards. Follow-up commit: “Record day-one employer feed checks and guard activation”. The earlier `milestone-employer-guided` tag remains at `7a8bfd4`.
+
+**Pending:** Applicable permission to cache and display listing metadata in CareerShield's public MVP, documented employer-to-board provenance as needed for the selected source, and a new operator-run check on a distinct real date for the same candidate and at least five India IDs. Record actual timestamps, source URLs and outcomes again. Keep the production registry guided only until all requirements are met. No second-day request, activation, or release gate completion occurred.
+
 ### Implementation and controlled verification
 
 - Added employer registry, posting and outcome models, adapter interface, exact ID verifier and bounded public-metadata cache under `com.careershield.employer`. Fresh retrievals can be reused for fifteen minutes. Historical matches survive an outage for up to 24 hours and remain unresolved. The original source retrieval timestamp is preserved. The LRU cache is capped at eight source snapshots and 2,000 posts per snapshot. Backoff honors applicable provider Retry-After responses.

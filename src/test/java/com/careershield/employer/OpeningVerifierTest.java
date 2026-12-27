@@ -31,6 +31,14 @@ class OpeningVerifierTest {
     private final EmployerAdapter adapter = mock(EmployerAdapter.class);
     private final MutableClock clock = new MutableClock();
 
+    @Test
+    void productionRegistryHasNoLiveBindingsWhileTheEligibilityGateIsOpen() {
+        assertThat(new EmployerRegistry().reviewedEmployers())
+                .allSatisfy(employer -> assertThat(employer.source())
+                        .as("Automated eligibility for %s is pending", employer.name())
+                        .isNull());
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {"Accenture", "Amazon", "Walmart Global Tech", "CGI India", "Infosys Limited"})
     void guidedEmployersHaveReviewedLinksAndNeverTriggerAnAdapter(String name) {
