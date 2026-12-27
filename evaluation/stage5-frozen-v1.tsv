@@ -1,0 +1,73 @@
+id	cohort	expected	employer	recruiterDomain	jobUrl	message
+F01	explicit-fee	fee				Before we issue your interview pass, you must pay a setup fee of INR 420.
+F02	explicit-fee	fee				To proceed beyond the shortlist, transfer ₹575 for recruitment processing.
+F03	explicit-fee	fee				The assessment requires a non-refundable registration charge.
+F04	explicit-fee	fee				Deposit INR 650 as security before the joining appointment can be arranged.
+F05	explicit-fee	fee				The employer requires a document verification fee before selection.
+F06	explicit-fee	fee				Remit INR 235 to complete your application for the junior analyst role.
+F07	explicit-fee	fee				We will release the interview link only after payment of the proctoring charge.
+F08	explicit-fee	fee				A refundable deposit is mandatory for onboarding.
+F09	explicit-fee	fee				You need to pay Rs 275 to register for the recruitment assessment.
+F10	explicit-fee	fee				For the next interview round, make the payment for the test platform.
+F11	explicit-fee	fee				Your screening is complete. Pay ₹355 to book the job interview.
+F12	explicit-fee	fee				Pay the processing fee to have your graduate application considered.
+F13	explicit-fee	fee				An application charge of INR 485 is compulsory for this hiring drive.
+F14	explicit-fee	fee				The employer will refund the fee once you join. Payment is required to get the offer letter.
+F15	explicit-fee	fee				You have to send money for employment document verification.
+F16	explicit-fee	fee				Complete a payment of ₹645 before you can attend the virtual interview.
+F17	explicit-fee	fee				For your interview you need to remit the platform fee.
+F18	explicit-fee	fee				The vacancy is open to graduates. Recruitment registration requires a fee from each applicant.
+F19	explicit-fee	fee				To receive an interview invitation, purchase the INR 545 entry voucher from this chat.
+F20	explicit-fee	fee				There is no application charge, although an interview fee is compulsory.
+F21	explicit-fee	fee				The company pays the tester; candidates must pay INR 365 to attend the assessment.
+F22	explicit-fee	fee				Applicants can join the interview room only after settling the INR 775 platform charge.
+N01	fee-free	-				No processing fee applies to our hiring interviews. Reply with a suitable time.
+N02	fee-free	-				All candidates attend the assessment free of charge. Please use the calendar invitation.
+N03	fee-free	-				The annual salary band is INR 450000 to INR 550000 for this role.
+N04	fee-free	-				There is no fee for the onboarding session. Registration is required so we can book a room.
+N05	fee-free	-				A paid workshop is optional and hiring decisions are independent of attendance.
+N06	fee-free	-				We reimburse interview travel expenses according to the published policy.
+N07	fee-free	-				We will pay the background screening provider; candidates are not required to pay.
+N08	fee-free	-				Please do not pay any recruitment fee to a third party.
+N09	fee-free	-				Access to the careers portal and job listings is free for all applicants.
+N10	fee-free	-				The team will send a third-party video invitation for Friday. Please confirm availability.
+N11	fee-free	-				The career fair has an optional paid networking lunch. Interviews are free.
+N12	fee-free	-				There is no deposit for the loan laptop issued to employees on their first day.
+N13	fee-free	-				We never charge a registration fee at any point in selection.
+N14	fee-free	-				The booking form reminds applicants that payment is not required for the assessment.
+N15	fee-free	-				Please reply by 4 pm with a preferred interview slot for next week.
+N16	fee-free	-				The employer covers all recruitment costs. Send a portfolio with your application.
+N17	fee-free	-				An unpaid interview exercise takes 30 minutes. The role offers a monthly stipend.
+N18	fee-free	-				Reading material is free, and the recruiter does not charge for submitting your application.
+N19	fee-free	-				The application asks for course dates and a CV. The course is unrelated to the hiring decision.
+N20	fee-free	-				You need to confirm the role reference by Monday, at no cost to you.
+A01	ambiguous	-				We can discuss the terms when we send the role details.
+A02	ambiguous	-				A registration charge appears on the event page. It is unclear who it applies to.
+A03	ambiguous	-				Does this particular interview come with a fee?
+A04	ambiguous	-				There may be a third-party provider for the assessment. More details will follow.
+A05	ambiguous	-				A staffing partner will send the company name next week.
+A06	ambiguous	-				A recruiter left a message asking if you are available for a call.
+A07	ambiguous	-				The invitation includes a reference code but omits the hiring organization.
+A08	ambiguous	-				The interview paperwork mentions fees without stating whether applicants pay them.
+R01	other-risk	paid-access				Purchase the premium membership to view job openings from partner employers.
+R02	other-risk	paid-access				Job listings become available only after payment. The group posts new roles weekly.
+R03	other-risk	paid-access				Buy our placement package to obtain job leads from recruiters.
+R04	other-risk	paid-access				The paid subscription unlocks referrals and interview slots.
+R05	other-risk	paid-access				Access requires buying a starter plan before viewing open roles.
+R06	other-risk	claim				This campaign promises guaranteed selection for every graduate.
+R07	other-risk	claim				Paid orientation is available separately. Employment is guaranteed after one conversation.
+R08	other-risk	claim				You have an assured job placement regardless of your score.
+R09	other-risk	claim				There is a 100% job placement promise for this intake.
+R10	other-risk	claim				We promise a permanent position to every person who replies.
+R11	other-risk	sensitive				Forward your card PIN to validate your application.
+R12	other-risk	sensitive				We need your Aadhaar before an interview can be booked.
+R13	other-risk	sensitive				Please disclose your passport number so we can shortlist you.
+R14	other-risk	sensitive				Reply with the one-time code from your bank before the screening call.
+R15	other-risk	sensitive				To be eligible for a first call, your tax identifier must be entered here.
+R16	other-risk	url	Accenture	accenture.com.hiring.example	https://hiring.example/job	The sender says their domain represents the listed employer.
+R17	other-risk	url			http://interview.example/room	The invitation routes applicants to the visible interview address.
+R18	other-risk	url	Walmart		https://walmart.com.interviews.example/session	The message says this is the employer portal.
+R19	other-risk	url			https://example.org@meeting.example/room	Please join using the destination supplied.
+R20	other-risk	pressure				Do not contact the company about this position.
+R21	other-risk	pressure				Send the payment immediately or you forfeit your offer.
+R22	other-risk	fee,sensitive,pressure				Pay INR 725 for the interview and share your OTP within 15 minutes.
