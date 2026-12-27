@@ -16,6 +16,14 @@ public final class RuleBasedRiskEngine {
     private static final int MAX_DOMAIN_LENGTH = 254;
     private static final int MAX_EVIDENCE_PER_RULE = 3;
 
+    public static boolean supportsJobUrl(String value) {
+        return value != null && HostRules.validWebUrl(value);
+    }
+
+    public static boolean supportsRecruiterDomain(String value) {
+        return HostRules.normalizeDomain(value) != null;
+    }
+
     /**
      * Evaluates an English recruitment excerpt locally. An empty list means no supported rule
      * matched; it makes no statement about the authenticity of the outreach.

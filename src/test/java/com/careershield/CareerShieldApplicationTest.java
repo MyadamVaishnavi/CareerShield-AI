@@ -22,6 +22,6 @@ class CareerShieldApplicationTest {
     void startsAndRendersTheLandingPage() throws Exception {
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("<h1>CareerShield AI</h1>")));
+                .andExpect(content().string(containsString("<h1>Check before you trust.</h1>")));
     }
 }

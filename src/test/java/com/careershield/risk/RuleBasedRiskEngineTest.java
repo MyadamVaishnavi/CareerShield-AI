@@ -24,6 +24,7 @@ class RuleBasedRiskEngineTest {
             The interview platform fee is mandatory. | PAY-001
             You have been shortlisted. Pay Rs. 500. | PAY-001
             No application fee, but pay ₹499 to attend the interview. | PAY-001
+            No application fee, pay INR 499 to attend the interview. | PAY-001
             A background verification fee is required. | PAY-001
             Purchase our premium package to access job openings at other companies. | PAY-002
             Jobs are available only after payment. | PAY-002
@@ -142,6 +143,45 @@ class RuleBasedRiskEngineTest {
             assertThat(finding.evidence().get(0).text()).contains("other.example.net")
                     .doesNotContain("demo-secret", "fixture");
         });
+    }
+
+    @Test
+    void normalizesUnicodeHostnamesAndDetectsAnAppendedDestination() {
+        var findings = engine.evaluate(new RiskInput(null, "https://café.example.org.other.example.net/meet",
+                null, Set.of("café.example.org")));
+        assertThat(findings).singleElement().satisfies(finding -> {
+            assertThat(finding.ruleId()).isEqualTo("URL-003");
+            assertThat(finding.evidence()).extracting(RiskFinding.Evidence::text)
+                    .containsExactly("xn--caf-dma.example.org.other.example.net", "xn--caf-dma.example.org");
+        });
+    }
+
+    @Test
+    void leavesAReviewedInternationalizedDomainUnflagged() {
+        assertThat(engine.evaluate(new RiskInput(null, "https://jobs.café.example.org/opening", null,
+                Set.of("xn--caf-dma.example.org")))).isEmpty();
+    }
+
+    @Test
+    void masksAnExplicitIdentifierInSensitiveRequestEvidence() {
+        assertThat(check("Please send your passport number: FICTIONAL84 before the interview."))
+                .singleElement().satisfies(finding -> {
+                    assertThat(finding.ruleId()).isEqualTo("DATA-002");
+                    assertThat(finding.evidence().get(0).text()).contains("[redacted]").doesNotContain("FICTIONAL84");
+                });
+    }
+
+    @Test
+    void handlesALongAmbiguousInputWithoutUnboundedPatternWork() {
+        org.junit.jupiter.api.Assertions.assertTimeout(java.time.Duration.ofSeconds(2),
+                () -> assertThat(check("interview ".repeat(790))).isEmpty());
+    }
+
+    @Test
+    void keepsTheTriggerVisibleWhenItAppearsLateInALongClause() {
+        String message = "Role description ".repeat(60) + "Pay INR 899 to attend the interview";
+        assertThat(check(message)).singleElement().satisfies(finding ->
+                assertThat(finding.evidence().get(0).text()).contains("Pay INR 899"));
     }
 
     @ParameterizedTest

@@ -53,11 +53,11 @@ final class HostRules {
         }
 
         // URI parsing is local. No DNS, network lookup, redirect or URL connection is used.
-        String host = normalizeDomain(url.getHost());
+        String host = urlHost(url);
         if (host == null) {
             return;
         }
-        if (url.getRawUserInfo() != null) {
+        if (url.getRawAuthority().contains("@")) {
             emit.accept(RiskRule.URL_USER_INFO, List.of(new RiskFinding.Evidence(source,
                     "User info before destination host: " + host)));
         }
@@ -65,6 +65,38 @@ final class HostRules {
             emit.accept(RiskRule.PLAIN_HTTP, List.of(new RiskFinding.Evidence(source, "http://" + host)));
         }
         checkDomain(new RiskFinding.Evidence(source, host), reviewed, emit);
+    }
+
+    /** URI.getHost() returns null for Unicode reg-names; recover only a strict authority. */
+    private static String urlHost(URI url) {
+        if (url.getHost() != null) {
+            String host = url.getHost();
+            return url.getPort() > 65_535 ? null
+                    : host.startsWith("[") ? host.toLowerCase(Locale.ROOT) : normalizeDomain(host);
+        }
+        String authority = url.getRawAuthority();
+        if (authority == null || authority.contains("%")) {
+            return null;
+        }
+        String hostPort = authority.substring(authority.lastIndexOf('@') + 1);
+        int colon = hostPort.indexOf(':');
+        if (colon >= 0) {
+            String port = hostPort.substring(colon + 1);
+            if (!port.matches("[0-9]{1,5}") || Integer.parseInt(port) > 65_535) {
+                return null;
+            }
+        }
+        return normalizeDomain(colon < 0 ? hostPort : hostPort.substring(0, colon));
+    }
+
+    static boolean validWebUrl(String value) {
+        try {
+            URI uri = URI.create(value);
+            return ("http".equalsIgnoreCase(uri.getScheme()) || "https".equalsIgnoreCase(uri.getScheme()))
+                    && urlHost(uri) != null;
+        } catch (IllegalArgumentException exception) {
+            return false;
+        }
     }
 
     private static void checkDomain(RiskFinding.Evidence observed, List<String> reviewed,
@@ -81,7 +113,7 @@ final class HostRules {
                         observed, new RiskFinding.Evidence(REVIEWED_DOMAIN, domain))));
     }
 
-    private static String normalizeDomain(String input) {
+    static String normalizeDomain(String input) {
         if (input == null) {
             return null;
         }

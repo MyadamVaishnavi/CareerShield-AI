@@ -1,5 +1,32 @@
 # CareerShield AI · Codex Evidence Pack
 
+## Stage 4 · Build · Responsive UI and Risk Engine Integration
+
+**Builder decisions:** Approved the risk engine subject to focused review and authorized the responsive UI, baseline API and verification workflow only. Preserve `b60c6c8` and `milestone-risk-engine`. Employer integrations, AI, purchases and publication remain outside this milestone.
+
+**Codex session 011:** Exact visible model and reasoning effort were unavailable to the agent and were not changed. Used a targeted code review followed by unit, request-to-report and real-browser checks. This combination distinguishes confirmed regression behavior from visual behavior and detection accuracy.
+
+### Focused review
+
+| Area | Finding and action |
+| --- | --- |
+| Payment context and ambiguity | A no-fee clause could swallow a following comma-separated payment demand. Split explicit follow-on directives and added a regression. Retained legitimate ordinary invitation, optional purchase, no-fee, ambiguous question and salary controls. |
+| Hostnames and Unicode | Java URI host lookup can omit textual Unicode hosts. Added strict local authority parsing and IDN conversion, port validation and shared URL/domain validation for the HTTP boundary. Added reviewed IDN and misleading appended-host cases. No DNS or redirects. Unrecognized or visually confusable names without a known match do not establish identity. |
+| Input and disclosure | Added bounded request/body checks and regression coverage for long rule inputs. Scoped visible evidence around late-in-clause triggers and masked more explicit identifier labels. Report markup escapes evidence and never links user-submitted URLs. Redaction is pattern-based and users should remove personal information before submission. |
+| Architecture | The two controllers share the same service and local rules. Confirmed and unresolved statuses remain independent of risk indicators. There is no hosted-model or outbound verification path in this release. |
+
+**Files:** Updated `pom.xml` with the locally served Bootstrap 5.3.8 WebJar; its 5.3.9 classic WebJar path returned 404 from Maven Central. Added request guard, verification DTO/service/report, JSON controller, application logging configuration, demo JavaScript and workflow/security tests. Updated the Thymeleaf page, styles, page controller, risk parsers and their JUnit regressions. The sample cases are fictional development materials, never used as held-out accuracy evidence.
+
+**Developer checks:** Initial Maven clean verify passed through 70 tests; removed an accidental duplicate WebJar declaration from that iteration. An intermediate verify passed 72 tests. The first browser smoke exercised all four scenarios and confirmed the 360 px layout; its network assertion was too broad and rejected an embedded Bootstrap data image. Refined the assertion to distinguish embedded images from network requests. Final command and results below.
+
+**Final Maven verification:** `mvnw.cmd --offline --batch-mode --no-transfer-progress verify` on Java 17.0.21.1 returned BUILD SUCCESS. 73 tests passed (61 risk, 9 workflow, 2 guard, 1 startup), with 0 failures, 0 errors, 0 skipped. MockMvc covered the page, JSON, malformed/empty/oversized requests, escaping, safe errors, same-origin guard behavior and local Bootstrap. The loopback URL trap observed zero requests. Fictional secret markers were absent from captured app logging. These are development and integration checks. No held-out detection accuracy was measured.
+
+**Real browser smoke:** Ran the packaged JAR on an ephemeral loopback port and used a temporary Node/Edge DevTools script under `target` to click and submit all four samples. LinkedIn returned PAY-002 and Naukri returned PAY-001. Legitimate and ambiguous examples returned no indicator. All four kept opening and recruiter authorization unresolved. No horizontal overflow at 360, 768 or 1280 px. Browser HTTP requests remained local. A real HTTP JSON check returned 200 and its fictional sensitive marker was absent from both the response and captured application output. Stopped the local smoke processes afterward.
+
+**Screenshots:** [Desktop LinkedIn package report](./evidence/ui-desktop.png) and [360 px mobile interview-fee report](./evidence/ui-mobile.png). Both use fictional examples.
+
+**Commit and limits:** Local tag `milestone-responsive-ui` identifies the reviewed commit. Scope is rule-based intake and reporting. Employer verification, hosted AI, production proxy log/egress checks, full multilingual/confusable detection, public deployment and held-out evaluation remain open. No remote or paid service was used.
+
 ## Stage 4 · Build · Rule-Based Risk Detection Engine
 
 **Builder decisions:** Approved Project Foundation at `2c648aa` and authorized this milestone only. Preserve `milestone-foundation` at that commit. Keep the engine usable for any employer without AI, keep evaluation data separate, and pause before the next milestone.

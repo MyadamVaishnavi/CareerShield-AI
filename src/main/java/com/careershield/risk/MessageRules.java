@@ -12,7 +12,8 @@ final class MessageRules {
 
     // Separate adjacent claims so a no-fee statement cannot suppress a subsequent demand.
     private static final Pattern CLAUSE_BREAK = Pattern.compile(
-            "(?i)[\\r\\n!;]+|(?<=\\?)\\s+|(?<!\\brs)\\.(?=\\s|$)|(?<=\\s)(?:but|however)\\b,?");
+            "(?i)[\\r\\n!;]+|(?<=\\?)\\s+|(?<!\\brs)\\.(?=\\s|$)|(?<=\\s)(?:but|however)\\b,?"
+                    + "|,(?=\\s*(?:please\\s+)?(?:pay|send|transfer|upload|share)\\b)");
     private static final Pattern PAYMENT = words("pay|payment|fees?|charges?|deposits?|money|upi|₹|inr|rs\\.?");
     private static final Pattern PAYMENT_DIRECTIVE = pattern(
             "\\b(?:pay|send|transfer|deposit|remit)\\s+(?:a\\s+|the\\s+|us\\s+|via\\s+|to\\s+)?"
@@ -58,7 +59,7 @@ final class MessageRules {
             "aadhaar|aadhar|pan\\s+(?:card|number)|passport(?:\\s+(?:number|copy))?|government\\s+id|"
                     + "bank\\s+(?:account|details|statement)|account\\s+number|identity\\s+(?:card|document)");
     private static final Pattern SENSITIVE_NEGATED = pattern(
-            "\\b(?:do\\s+not|don't|don’t|never)\\s+(?:send|share|provide|submit|upload|enter|disclose|ask)|"
+            "\\b(?:do\\s+not|don't|don’t|never)\\s+(?:send|share|provide|submit|upload|enter|disclose|ask|request)|"
                     + "\\bno\\s+(?:password|otp|documents?|bank\\s+details)\\s+(?:is\\s+|are\\s+)?(?:required|needed)|"
                     + "\\b(?:otp|password|bank\\s+details|documents?)\\s+(?:is\\s+|are\\s+)?not\\s+(?:required|needed)");
     private static final Pattern PORTAL_WORKFLOW = pattern(
@@ -84,7 +85,8 @@ final class MessageRules {
     private static final Pattern LINK = pattern("https?://[^\\s<>]+");
     private static final Pattern EMAIL = pattern("[\\p{L}\\p{N}._%+-]+@[\\p{L}\\p{N}.-]+\\.[\\p{L}]{2,}");
     private static final Pattern SECRET_VALUE = pattern(
-            "\\b((?:otp|password|passcode|cvv|(?:upi\\s+|card\\s+)?pin)\\s*(?:is\\s+|[:=]\\s*))[^\\s,;]+");
+            "\\b((?:otp|password|passcode|cvv|(?:upi\\s+|card\\s+)?pin|account\\s+number|pan\\s+number|"
+                    + "passport\\s+number|aadhaar(?:\\s+number)?)\\s*(?:is\\s+|[:=]\\s*))[^\\s,;]+");
     private static final Pattern DIGITS = pattern("\\b\\d(?:[ -]?\\d){3,}\\b");
 
     private MessageRules() {}
@@ -103,7 +105,7 @@ final class MessageRules {
             previousRecruitmentContext = recruitmentContext ? excerpt : null;
             checkSensitiveData(clause, excerpt, emit);
             if (matches(GUARANTEE, clause) && !matches(GUARANTEE_NEGATED, clause)) {
-                emit.accept(RiskRule.GUARANTEED_PLACEMENT, evidence(excerpt));
+                emit.accept(RiskRule.GUARANTEED_PLACEMENT, evidence(excerpt, GUARANTEE));
             }
             boolean paymentDemand = matches(PAYMENT_DIRECTIVE, clause) && !matches(PAYMENT_NEGATED, clause)
                     && !matches(OPTIONAL, clause) && !matches(EMPLOYER_PAYS, clause);
@@ -112,7 +114,9 @@ final class MessageRules {
             boolean timedOrThreatenedDemand = (paymentDemand || sensitiveDemand)
                     && (matches(SHORT_DEADLINE, clause) || matches(COERCION, clause));
             if (timedOrThreatenedDemand || matches(DISCOURAGES_VERIFICATION, clause)) {
-                emit.accept(RiskRule.PRESSURE, evidence(excerpt));
+                Pattern anchor = matches(DISCOURAGES_VERIFICATION, clause) ? DISCOURAGES_VERIFICATION
+                        : matches(COERCION, clause) ? COERCION : SHORT_DEADLINE;
+                emit.accept(RiskRule.PRESSURE, evidence(excerpt, anchor));
             }
         }
     }
@@ -123,13 +127,14 @@ final class MessageRules {
             return;
         }
         if (matches(PAID_ACCESS, clause)) {
-            emit.accept(RiskRule.PAID_JOB_ACCESS, evidence(excerpt));
+            emit.accept(RiskRule.PAID_JOB_ACCESS, evidence(excerpt, PAID_ACCESS));
         } else if ((recruitmentContext || previousContext != null)
                 && (matches(PAYMENT_DIRECTIVE, clause)
                 || matches(PAYMENT, clause) && matches(PAYMENT_REQUIREMENT, clause))) {
+            Pattern anchor = matches(PAYMENT_DIRECTIVE, clause) ? PAYMENT_DIRECTIVE : PAYMENT;
             List<RiskFinding.Evidence> supportingEvidence = recruitmentContext
-                    ? evidence(excerpt)
-                    : List.of(toEvidence(excerpt), toEvidence(previousContext));
+                    ? evidence(excerpt, anchor)
+                    : List.of(toEvidence(excerpt, anchor), toEvidence(previousContext, RECRUITMENT_STEP));
             emit.accept(RiskRule.REQUIRED_FEE, supportingEvidence);
         }
     }
@@ -140,22 +145,52 @@ final class MessageRules {
             return;
         }
         if (matches(SECRET, clause)) {
-            emit.accept(RiskRule.CREDENTIAL_REQUEST, evidence(excerpt));
+            emit.accept(RiskRule.CREDENTIAL_REQUEST, evidence(excerpt, SECRET));
         } else if (matches(PERSONAL_DATA, clause) && !matches(PORTAL_WORKFLOW, clause)) {
-            emit.accept(RiskRule.EARLY_PERSONAL_DATA, evidence(excerpt));
+            emit.accept(RiskRule.EARLY_PERSONAL_DATA, evidence(excerpt, PERSONAL_DATA));
         }
     }
 
-    private static List<RiskFinding.Evidence> evidence(Excerpt excerpt) {
-        return List.of(toEvidence(excerpt));
+    private static List<RiskFinding.Evidence> evidence(Excerpt excerpt, Pattern anchor) {
+        return List.of(toEvidence(excerpt, anchor));
     }
 
-    private static RiskFinding.Evidence toEvidence(Excerpt excerpt) {
+    private static RiskFinding.Evidence toEvidence(Excerpt original, Pattern anchor) {
+        Excerpt excerpt = focus(original, anchor);
         String masked = LINK.matcher(excerpt.text()).replaceAll("[link]");
         masked = EMAIL.matcher(masked).replaceAll("[email]");
         masked = SECRET_VALUE.matcher(masked).replaceAll("$1[redacted]");
         masked = DIGITS.matcher(masked).replaceAll("[redacted number]");
-        return new RiskFinding.Evidence(MESSAGE_EXCERPT, masked, excerpt.start(), excerpt.end());
+        // Bound expanded evidence even when one input clause spans the entire message.
+        if (masked.length() > 400) {
+            masked = masked.substring(0, 400) + "…";
+        }
+        return new RiskFinding.Evidence(MESSAGE_EXCERPT, masked,
+                excerpt.start() < 0 ? null : excerpt.start(), excerpt.end() < 0 ? null : excerpt.end());
+    }
+
+    private static Excerpt focus(Excerpt excerpt, Pattern anchor) {
+        if (excerpt.text().length() <= 400) {
+            return excerpt;
+        }
+        String text = Normalizer.normalize(excerpt.text(), Normalizer.Form.NFKC);
+        boolean originalOffsets = text.equals(excerpt.text());
+        var match = anchor.matcher(text);
+        if (!match.find()) {
+            return new Excerpt(text.substring(0, Math.min(400, text.length())), -1, -1);
+        }
+        int start = Math.max(0, match.start() - 95);
+        int end = Math.min(text.length(), match.end() + 160);
+        if (start > 0) {
+            int boundary = text.indexOf(' ', start);
+            start = boundary >= 0 && boundary < match.start() ? boundary + 1 : match.start();
+        }
+        if (end < text.length()) {
+            int boundary = text.lastIndexOf(' ', end);
+            end = boundary > match.end() ? boundary : match.end();
+        }
+        return new Excerpt(text.substring(start, end),
+                originalOffsets ? excerpt.start() + start : -1, originalOffsets ? excerpt.start() + end : -1);
     }
 
     private static List<Excerpt> excerpts(String text) {

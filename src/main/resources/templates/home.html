@@ -3,14 +3,121 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="${applicationName}">CareerShield AI</title>
-    <link rel="stylesheet" href="/css/home.css" th:href="@{/css/home.css}">
+    <title>CareerShield AI | Recruitment evidence check</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <script th:src="@{/js/home.js}" defer></script>
 </head>
 <body>
-    <main class="landing">
-        <h1 th:text="${applicationName}">CareerShield AI</h1>
-        <p class="summary">Check a recruitment claim before you pay, follow a link, or share personal information.</p>
-        <p class="status">Verification is being built. This page does not accept submissions yet.</p>
+    <header class="masthead">
+        <div class="container masthead-inner">
+            <a class="brand" th:href="@{/}">CareerShield AI</a>
+            <a class="masthead-link" href="#fictional-examples">Try an example</a>
+        </div>
+    </header>
+    <main class="container page">
+        <section class="intro">
+            <h1>Check before you trust.</h1>
+            <p>Review a recruitment message for suspicious fees, requests for sensitive information, and pressure before you act.</p>
+        </section>
+        <div class="row g-4 align-items-start">
+            <section class="col-lg-7" aria-labelledby="check-heading">
+                <div class="panel">
+                    <h2 id="check-heading">Check a recruitment message</h2>
+                    <form method="post" th:action="@{/checks}" th:object="${checkRequest}">
+                        <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
+                        <div class="mb-3 source-field">
+                            <label class="form-label" for="source">Recruitment source</label>
+                            <select class="form-select" id="source" th:field="*{source}">
+                                <option value="">Select a source (optional)</option>
+                                <option value="LINKEDIN">LinkedIn</option>
+                                <option value="NAUKRI">Naukri</option>
+                                <option value="WHATSAPP">WhatsApp</option>
+                                <option value="EMAIL">Email</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </div>
+                        <label class="form-label" for="messageText">Message or job posting</label>
+                        <textarea class="form-control" id="messageText" th:field="*{messageText}" rows="6"
+                                  maxlength="8000" aria-describedby="privacy-guidance"
+                                  placeholder="Paste the message, invitation or job posting here."></textarea>
+                        <p class="form-text privacy-note" id="privacy-guidance">Remove names, phone numbers, ID numbers, passwords, and payment details before pasting. This check uses local rules.</p>
+                        <details class="details mb-3" th:attr="open=${errorField != null and errorField != 'messageText' and errorField != 'source'} ? 'open' : null">
+                            <summary>Add optional job details</summary>
+                            <div class="row g-3 pt-3">
+                                <div class="col-sm-6">
+                                    <label class="form-label" for="employer">Employer name</label>
+                                    <input class="form-control" id="employer" th:field="*{employer}" maxlength="120" placeholder="Example Systems">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="form-label" for="recruiterDomain">Recruiter email domain</label>
+                                    <input class="form-control" id="recruiterDomain" th:field="*{recruiterDomain}" maxlength="254" placeholder="example.org">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="form-label" for="jobUrl">Job URL</label>
+                                    <input class="form-control" type="url" id="jobUrl" th:field="*{jobUrl}" maxlength="2048" placeholder="https://example.org/jobs/123">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="form-label" for="requisitionId">Requisition ID</label>
+                                    <input class="form-control" id="requisitionId" th:field="*{requisitionId}" maxlength="80" placeholder="EX-123">
+                                </div>
+                            </div>
+                        </details>
+                        <button class="btn check-button" type="submit">Check evidence <span aria-hidden="true">↗</span></button>
+                    </form>
+                </div>
+            </section>
+            <aside class="col-lg-5" id="fictional-examples" aria-labelledby="examples-heading">
+                <div class="panel examples">
+                    <h2 id="examples-heading">Try a fictional example</h2>
+                    <p>Load a sample into the form without sharing any personal information.</p>
+                    <div class="example-grid">
+                        <button type="button" class="example-button" data-demo="package"><strong>LinkedIn to WhatsApp</strong><span>Paid job-access package</span></button>
+                        <button type="button" class="example-button" data-demo="fee"><strong>Naukri shortlist</strong><span>Interview platform fee</span></button>
+                        <button type="button" class="example-button" data-demo="interview"><strong>Email invitation</strong><span>Third-party interview platform</span></button>
+                        <button type="button" class="example-button" data-demo="ambiguous"><strong>WhatsApp outreach</strong><span>Missing job and sender details</span></button>
+                    </div>
+                    <p id="demo-announcement" class="visually-hidden" role="status"></p>
+                    <noscript><p>Enable JavaScript to load a sample, or paste your own redacted text using the form.</p></noscript>
+                </div>
+            </aside>
+        </div>
+        <section th:if="${report}" id="report" class="report" aria-labelledby="report-heading" tabindex="-1">
+            <h2 id="report-heading">Verification report</h2>
+            <p class="report-note" th:each="limitation : ${report.limitations}" th:text="${limitation}"></p>
+            <div class="row g-3">
+                <section class="col-lg-6">
+                    <div class="panel report-summary">
+                        <h3>Confirmed evidence</h3>
+                        <p>No opening or recruiter has been independently verified in this report.</p>
+                    </div>
+                </section>
+                <section class="col-lg-6">
+                    <div class="panel report-summary">
+                        <h3>Unresolved information</h3>
+                        <ul class="unresolved-list">
+                            <li th:each="check : ${report.checks}" th:if="${check.state.name() == 'UNRESOLVED'}">
+                                <span th:text="${check.message}"></span>
+                                <small th:text="${check.nextStep}"></small>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+            <section class="panel findings" aria-labelledby="findings-heading">
+                <h3 id="findings-heading">Suspicious indicators</h3>
+                <p th:if="${report.checks.?[state.name() == 'SUSPICIOUS_INDICATOR'].isEmpty()}">No suspicious indicators were detected by the supported rules.</p>
+                <th:block th:each="check : ${report.checks}">
+                    <article class="finding" th:each="finding : ${check.indicators}">
+                        <div class="finding-meta"><span class="severity" th:classappend="${finding.severity.name().toLowerCase()}" th:text="${finding.severity}"></span>
+                            <span class="rule-code" th:text="${finding.ruleId}"></span></div>
+                        <p><strong th:text="${finding.explanation}"></strong></p>
+                        <blockquote th:each="item : ${finding.evidence}" th:text="${item.text}"></blockquote>
+                        <p class="next-step"><strong>Next step</strong> <span th:text="${finding.nextAction}"></span></p>
+                    </article>
+                </th:block>
+            </section>
+        </section>
     </main>
 </body>
 </html>

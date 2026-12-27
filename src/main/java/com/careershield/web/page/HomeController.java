@@ -1,15 +1,41 @@
 package com.careershield.web.page;
 
+import com.careershield.verification.CheckRequest;
+import com.careershield.verification.InvalidCheckException;
+import com.careershield.verification.VerificationService;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
 class HomeController {
 
+    private final VerificationService service;
+
+    HomeController(VerificationService service) {
+        this.service = service;
+    }
+
     @GetMapping("/")
     String home(Model model) {
-        model.addAttribute("applicationName", "CareerShield AI");
+        model.addAttribute("checkRequest", CheckRequest.empty());
+        return "home";
+    }
+
+    @PostMapping(path = "/checks", consumes = "application/x-www-form-urlencoded")
+    String check(@ModelAttribute CheckRequest checkRequest, Model model, HttpServletResponse response) {
+        try {
+            model.addAttribute("report", service.check(checkRequest));
+        } catch (InvalidCheckException exception) {
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            model.addAttribute("error", exception.getMessage());
+            model.addAttribute("errorField", exception.getField());
+            return "home";
+        }
+        model.addAttribute("checkRequest", CheckRequest.empty());
         return "home";
     }
 }
