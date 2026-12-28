@@ -1,0 +1,25 @@
+id	cohort	labels	employer	recruiterDomain	jobUrl	messageText
+S01	access	paid-access	Fictional Northbridge Labs			Pay for our premium membership to unlock the job listings.
+S02	access	paid-access	Fictional Northbridge Labs			Buy the recruiter package to receive access to exclusive job openings.
+S03	access	paid-access	Fictional Northbridge Labs			The job access package costs INR 1200 and is required before we share referrals.
+S04	access	paid-access	Fictional Northbridge Labs			Subscribe to our paid placement package for access to the employer vacancy list.
+S05	access	paid-access,claim	Fictional Northbridge Labs			Buy our guaranteed placement package for access to job openings. We guarantee a job regardless of your qualifications.
+S06	access	paid-access	Fictional Northbridge Labs			To view the jobs, you must purchase a premium membership first.
+S07	pressure	pressure,fee	Fictional Northbridge Labs			Pay immediately to keep your interview slot. Candidates must pay the interview fee.
+S08	pressure	pressure	Fictional Northbridge Labs			Act now or lose your chance. Do not contact the employer directly.
+S09	pressure	pressure	Fictional Northbridge Labs			Reply within ten minutes or your application will be cancelled. Do not verify this with anyone.
+S10	pressure	pressure	Fictional Northbridge Labs			You must confirm right now or the role will be given to someone else.
+S11	deadline	-	Fictional Northbridge Labs			Please submit your application by 5 PM on Friday. Shortlisted candidates will hear from us next week.
+S12	deadline	-	Fictional Northbridge Labs			Please reply by Tuesday so we can reserve an interviewer.
+S13	fee-free	-	Fictional Northbridge Labs			The assessment platform is free for applicants. The employer covers all platform fees.
+S14	fee-free	-	Fictional Northbridge Labs			No payment is required to attend. Your interview starts at 11 AM.
+S15	fee-free	-	Fictional Northbridge Labs			Our optional premium newsletter has no bearing on your application, which is free.
+S16	ambiguous	-	Fictional Northbridge Labs			The recruiter will explain the registration process and any costs during the call.
+S17	ambiguous	-	Fictional Northbridge Labs			We expect a contract may be ready once references are complete.
+S18	promise	claim	Fictional Northbridge Labs			Everyone who signs up will get a signed employment contract without an interview.
+S19	promise	claim	Fictional Northbridge Labs			We guarantee employment for every applicant, regardless of qualifications.
+S20	promise	claim	Fictional Northbridge Labs			A permanent job is guaranteed for all candidates. There is no screening.
+S21	control	-	Fictional Northbridge Labs			The contract will be issued only after successful interviews and approval.
+S22	control	-	Fictional Northbridge Labs			The salary package includes medical cover after you start. There is no application fee.
+S23	pressure	pressure,fee	Fictional Northbridge Labs			Transfer the required interview fee in the next five minutes or lose your slot.
+S24	access	paid-access	Fictional Northbridge Labs			A paid premium membership is mandatory to get access to job referrals.
