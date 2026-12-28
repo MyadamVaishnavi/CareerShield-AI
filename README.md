@@ -39,3 +39,5 @@ The response includes `checks` for the opening, recruiter contact and risk findi
 Spring MVC serves Thymeleaf and REST on one JVM. Both routes use the same verification service and local rules. Employer adapters are separate and the release uses guided official links. No database is required. Submitted URLs are parsed locally. Avoid pasting names, credentials or document identifiers when the check can be done without them.
 
 See the [automation guide](AUTOMATION.md), [deployment guide](DEPLOYMENT-GUIDE.md), [architecture and API design](CAREERSHIELD-DESIGN.md), [testing](TEST-REPORT.md), [engineering review](REVIEW-REPORT.md), [future scope](FUTURE-SCOPE.md), [contributor instructions](AGENTS.md) and [Codex evidence](CODEX-EVIDENCE.md).
+
+For the versioned local candidate, see the [final project report](FINAL-PROJECT-REPORT.md), [judge demo](COMPETITION-DEMO.md) and [publication readiness checklist](PUBLICATION-READINESS.md).

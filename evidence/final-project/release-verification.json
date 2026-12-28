@@ -1,0 +1,87 @@
+{
+  "status": "LOCAL_CHECKS_PASSED_PUBLIC_GATES_OPEN",
+  "commit": "ea383888033c49c8d1ee13e02ef47996011a08f3",
+  "workingTreeDirty": false,
+  "recordedUtc": "2026-12-28T16:46:52.0750064Z",
+  "artifact": "careershield-ai-0.1.0-rc.1.jar",
+  "jarSha256": "2b5f3117b9e95203d607cbc2a6cc39162f2f4729e83ad663a8bb7934b75c8fbf",
+  "tests": {
+    "count": 144,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "checks": {
+    "maven": 0,
+    "productionSmoke": 0,
+    "browserSmoke": 0,
+    "evaluation": 0,
+    "security": 0
+  },
+  "frozenAcceptancePassed": true,
+  "screenshots": [
+    "ui-desktop.png",
+    "ui-mobile.png"
+  ],
+  "dependencyReportPresent": true,
+  "commands": [
+    {
+      "program": ".\\mvnw.cmd",
+      "arguments": [
+        "--offline",
+        "--batch-mode",
+        "--no-transfer-progress",
+        "clean",
+        "verify"
+      ],
+      "startedUtc": "2026-12-28T16:44:23.8559052Z",
+      "exitCode": 0
+    },
+    {
+      "program": "node",
+      "arguments": [
+        "scripts/release-smoke.mjs"
+      ],
+      "startedUtc": "2026-12-28T16:45:42.663883Z",
+      "exitCode": 0
+    },
+    {
+      "program": "node",
+      "arguments": [
+        "scripts/ui-smoke.mjs"
+      ],
+      "startedUtc": "2026-12-28T16:45:49.9683554Z",
+      "exitCode": 0
+    },
+    {
+      "program": "node",
+      "arguments": [
+        "scripts/evaluate.mjs"
+      ],
+      "startedUtc": "2026-12-28T16:46:21.8883066Z",
+      "exitCode": 0
+    },
+    {
+      "program": "pwsh",
+      "arguments": [
+        "-NoProfile",
+        "-File",
+        "scripts/security-check.ps1",
+        "-OutputPath",
+        "target\\automation\\release-1f80fc5e56004ff8bf1eab914de7bdfa\\security.json"
+      ],
+      "startedUtc": "2026-12-28T16:46:32.4197432Z",
+      "exitCode": 0
+    }
+  ],
+  "openGates": [
+    "Paid-access and pressure coverage",
+    "Real-user validation",
+    "Docker and ingress verification",
+    "Automated employer source eligibility",
+    "Hosted AI approval",
+    "Public release approval"
+  ],
+  "distributionVersion": "0.1.0-rc.1",
+  "supplementaryFrozenReplay": "V5 134/134, identical per-case outcomes and category metrics to Improvement 02"
+}
