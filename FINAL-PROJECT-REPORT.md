@@ -1,6 +1,6 @@
 # CareerShield AI final project report
 
-**Disposition.** Local competition release candidate `0.1.0-rc.1` is ready for review and a local demonstration. The application source was frozen at the approved tree tested from `ea38388`. This final cycle reused the approved developer-led UAT and five fictional usability scenarios. The separately referenced accelerated brief was unavailable in the accessible workspace, so the listed local completion tasks governed the run.
+**Disposition.** Local competition release candidate `0.1.0-rc.1` is ready for review and a local demonstration. The application source was frozen at the approved tree tested from `43eadfa`. This final cycle reused the approved developer-led UAT and five fictional usability scenarios. The separately referenced accelerated brief was unavailable in the accessible workspace, so the listed local completion tasks governed the run.
 
 ## Final engineering and security review
 
@@ -36,7 +36,7 @@ The [Codex Evidence Pack](CODEX-EVIDENCE.md) records the eight provisional lifec
 | Standalone JAR | `target/releases/careershield-ai-0.1.0-rc.1.jar` | `2b5f3117b9e95203d607cbc2a6cc39162f2f4729e83ad663a8bb7934b75c8fbf` |
 | Competition deck | `target/releases/CareerShield-AI-Competition.pptx` | `ab587c17afb16371829b78c13f3faaeebe5b578632150348e7686c46d726f1f4` |
 
-Read `START-HERE.md` inside the ZIP for the Java 17 launch command. The manifest identifies source `ea38388`. The distribution version labels the packaged artifact, while Maven retains its snapshot coordinate. Full deck rendering and package validation were performed locally with the bundled presentation tooling. Deployment and submission were not attempted.
+Read `START-HERE.md` inside the ZIP for the Java 17 launch command. The manifest identifies source `43eadfa`. The distribution version labels the packaged artifact, while Maven retains its snapshot coordinate. Full deck rendering and package validation were performed locally with the bundled presentation tooling. Deployment and submission were not attempted.
 
 ## Open validation and publication gates
 

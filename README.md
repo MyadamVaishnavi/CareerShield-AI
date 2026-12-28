@@ -41,3 +41,7 @@ Spring MVC serves Thymeleaf and REST on one JVM. Both routes use the same verifi
 See the [automation guide](AUTOMATION.md), [deployment guide](DEPLOYMENT-GUIDE.md), [architecture and API design](CAREERSHIELD-DESIGN.md), [testing](TEST-REPORT.md), [engineering review](REVIEW-REPORT.md), [future scope](FUTURE-SCOPE.md), [contributor instructions](AGENTS.md) and [Codex evidence](CODEX-EVIDENCE.md).
 
 For the versioned local candidate, see the [final project report](FINAL-PROJECT-REPORT.md), [judge demo](COMPETITION-DEMO.md) and [publication readiness checklist](PUBLICATION-READINESS.md).
+
+## License
+
+The original CareerShield AI project code that the owner has the right to license is available under the [Apache License 2.0](LICENSE). Bundled libraries and the Maven Wrapper retain their own terms. See the [third-party inventory](THIRD-PARTY-LICENSES.md) for distribution scope, notices and source availability. Public release remains subject to the publication gates.

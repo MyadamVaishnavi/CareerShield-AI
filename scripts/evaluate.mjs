@@ -6,11 +6,11 @@ import path from "node:path";
 import { evaluate, withLocalApp } from "./stage5-validate.mjs";
 
 const approved = new Map([
-    ["stage5-frozen-v1.tsv", "8abf528"],
-    ["stage5-frozen-v2.tsv", "b83a075"],
-    ["stage6-frozen-v3.tsv", "ad57644"],
-    ["stage7-frozen-v4.tsv", "7d6154c"],
-    ["improvement02-frozen-v5.tsv", "718b000"]
+    ["stage5-frozen-v1.tsv", "a498790"],
+    ["stage5-frozen-v2.tsv", "7bb192c"],
+    ["stage6-frozen-v3.tsv", "eb9e213"],
+    ["stage7-frozen-v4.tsv", "7f4a560"],
+    ["improvement02-frozen-v5.tsv", "32bc81d"]
 ]);
 const application = "target/careershield-ai-0.1.0-SNAPSHOT.jar";
 const versions = /<artifactId>careershield-ai<\/artifactId>\s*<version>([^<]+)/;

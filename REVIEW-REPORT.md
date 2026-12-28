@@ -4,7 +4,7 @@
 
 Advance the **guided, rules-only MVP** to Stage 7 planning after builder review. Public release remains conditional on packaging, hosting safeguards and the outstanding validation gates. Keep hosted AI and automated employer verification disabled. This review does not authorize deployment.
 
-Reviewed the Java implementation, MVC and REST paths, Thymeleaf and static assets, Maven and CI settings, source and provider boundaries, dated test evidence, and approved design. The Stage 5 release candidate remains at `e65f9c5` with tag `milestone-testing`.
+Reviewed the Java implementation, MVC and REST paths, Thymeleaf and static assets, Maven and CI settings, source and provider boundaries, dated test evidence, and approved design. The Stage 5 release candidate remains at `d331e30` with tag `milestone-testing`.
 
 ## Engineering findings
 
@@ -66,5 +66,5 @@ The Evidence Pack covers understanding through testing and review with dated dec
 ## Stage 6 verification
 
 - Maven clean verification on Java 17.0.21.1 and Spring Boot 4.2.1 succeeded with 122 tests, zero failures, zero errors and zero skips. The Spring Boot executable JAR was packaged.
-- The 64 fresh fictional cases were frozen at `ad57644` before scoring. The runner matched 64/64 expected label sets, detected 20/20 mandatory fees, flagged fees in 0/21 fee-free controls and reported 0/64 defined false-reassurance outcomes. The set includes five misleading claims, five sensitive requests and ten URL inconsistencies. It has no positive paid-access or pressure examples. The broader category gate and real-user validation remain open. [Frozen cases](evaluation/stage6-frozen-v3.tsv) · [Detection results](evaluation/results/stage6-v3-detection.json)
+- The 64 fresh fictional cases were frozen at `eb9e213` before scoring. The runner matched 64/64 expected label sets, detected 20/20 mandatory fees, flagged fees in 0/21 fee-free controls and reported 0/64 defined false-reassurance outcomes. The set includes five misleading claims, five sensitive requests and ten URL inconsistencies. It has no positive paid-access or pressure examples. The broader category gate and real-user validation remain open. [Frozen cases](evaluation/stage6-frozen-v3.tsv) · [Detection results](evaluation/results/stage6-v3-detection.json)
 - The packaged local run recorded sequential p95 of 16.64 ms and concurrent p95 of 56.43 ms at eight clients. All 180 measured requests returned 200. The request-limit probe returned 200, 200 and 429 with Retry-After 60. The fictional log marker was absent and the environment endpoint returned 404. Local Windows measurements are a sizing input. [Local validation](evaluation/results/stage6-local-validation.json)- The Stage 6 Edge smoke encountered DevTools timeouts at Page.navigate and Page.enable. Both observed failures reported temporary profile cleanup. Keep the historical Stage 5 browser evidence and repeat the Stage 6 browser gate in a working Edge environment before a release.

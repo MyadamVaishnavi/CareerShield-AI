@@ -43,22 +43,6 @@ jobs:
           $candidates = @(Get-ChildItem target/automation -Recurse -Filter careershield-ai-stage8-candidate.zip)
           if ($candidates.Count -ne 1) { throw 'Expected one release candidate.' }
           ./scripts/verify-release.ps1 -Zip $candidates[0].FullName
-      - name: Collect verification evidence
-        if: always()
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: local-release-evidence
-          if-no-files-found: warn
-          retention-days: 14
-          path: |
-            target/automation/**/release-verification.json
-            target/automation/**/security.json
-            target/automation/**/dependencies.json
-            target/automation/**/evaluation/*
-            target/automation/**/ui-*.png
-            target/automation/**/*.zip
-            target/automation/**/*.zip.sha256
-
   container:
     runs-on: ubuntu-latest
     timeout-minutes: 20

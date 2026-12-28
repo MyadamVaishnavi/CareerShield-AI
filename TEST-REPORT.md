@@ -27,13 +27,13 @@ The shared fictional fixture runs through the engine, REST, MVC report and nativ
 | Privacy and security | Existing HTML escaping, no-store, log privacy, outbound destination, disabled-integration and consent tests passed. Production JAR smoke passed. Gitleaks, configuration and sensitive file checks passed. OSV returned HTTP 200 with zero matches across 46 runtime Maven coordinates. |
 | Frozen regression | Ran V1 through V4 against both the protected Stage 8 JAR and the newly built JAR. Fixture hashes, per-case labels and rule IDs, category metrics and gates matched across builds. Exact label sets were 71/72, 63/64, 64/64 and 16/24 respectively. These are today’s replays on two builds with the same detection rules. The historical Stage 5 measurements are preserved below. |
 
-[Indicators detected](evidence/manual-uat-01/manual-uat-01-indicators.png) · [Assessed with no indicators](evidence/manual-uat-01/manual-uat-01-no-indicators.png) · [Message not assessed](evidence/manual-uat-01/manual-uat-01-not-assessed.png)
+Indicators detected (private baseline evidence) · Assessed with no indicators (private baseline evidence) · Message not assessed (private baseline evidence)
 
 The isolated sentence “This offer expires in two hours” did not trigger pressure independently. The full fixture triggered pressure from the payment due today. Paid-access, urgency and misleading-promise limitations are unchanged and remain separate detection work. The rendering fix does not establish what caused the original screenshot outcome.
 
 ## Objectives and method
 
-Evaluate the delivered rules-only MVP, guided employer checks and consent-gated AI boundary against the approved Stage 1 acceptance gates. Review the [design](CAREERSHIELD-DESIGN.md), preserve Stage 4 at `bd6e8cc`, and distinguish local behavior, synthetic classification results and real-user evidence.
+Evaluate the delivered rules-only MVP, guided employer checks and consent-gated AI boundary against the approved Stage 1 acceptance gates. Review the [design](CAREERSHIELD-DESIGN.md), preserve Stage 4 at `923ab71`, and distinguish local behavior, synthetic classification results and real-user evidence.
 
 - Use JUnit for deterministic rule, timeout, consent and adapter tests. Use MockMvc for request-to-report integration and a real local Edge browser for the default web flow.
 - Evaluate fixed category labels at the JSON API boundary. Record one binary confusion matrix per category over the full set. Compute precision as TP/(TP+FP), recall as TP/(TP+FN), F1 as 2TP/(2TP+FP+FN), and false-positive rate as FP/(FP+TN). A zero denominator is reported as undefined.
@@ -73,8 +73,8 @@ The labels are independent of executed model or rule output, but the cases were 
 
 | Set | Frozen ref | Cohorts | Explicit-fee recall | Fee-free control false positives | Defined false reassurance |
 | --- | --- | --- | ---: | ---: | ---: |
-| [V1](evaluation/stage5-frozen-v1.tsv) | `8abf528` | 22 explicit fees, 20 fee-free, 8 ambiguous, 22 other | 17/22 = 77.27% | 0/20 | 0/72 |
-| [V2](evaluation/stage5-frozen-v2.tsv) | `b83a075` | 20 explicit fees, 20 fee-free, 6 ambiguous, 18 other | 19/20 = 95% | 0/20 | 0/64 |
+| [V1](evaluation/stage5-frozen-v1.tsv) | `a498790` | 22 explicit fees, 20 fee-free, 8 ambiguous, 22 other | 17/22 = 77.27% | 0/20 | 0/72 |
+| [V2](evaluation/stage5-frozen-v2.tsv) | `7bb192c` | 20 explicit fees, 20 fee-free, 6 ambiguous, 18 other | 19/20 = 95% | 0/20 | 0/64 |
 
 V1 failed the 90% explicit-fee recall gate. The original [V1 outcomes](evaluation/results/stage5-v1-detection.json) remain unchanged. After reviewing V1 errors, new cases were frozen before scoring V2. V2 met the synthetic targets of at least 90% explicit-fee recall, at most 10% fee-free false positives and zero defined false reassurance. The latter means the production evaluation did not promote opening or recruiter evidence to confirmed for any evaluated case. The more demanding test-only mixed-match case also kept recruiter authorization unresolved.
 
@@ -114,7 +114,7 @@ The final patched [HTTP run](evaluation/results/stage5-final-local.json) observe
 
 Edge smoke ran the four demo flows at 360, 768, 1280 and 1920 px with no horizontal overflow in the checked report layouts. It verified form labels, initial Tab order and visible keyboard focus, validation messages, local-only requests and finite profile cleanup. Measured contrast ratios for introductory text, submit button and header link were 5.69:1, 7.93:1 and 13.71:1 respectively. These are sampled checks, with no claim of full WCAG conformance. The browser verified the disabled consent state. The enabled consent flow was exercised through MockMvc and a local provider fixture. [Contrast criterion](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
 
-Screenshots: [desktop](evidence/stage5-desktop.png) and [360 px mobile](evidence/stage5-mobile.png). Earlier screenshots are preserved.
+Screenshots: desktop (private baseline evidence) and 360 px mobile (private baseline evidence). Earlier screenshots are preserved.
 
 ## Regression and release status
 

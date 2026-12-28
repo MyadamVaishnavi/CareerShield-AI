@@ -1,8 +1,8 @@
 # stage6-frozen-v3.tsv
 
 frozen regression replay · 2026-12-28T12:09:27.468Z
-Application 0.1.0-SNAPSHOT · 48bf7282c50b79dd0a22a7d45d4f2710355c3bcf
-Frozen ref ad57644 · SHA-256 7fd51e2de6ae788ff31d5e8477b6c19b03d1eb16ebb1138ca32ecb3c2f03c756
+Application 0.1.0-SNAPSHOT · d44315153e565572fc95de49f121ae5117f846ee
+Frozen ref eb9e213 · SHA-256 7fd51e2de6ae788ff31d5e8477b6c19b03d1eb16ebb1138ca32ecb3c2f03c756
 
 | Category | TP | FP | TN | FN | Precision % | Recall % | F1 % | FPR % |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

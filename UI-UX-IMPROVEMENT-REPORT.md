@@ -10,11 +10,11 @@ After form submission, the report appears first. The summary distinguishes flagg
 
 | Width | Before intake | After intake | After report |
 | --- | --- | --- | --- |
-| 360 px | [Mobile](evidence/ui-ux-03/before-landing-360.png) | [Mobile](evidence/ui-ux-03/landing-360.png) | [Mobile report](evidence/ui-ux-03/after-report-360.png) |
-| 768 px | [Tablet](evidence/ui-ux-03/before-landing-768.png) | [Tablet](evidence/ui-ux-03/landing-768.png) | [Tablet report](evidence/ui-ux-03/after-report-768.png) |
-| 1280 px | [Desktop](evidence/ui-ux-03/before-landing-1280.png) | [Desktop](evidence/ui-ux-03/landing-1280.png) | [Desktop report](evidence/ui-ux-03/after-report-1280.png) |
+| 360 px | Mobile (private baseline evidence) | Mobile (private baseline evidence) | Mobile report (private baseline evidence) |
+| 768 px | Tablet (private baseline evidence) | Tablet (private baseline evidence) | Tablet report (private baseline evidence) |
+| 1280 px | Desktop (private baseline evidence) | Desktop (private baseline evidence) | Desktop report (private baseline evidence) |
 
-The report screenshots use UAT-008 for a direct comparison with the [previous desktop report](evidence/manual-uat-02/manual-uat-02-008.png).
+The report screenshots use UAT-008 for a direct comparison with the previous desktop report (private baseline evidence).
 
 ## Files modified
 
@@ -37,4 +37,4 @@ The report screenshots use UAT-008 for a direct comparison with the [previous de
 
 Accessibility evidence covers automated and browser inspection, including Edge's accessibility tree. Testing with a screen reader, formal accessibility conformance and real-user evaluation remain open. Existing detection misses and public release gates remain documented. Hosted AI and automated employer verification remain disabled. No deployment or publication occurred.
 
-Implementation commit: `56c5ba4` (`Redesign recruitment intake and evidence reports`). This report and screenshots are recorded in the following evidence commit. Commits `7ea8d64` and `94ce423`, milestone tags, frozen datasets and earlier reports remain preserved. The Stage 7 and Stage 8 archive checksums were rechecked. Exact visible Codex model and reasoning-effort settings were unavailable.
+Implementation commit: `8db70c5` (`Redesign recruitment intake and evidence reports`). This report and screenshots are recorded in the following evidence commit. Commits `8ad6bd1` and `21aad71`, milestone tags, frozen datasets and earlier reports remain preserved. The Stage 7 and Stage 8 archive checksums were rechecked. Exact visible Codex model and reasoning-effort settings were unavailable.
