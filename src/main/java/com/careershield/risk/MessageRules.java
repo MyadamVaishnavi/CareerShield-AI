@@ -16,7 +16,7 @@ final class MessageRules {
                     + "|,(?=\\s*(?:please\\s+)?(?:pay|send|transfer|upload|share)\\b)");
     private static final Pattern PAYMENT = words("pay|payment|fees?|charges?|deposits?|money|upi|₹|inr|rs\\.?");
     private static final Pattern PAYMENT_DIRECTIVE = pattern(
-            "\\b(?:pay|send|transfer|deposit|remit)\\s+(?:a\\s+|the\\s+|us\\s+|via\\s+|to\\s+)?"
+            "\\b(?:pay|send|transfer|deposit|remit|submit)\\s+(?:a\\s+|the\\s+|us\\s+|via\\s+|to\\s+)?"
                     + "(?:₹|inr\\b|rs\\.?\\s*\\d|\\d|(?:platform\\s+|interview\\s+|registration\\s+|processing\\s+|"
                     + "refundable\\s+|security\\s+|training\\s+|verification\\s+|onboarding\\s+)*(?:fee|deposit|money|amount|charge|payment)\\b)"
                     + "|\\b(?:pay\\s+(?:via|using|by)\\s+upi|(?:make|complete)\\s+(?:a|the|your)\\s+payment)\\b"
@@ -35,6 +35,20 @@ final class MessageRules {
                     + "|\\b(?:jobs?|job\\s+listings|interviews?|referrals)\\s+(?:are\\s+|become\\s+)?(?:available|unlocked|accessible)\\s+"
                     + "(?:only\\s+)?(?:after|with|through)\\s+(?:payment|a\\s+paid\\s+package|a\\s+subscription)\\b"
                     + "|\\baccess\\s+requires\\s+(?:buying|purchasing)\\b.{0,65}\\b(?:roles|vacancies|jobs|referrals)\\b");
+    private static final Pattern RECRUITMENT_ACCESS = words(
+            "jobs?|vacancies|job\\s+board|recruiter\\s+contact(?:s|\\s+details)?|referrals|interviews?|placement");
+    private static final Pattern COMMERCIAL_ACCESS = pattern(
+            "\\b(?:pay|payment|paid|paying|buy|purchase|subscribe|premium)\\b|₹|\\binr\\s*\\d");
+    private static final Pattern ACCESS_RESTRICTION = pattern(
+            "\\b(?:only|restricted\\s+to|exclusive\\s+to|unlock|requires?|required|must|qualify|"
+                    + "to\\s+(?:view|access|book|see)|in\\s+order\\s+to)\\b");
+    private static final Pattern ACCESS_OFFER = pattern(
+            "\\b(?:memberships?|subscriptions?|subscribers?|members?|plans?|packages?|access)\\b");
+    private static final Pattern UNLOCK_ACCESS = words("unlock|unlocking|unlocked");
+    private static final Pattern FREE_ACCESS = pattern(
+            "\\b(?:same|equal)\\s+access\\b|\\b(?:free\\s+(?:access|recruitment)|for\\s+free|"
+                    + "not\\s+required\\s+to\\s+(?:apply|contact|attend|view|access)|"
+                    + "(?:do\\s+not|don't|don’t|never)\\s+(?:buy|purchase|subscribe))\\b");
     private static final Pattern OPTIONAL = pattern(
             "\\b(?:optional|voluntary|if\\s+you\\s+(?:choose|wish)|separate\\s+from\\s+hiring|"
                     + "at\\s+your\\s+discretion|without\\s+(?:paying|payment))\\b");
@@ -54,7 +68,7 @@ final class MessageRules {
     private static final Pattern QUESTION = pattern(
             "^\\s*(?:is|are|was|were|will|do|does|did|can|should|must|would|could|how\\s+much)\\b.*\\?\\s*$");
     private static final Pattern REQUEST = words(
-            "send|share|provide|submit|upload|enter|reply\\s+with|disclose|forward|required|need\\s+(?:your|to)|"
+            "send|share|provide|submit|upload|enter|reply\\s+with|disclose|forward|give|required|need\\s+(?:your|to)|"
                     + "must\\s+be\\s+(?:entered|submitted|provided|uploaded)");
     private static final Pattern SECRET = words(
             "otp|one[- ]time\\s+(?:password|passcode|code)|verification\\s+code|password|passcode|"
@@ -65,7 +79,8 @@ final class MessageRules {
     private static final Pattern SENSITIVE_NEGATED = pattern(
             "\\b(?:do\\s+not|don't|don’t|never)\\s+(?:send|share|provide|submit|upload|enter|disclose|ask|request)|"
                     + "\\bno\\s+(?:password|otp|documents?|bank\\s+details)\\s+(?:is\\s+|are\\s+)?(?:required|needed)|"
-                    + "\\b(?:otp|password|bank\\s+details|documents?)\\s+(?:is\\s+|are\\s+)?not\\s+(?:required|needed)");
+                    + "\\b(?:otp|password|bank\\s+details|documents?|passport(?:\\s+copy)?|aadhaar|pan\\s+(?:card|number))"
+                    + "\\s+(?:is\\s+|are\\s+)?not\\s+(?:required|needed)");
     private static final Pattern PORTAL_WORKFLOW = pattern(
             "\\b(?:after\\s+(?:accepting\\s+(?:your|the)\\s+offer|offer\\s+acceptance)|"
                     + "on\\s+your\\s+first\\s+day|for\\s+payroll|after\\s+joining)\\b");
@@ -78,12 +93,30 @@ final class MessageRules {
     private static final Pattern GUARANTEE_NEGATED = pattern(
             "\\b(?:no\\s+(?:job\\s+|placement\\s+)?guarantee|not\\s+guaranteed|"
                     + "(?:do\\s+not|don't|don’t|cannot|never)\\s+guarantee)\\b");
+    private static final Pattern EMPLOYMENT_OUTCOME = words(
+            "employment\\s+contract|job|employment|offer\\s+letter|selection|appointment|hired");
+    private static final Pattern UNCONDITIONAL_ACCEPTANCE = pattern(
+            "\\bno\\s+(?:candidate|applicant)\\s+will\\s+be\\s+rejected\\b");
+    private static final Pattern UNCONDITIONAL = pattern(
+            "\\b(?:every|all|everyone)\\b.{0,65}\\b(?:will|receives?|gets?)\\b|"
+                    + "\\bregardless\\s+of\\s+(?:your\\s+)?(?:qualifications|eligibility|interview|assessment)|"
+                    + "\\b(?:selection|appointment|employment)\\b.{0,45}\\bconfirmed\\b.{0,45}"
+                    + "\\bwithout\\b.{0,35}\\b(?:interview|assessment)");
+    private static final Pattern MERIT_CONDITION = pattern(
+            "\\b(?:subject\\s+to|contingent\\s+on|depends\\s+on|if\\s+you|"
+                    + "(?:successful|selected|approved)\\s+(?:applicants?|candidates?)|"
+                    + "after\\s+(?:you\\s+)?(?:pass|clear|successfully\\s+complet))");
+    private static final String DURATION = "(?:\\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|"
+            + "eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|"
+            + "forty|fifty|sixty|a\\s+few|a\\s+couple\\s+of)\\s+(?:minutes?|mins?|hours?|days?)";
     private static final Pattern SHORT_DEADLINE = pattern(
-            "\\b(?:now|today|immediately|right\\s+away|within\\s+(?:\\d{1,2}|a\\s+few|the\\s+next\\s+\\d{1,2})\\s+"
-                    + "(?:minutes?|mins?|hours?))\\b");
+            "\\b(?:now|today|immediately|right\\s+away|(?:in|within)\\s+(?:the\\s+next\\s+)?" + DURATION
+                    + "|(?:have|next)\\s+" + DURATION + ")\\b");
     private static final Pattern COERCION = pattern(
-            "\\b(?:lose|forfeit)\\s+(?:your|the)\\s+(?:job|offer|interview|slot)|"
-                    + "\\b(?:offer|slot|application)\\s+(?:will\\s+be\\s+|will\\s+)?(?:cancelled|canceled|withdrawn|rejected)");
+            "\\b(?:lose|forfeit)\\s+(?:your|the)\\s+(?:job|offer|interview|slot|eligibility|place)|"
+                    + "\\b(?:offer|slot|application|eligibility)\\s+(?:will\\s+be\\s+|will\\s+)?"
+                    + "(?:cancelled|canceled|withdrawn|rejected|expires?|lapses?)|"
+                    + "\\bonly\\s+\\w+\\s+(?:interview\\s+)?slots?\\s+(?:remaining|left)\\b");
     private static final Pattern DISCOURAGES_VERIFICATION = pattern(
             "\\b(?:do\\s+not|don't|don’t|never)\\s+(?:contact|verify\\s+with)\\s+(?:the\\s+)?"
                     + "(?:employer|company|official\\s+(?:hr|recruiter))");
@@ -91,7 +124,8 @@ final class MessageRules {
     private static final Pattern EMAIL = pattern("[\\p{L}\\p{N}._%+-]+@[\\p{L}\\p{N}.-]+\\.[\\p{L}]{2,}");
     private static final Pattern SECRET_VALUE = pattern(
             "\\b((?:otp|password|passcode|cvv|(?:upi\\s+|card\\s+)?pin|account\\s+number|pan\\s+number|"
-                    + "passport\\s+number|aadhaar(?:\\s+number)?)\\s*(?:is\\s+|[:=]\\s*))[^\\s,;]+");
+                    + "passport\\s+number|aadhaar(?:\\s+number)?|(?:debit|credit|payment)\\s+card\\s+(?:number|details))"
+                    + "\\s*(?:is\\s+|[:=]\\s*))[^\\s,;]+");
     private static final Pattern DIGITS = pattern("\\b\\d(?:[ -]?\\d){3,}\\b");
 
     private MessageRules() {}
@@ -99,25 +133,49 @@ final class MessageRules {
     static void evaluate(String text, BiConsumer<RiskRule, List<RiskFinding.Evidence>> emit) {
         // A standalone payment directive can follow an interview or shortlist sentence.
         Excerpt previousRecruitmentContext = null;
+        Excerpt previousCommercialOffer = null;
         for (Excerpt excerpt : excerpts(text)) {
             String clause = Normalizer.normalize(excerpt.text(), Normalizer.Form.NFKC);
             if (matches(WARNING, clause) || matches(QUESTION, clause)) {
                 previousRecruitmentContext = null;
+                previousCommercialOffer = null;
                 continue;
             }
             boolean recruitmentContext = matches(RECRUITMENT_STEP, clause);
-            checkPayment(clause, excerpt, recruitmentContext, previousRecruitmentContext, emit);
-            previousRecruitmentContext = recruitmentContext ? excerpt : null;
-            checkSensitiveData(clause, excerpt, emit);
-            if (matches(GUARANTEE, clause) && !matches(GUARANTEE_NEGATED, clause)) {
-                emit.accept(RiskRule.GUARANTEED_PLACEMENT, evidence(excerpt, GUARANTEE));
+            boolean feeNegated = matches(PAYMENT_NEGATED, clause) || matches(OPTIONAL, clause) || matches(EMPLOYER_PAYS, clause);
+            boolean commercialOffer = matches(COMMERCIAL_ACCESS, clause) && matches(ACCESS_OFFER, clause);
+            boolean accessRestricted = matches(RECRUITMENT_ACCESS, clause) && matches(ACCESS_RESTRICTION, clause)
+                    && (commercialOffer || previousCommercialOffer != null
+                    || matches(UNLOCK_ACCESS, clause) && matches(COMMERCIAL_ACCESS, clause));
+            boolean paidAccess = !feeNegated && !matches(FREE_ACCESS, clause)
+                    && (matches(PAID_ACCESS, clause) || accessRestricted);
+            if (paidAccess) {
+                List<RiskFinding.Evidence> support = previousCommercialOffer != null
+                        ? List.of(toEvidence(previousCommercialOffer, COMMERCIAL_ACCESS), toEvidence(excerpt, ACCESS_RESTRICTION))
+                        : evidence(excerpt, COMMERCIAL_ACCESS);
+                emit.accept(RiskRule.PAID_JOB_ACCESS, support);
+            } else if (!feeNegated) {
+                checkPayment(clause, excerpt, recruitmentContext, previousRecruitmentContext, emit);
             }
-            boolean paymentDemand = matches(PAYMENT_DIRECTIVE, clause) && !matches(PAYMENT_NEGATED, clause)
-                    && !matches(OPTIONAL, clause) && !matches(EMPLOYER_PAYS, clause);
+            previousRecruitmentContext = recruitmentContext ? excerpt : null;
+            previousCommercialOffer = commercialOffer && !feeNegated && !matches(FREE_ACCESS, clause) ? excerpt : null;
+            checkSensitiveData(clause, excerpt, emit);
+            boolean guarantee = matches(GUARANTEE, clause);
+            boolean unconditional = !matches(MERIT_CONDITION, clause)
+                    && (matches(UNCONDITIONAL_ACCEPTANCE, clause)
+                    || matches(UNCONDITIONAL, clause) && matches(EMPLOYMENT_OUTCOME, clause));
+            if ((guarantee || unconditional) && !matches(GUARANTEE_NEGATED, clause)) {
+                Pattern anchor = guarantee ? GUARANTEE
+                        : matches(UNCONDITIONAL_ACCEPTANCE, clause) ? UNCONDITIONAL_ACCEPTANCE : UNCONDITIONAL;
+                emit.accept(RiskRule.GUARANTEED_PLACEMENT, evidence(excerpt, anchor));
+            }
+            boolean paymentDemand = paidAccess || matches(PAYMENT_DIRECTIVE, clause) && !feeNegated;
             boolean sensitiveDemand = matches(REQUEST, clause) && (matches(SECRET, clause) || matches(PERSONAL_DATA, clause))
                     && !matches(SENSITIVE_NEGATED, clause);
-            boolean timedOrThreatenedDemand = (paymentDemand || sensitiveDemand)
-                    && (matches(SHORT_DEADLINE, clause) || matches(COERCION, clause));
+            boolean coercion = matches(COERCION, clause);
+            boolean deadline = matches(SHORT_DEADLINE, clause);
+            boolean timedOrThreatenedDemand = (paymentDemand || sensitiveDemand) && (deadline || coercion)
+                    || deadline && coercion;
             if (timedOrThreatenedDemand || matches(DISCOURAGES_VERIFICATION, clause)) {
                 Pattern anchor = matches(DISCOURAGES_VERIFICATION, clause) ? DISCOURAGES_VERIFICATION
                         : matches(COERCION, clause) ? COERCION : SHORT_DEADLINE;
@@ -128,12 +186,7 @@ final class MessageRules {
 
     private static void checkPayment(String clause, Excerpt excerpt, boolean recruitmentContext, Excerpt previousContext,
                                      BiConsumer<RiskRule, List<RiskFinding.Evidence>> emit) {
-        if (matches(PAYMENT_NEGATED, clause) || matches(OPTIONAL, clause) || matches(EMPLOYER_PAYS, clause)) {
-            return;
-        }
-        if (matches(PAID_ACCESS, clause)) {
-            emit.accept(RiskRule.PAID_JOB_ACCESS, evidence(excerpt, PAID_ACCESS));
-        } else if ((recruitmentContext || previousContext != null)
+        if ((recruitmentContext || previousContext != null)
                 && (matches(PAYMENT_DIRECTIVE, clause)
                 || matches(PAYMENT, clause) && matches(PAYMENT_REQUIREMENT, clause))) {
             Pattern anchor = matches(PAYMENT_DIRECTIVE, clause) ? PAYMENT_DIRECTIVE : PAYMENT;
@@ -151,7 +204,8 @@ final class MessageRules {
         }
         if (matches(SECRET, clause)) {
             emit.accept(RiskRule.CREDENTIAL_REQUEST, evidence(excerpt, SECRET));
-        } else if (matches(PERSONAL_DATA, clause) && !matches(PORTAL_WORKFLOW, clause)) {
+        }
+        if (matches(PERSONAL_DATA, clause) && !matches(PORTAL_WORKFLOW, clause)) {
             emit.accept(RiskRule.EARLY_PERSONAL_DATA, evidence(excerpt, PERSONAL_DATA));
         }
     }

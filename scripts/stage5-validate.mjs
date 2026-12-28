@@ -70,7 +70,9 @@ function confusion(rows, category) {
         f1: ratio(2 * tp, 2 * tp + fp + fn), falsePositiveRate: ratio(fp, fp + tn)};
 }
 
-export async function evaluate(origin, dataset) {
+export async function evaluate(origin, dataset, options = {}) {
+    const scoredCategories = options.categories ?? categories;
+    const scoredRules = options.rules ?? ruleCategories;
     const raw = await fs.readFile(dataset, "utf8");
     const canonical = raw.replaceAll("\r\n", "\n");
     const hash = createHash("sha256").update(canonical).digest("hex");
@@ -81,16 +83,17 @@ export async function evaluate(origin, dataset) {
         assert.equal(response.status, 200, id);
         const body = await response.json();
         const rules = [...new Set(body.checks.flatMap(check => check.indicators.map(indicator => indicator.ruleId)))];
-        const actual = [...new Set(rules.map(rule => ruleCategories[rule]))].sort();
-        assert.ok(actual.every(Boolean), id);
+        assert.ok(rules.every(rule => Object.hasOwn(ruleCategories, rule)), id);
+        const actual = [...new Set(rules.map(rule => scoredRules[rule]).filter(Boolean))].sort();
         const expected = labels === "-" ? [] : labels.split(",").sort();
+        assert.ok(expected.every(category => scoredCategories.includes(category)), id);
         const falseReassurance = body.checks.some(check => check.state === "CONFIRMED_EVIDENCE")
             || !body.checks.some(check => check.check === "CONTACT" && check.state === "UNRESOLVED")
             || !body.checks.some(check => check.check === "OPENING" && check.state === "UNRESOLVED");
         rows.push({id, cohort, expected, actual, rules, falseReassurance});
     }
     assert.equal(new Set(rows.map(row => row.id)).size, rows.length);
-    const byCategory = Object.fromEntries(categories.map(category => [category, confusion(rows, category)]));
+    const byCategory = Object.fromEntries(scoredCategories.map(category => [category, confusion(rows, category)]));
     return {dataset: path.basename(dataset), canonicalSha256: hash, scenarios: rows.length, byCategory,
         explicitFee: confusion(rows.filter(row => row.cohort === "explicit-fee"), "fee"),
         feeFreeControl: confusion(rows.filter(row => row.cohort === "fee-free"), "fee"),

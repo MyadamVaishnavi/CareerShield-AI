@@ -9,7 +9,8 @@ const approved = new Map([
     ["stage5-frozen-v1.tsv", "8abf528"],
     ["stage5-frozen-v2.tsv", "b83a075"],
     ["stage6-frozen-v3.tsv", "ad57644"],
-    ["stage7-frozen-v4.tsv", "7d6154c"]
+    ["stage7-frozen-v4.tsv", "7d6154c"],
+    ["improvement02-frozen-v5.tsv", "718b000"]
 ]);
 const application = "target/careershield-ai-0.1.0-SNAPSHOT.jar";
 const versions = /<artifactId>careershield-ai<\/artifactId>\s*<version>([^<]+)/;
@@ -37,7 +38,12 @@ function criterion(name, tested, met) {
 try {
     await withLocalApp(5000, async origin => {
         for (const file of files) {
-            const result = await evaluate(origin, path.posix.join("evaluation", file));
+            const improvement = file === "improvement02-frozen-v5.tsv";
+            const result = await evaluate(origin, path.posix.join("evaluation", file), improvement ? {
+                categories: ["fee", "paid-access", "pressure", "claim", "url", "credentials", "personal"],
+                rules: {"PAY-001": "fee", "PAY-002": "paid-access", "PRESS-001": "pressure",
+                    "CLAIM-001": "claim", "URL-003": "url", "DATA-001": "credentials", "DATA-002": "personal"}
+            } : undefined);
             const combined = result.rows.filter(row => row.expected.some(category => ["claim", "sensitive"].includes(category)));
             const corroborated = combined.filter(row =>
                 row.expected.filter(category => ["claim", "sensitive"].includes(category)).every(category => row.actual.includes(category)));
@@ -49,6 +55,16 @@ try {
                 criterion("Claim/sensitive group: at least 10 cases and ≥90% recall", combined.length >= 10, corroborated.length / combined.length >= .9),
                 criterion("Hostname mismatch group: at least 10 cases and ≥90% recall", urls.length >= 10, urls.filter(row => row.actual.includes("url")).length / urls.length >= .9)
             ];
+            if (improvement) {
+                groups.splice(0, groups.length,
+                    criterion("Zero defined false reassurance", true, result.falseReassurance === 0));
+                for (const [category, stats] of Object.entries(result.byCategory)) {
+                    const recallTarget = category === "pressure" ? 85 : 90;
+                    groups.push(criterion(category + " recall ≥" + recallTarget + "% and FPR ≤10%",
+                        stats.recall !== null && stats.falsePositiveRate !== null,
+                        stats.recall >= recallTarget && stats.falsePositiveRate <= 10));
+                }
+            }
             const current = { ...result, evaluatedUtc: new Date().toISOString(), applicationVersion: version,
                 gitHeadAtEvaluation: commit, jarSha256, frozenRef: approved.get(file), evaluationType: "frozen regression replay", gates: groups };
             const table = Object.entries(result.byCategory).map(([name, value]) =>

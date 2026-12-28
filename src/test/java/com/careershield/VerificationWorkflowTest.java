@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -22,6 +23,9 @@ import java.net.InetSocketAddress;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.Set;
+import java.util.Arrays;
+import java.util.Map;
+import java.util.stream.Stream;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -42,6 +46,37 @@ class VerificationWorkflowTest {
 
     @Autowired
     private MockMvc mvc;
+
+    static Stream<String> improvementCases() throws Exception {
+        return new ClassPathResource("manual-uat-02.tsv").getContentAsString(StandardCharsets.UTF_8)
+                .lines().skip(1);
+    }
+
+    @ParameterizedTest
+    @MethodSource("improvementCases")
+    void manualDetectionImprovementsMatchThroughEngineAndApi(String row) throws Exception {
+        var fields = row.split("\t", -1);
+        var ids = Map.of("fee", "PAY-001", "paid-access", "PAY-002", "pressure", "PRESS-001",
+                "url", "URL-003", "personal", "DATA-002", "credentials", "DATA-001", "claim", "CLAIM-001");
+        var expected = Arrays.stream(fields[1].split(",")).filter(label -> !label.isEmpty())
+                .map(ids::get).toArray(String[]::new);
+        var findings = new RuleBasedRiskEngine().evaluate(new RiskInput(fields[5], fields[4], null,
+                fields[3].equals("Accenture") ? Set.of("accenture.com") : Set.of()));
+        assertThat(findings).extracting(RiskFinding::ruleId).containsExactlyInAnyOrder(expected);
+        assertThat(findings).allSatisfy(finding -> {
+            assertThat(finding.evidence()).isNotEmpty();
+            assertThat(finding.nextAction()).isNotBlank();
+        });
+        mvc.perform(post("/api/v1/checks").contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"source":"%s","employer":"%s","jobUrl":"%s","messageText":"%s"}
+                                """.formatted(fields[2], fields[3], fields[4], fields[5])))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.checks[0].state").value("UNRESOLVED"))
+                .andExpect(jsonPath("$.checks[1].state").value("UNRESOLVED"))
+                .andExpect(jsonPath("$.checks[*].indicators[*].ruleId",
+                        org.hamcrest.Matchers.containsInAnyOrder(expected)));
+    }
 
     @ParameterizedTest
     @ValueSource(booleans = {false, true})

@@ -44,6 +44,12 @@ class RuleBasedRiskEngineTest {
             Do not contact the employer to verify this. | PRESS-001
             Pay INR 399 immediately or lose your interview slot. | PRESS-001
             Share your Aadhaar within 20 minutes. | PRESS-001
+            This offer expires in two hours. | PRESS-001
+            Activate your membership within the next two hours or your eligibility will expire. | PRESS-001
+            Every registered candidate will receive a permanent employment contract. | CLAIM-001
+            Your selection is already confirmed without any technical interview or assessment. | CLAIM-001
+            No candidate will be rejected. | CLAIM-001
+            You will receive an offer letter with a salary of 18 LPA regardless of your qualifications or interview performance. | CLAIM-001
             """)
     void detectsSupportedSignalsForAnUnknownEmployer(String message, String ruleId) {
         assertThat(check(message)).anySatisfy(finding -> {
@@ -109,7 +115,8 @@ class RuleBasedRiskEngineTest {
     @Test
     void retainsShortReviewableEvidenceAndMasksCommonSensitiveValues() {
         var result = check("Share your OTP: DEMO123 and email test@example.net, or send Aadhaar 1234 5678 9012.");
-        assertThat(result).singleElement().satisfies(finding ->
+        assertThat(result).extracting(RiskFinding::ruleId).containsExactly("DATA-001", "DATA-002");
+        assertThat(result).allSatisfy(finding ->
                 assertThat(finding.evidence()).singleElement().satisfies(item -> {
                     assertThat(item.source()).isEqualTo(MESSAGE_EXCERPT);
                     assertThat(item.text()).contains("Share your OTP:", "[redacted]", "[email]", "[redacted number]")

@@ -111,6 +111,34 @@ try {
         else assert.ok(report.includes("No suspicious indicators"), report);
         console.log(name + ": " + (finding ?? "no rule indicator") + ", opening and recruiter unresolved");
     }
+    await setViewport(1280, 900, false);
+    const expectedRules = {fee:"PAY-001", "paid-access":"PAY-002", pressure:"PRESS-001", url:"URL-003",
+        credentials:"DATA-001", personal:"DATA-002", claim:"CLAIM-001"};
+    const cases = fs.readFileSync("src/test/resources/manual-uat-02.tsv","utf8").trimEnd().split(/\r?\n/).slice(1);
+
+    for (const row of cases) {
+        const [id, labels, source, employer, jobUrl, messageText] = row.split("\t");
+        const fields = {source, employer, jobUrl, messageText};
+        const expected = labels ? labels.split(",").map(label => expectedRules[label]).sort() : [];
+        const result = await fetch(origin + "/api/v1/checks", {method:"POST", headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(fields), signal: AbortSignal.timeout(5000)});
+        assert.equal(result.status,200);
+        const report = await result.json();
+        const findings = report.checks.flatMap(check => check.indicators.map(f => ({id:f.ruleId,evidence:f.evidence.map(e=>e.text)})));
+        assert.ok(report.checks.filter(check => ["OPENING","CONTACT"].includes(check.check)).every(check => check.state === "UNRESOLVED"));
+        await send("Page.navigate",{url:origin+"/"});
+        await until(()=>evalPage("document.readyState==='complete' && !!document.querySelector('#messageText') && !document.querySelector('#report')"),"UAT landing");
+        await evalPage(`(() => {
+            for(const [id,value] of Object.entries(${JSON.stringify(fields)})) document.getElementById(id).value=value;
+            document.querySelector('button[type=submit]').click();
+        })()`);
+        await until(()=>evalPage("document.readyState==='complete' && !!document.querySelector('#report')"),"UAT report");
+        const browser = await evalPage("Array.from(document.querySelectorAll('#report .rule-code'), node => node.textContent).sort()");
+        assert.deepEqual(browser,findings.map(f=>f.id).sort());
+        assert.deepEqual(browser,expected,id);
+        await screenshot("manual-uat-02-" + id + ".png",true);
+        console.log(id + " expected " + expected + "; REST/browser " + browser);
+    }
     await setViewport(1920, 1080, false);
     await simulate("package", "LINKEDIN", "PAY-002");
     await screenshot("ui-desktop.png", true);
