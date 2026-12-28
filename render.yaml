@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: careershield-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: "off"
+    healthCheckPath: /healthz
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: CAREERSHIELD_BIND_ADDRESS
+        value: 0.0.0.0

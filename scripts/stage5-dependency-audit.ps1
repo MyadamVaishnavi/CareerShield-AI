@@ -1,6 +1,7 @@
 $ErrorActionPreference = 'Stop'
 
-& .\mvnw.cmd --batch-mode --no-transfer-progress org.apache.maven.plugins:maven-dependency-plugin:3.7.0:list '-DincludeScope=runtime' '-DoutputFile=target/stage5-runtime-deps.txt'
+$wrapper = if ($IsWindows) { '.\mvnw.cmd' } else { './mvnw' }
+& $wrapper --batch-mode --no-transfer-progress org.apache.maven.plugins:maven-dependency-plugin:3.7.0:list '-DincludeScope=runtime' '-DoutputFile=target/stage5-runtime-deps.txt'
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 $coordinates = @(
@@ -13,7 +14,7 @@ $coordinates = @(
 if ($coordinates.Count -eq 0) { throw 'No resolved runtime coordinates were found.' }
 $queries = @($coordinates | ForEach-Object { @{ package = @{ name = $_.name; ecosystem = 'Maven' }; version = $_.version } })
 @{ queries = $queries } | ConvertTo-Json -Depth 6 -Compress | Set-Content -Encoding utf8NoBOM target/stage5-osv-query.json
-$status = curl.exe --silent --show-error --max-time 25 --max-filesize 2097152 --header 'Content-Type: application/json' --data-binary '@target/stage5-osv-query.json' --output target/stage5-osv-response.json --write-out '%{http_code}' https://api.osv.dev/v1/querybatch
+$status = curl --silent --show-error --max-time 25 --max-filesize 2097152 --header 'Content-Type: application/json' --data-binary '@target/stage5-osv-query.json' --output target/stage5-osv-response.json --write-out '%{http_code}' https://api.osv.dev/v1/querybatch
 $curlExit = $LASTEXITCODE
 "Runtime coordinates: $($coordinates.Count); OSV HTTP status: $status; curl exit: $curlExit"
 if ($curlExit -ne 0 -or $status -ne '200') { exit 1 }

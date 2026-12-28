@@ -23,3 +23,4 @@
 - Record actual commands, observed results, changed files, decisions, blockers and commit references in CODEX-EVIDENCE.md. Record the visible Codex model and reasoning effort with rationale when available. Label missing settings and unrun checks explicitly.
 - Preserve the discovery, planning and design history. Track model settings for Codex separately from any product runtime model.
 - For a local release, run `node scripts/release-smoke.mjs` against the packaged JAR. Keep public deployment and both remote features behind their approval gates.
+- Use the local release script in AUTOMATION.md for staged verification evidence. An incomplete check keeps the bundle marked as a candidate.

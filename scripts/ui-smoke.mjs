@@ -20,6 +20,7 @@ let browserIdentity;
 let startupError;
 app.on("error", error => { startupError = error; });
 let socket;
+let stage = "application readiness";
 try {
     async function until(action, label) {
         for (let attempt = 0; attempt < 160; attempt++) {
@@ -41,6 +42,7 @@ try {
             return false;
         }
     }, "application HTTP readiness");
+    stage = "Edge startup and DevTools connection";
     profile = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), "careershield-edge-"));
     edge = spawn(edgePath, ["--headless=new", "--disable-gpu", "--disable-background-networking", "--no-first-run",
         "--remote-debugging-port=0", "--user-data-dir=" + profile, "about:blank"], { windowsHide: true, stdio: "ignore" });
@@ -88,6 +90,7 @@ try {
         const shot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: fullPage, clip });
         fs.writeFileSync(path.join(proof, name), Buffer.from(shot.data, "base64"));
     }
+    stage = "DevTools page, fictional scenarios, and browser assertions";
     await send("Page.enable");
     await send("Network.enable");
     async function setViewport(width, height, mobile) {
@@ -169,6 +172,9 @@ try {
     console.log("Headless Edge: 360 px viewport, no horizontal overflow. Page requests stayed local.");
     console.log("Real HTTP JSON check: 200; fictional sensitive marker absent from response and captured application output.");
     console.log("Saved target/browser-evidence/ui-desktop.png and ui-mobile.png");
+} catch (error) {
+    console.error("Browser smoke stopped during " + stage + ".");
+    throw error;
 } finally {
     socket?.close();
     try {

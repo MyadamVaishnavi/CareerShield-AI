@@ -4,10 +4,11 @@ import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { performance } from "node:perf_hooks";
 import { setTimeout as pause } from "node:timers/promises";
 
-const java = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, "bin", "java.exe") : "java";
+const java = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, "bin", process.platform === "win32" ? "java.exe" : "java") : "java";
 const dataset = process.argv[2] ?? "evaluation/stage5-frozen-v1.tsv";
 const envMarker = "STAGE5_FICTIONAL_ENV_MARKER_682";
 const categories = ["fee", "paid-access", "claim", "sensitive", "url", "pressure"];
@@ -17,7 +18,7 @@ const ruleCategories = {
     "URL-002": "url", "URL-003": "url", "PRESS-001": "pressure"
 };
 
-async function withLocalApp(limit, run) {
+export async function withLocalApp(limit, run) {
     let output = "";
     const started = performance.now();
     const app = spawn(java, ["-jar", "target/careershield-ai-0.1.0-SNAPSHOT.jar",
@@ -69,7 +70,7 @@ function confusion(rows, category) {
         f1: ratio(2 * tp, 2 * tp + fp + fn), falsePositiveRate: ratio(fp, fp + tn)};
 }
 
-async function evaluate(origin) {
+export async function evaluate(origin, dataset) {
     const raw = await fs.readFile(dataset, "utf8");
     const canonical = raw.replaceAll("\r\n", "\n");
     const hash = createHash("sha256").update(canonical).digest("hex");
@@ -170,29 +171,35 @@ async function functionalChecks(origin, output) {
         syntheticEnvironmentMarkerAbsent: true};
 }
 
-const evaluation = await withLocalApp(5000, evaluate);
-await fs.mkdir("target/stage5", {recursive: true});
-await fs.writeFile("target/stage5/detection-results.json", JSON.stringify(evaluation, null, 2) + "\n");
-const evidence = await withLocalApp(5000, async (origin, startupMs, pid, output) => {
-    const functional = await functionalChecks(origin, output);
-    const idleMiB = workingSetMiB(pid);
-    const warmup = await workload(origin, 12, 1);
-    const sequential = await workload(origin, 60, 1);
-    const concurrent = await workload(origin, 120, 8);
-    return {functional, startupMs, idleMiB, postLoadMiB: workingSetMiB(pid), warmup, sequential, concurrent};
-});
-evidence.rateLimit = await withLocalApp(2, async (origin) => {
-    const statuses = [];
-    let retryAfter;
-    for (let index = 0; index < 3; index++) {
-        const response = await post(origin, {messageText: "The interview is on Friday."});
-        statuses.push(response.status);
-        if (index === 2) retryAfter = response.headers.get("retry-after");
-        await response.arrayBuffer();
-    }
-    assert.deepEqual(statuses, [200, 200, 429]);
-    assert.equal(retryAfter, "60");
-    return {statuses, retryAfter};
-});
-await fs.writeFile("target/stage5/local-validation.json", JSON.stringify(evidence, null, 2) + "\n");
-console.log(JSON.stringify({detection: {...evaluation, rows: undefined}, ...evidence}, null, 2));
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+    await legacyRun();
+}
+
+async function legacyRun() {
+    const evaluation = await withLocalApp(5000, origin => evaluate(origin, dataset));
+    await fs.mkdir("target/stage5", {recursive: true});
+    await fs.writeFile("target/stage5/detection-results.json", JSON.stringify(evaluation, null, 2) + "\n");
+    const evidence = await withLocalApp(5000, async (origin, startupMs, pid, output) => {
+        const functional = await functionalChecks(origin, output);
+        const idleMiB = workingSetMiB(pid);
+        const warmup = await workload(origin, 12, 1);
+        const sequential = await workload(origin, 60, 1);
+        const concurrent = await workload(origin, 120, 8);
+        return {functional, startupMs, idleMiB, postLoadMiB: workingSetMiB(pid), warmup, sequential, concurrent};
+    });
+    evidence.rateLimit = await withLocalApp(2, async (origin) => {
+        const statuses = [];
+        let retryAfter;
+        for (let index = 0; index < 3; index++) {
+            const response = await post(origin, {messageText: "The interview is on Friday."});
+            statuses.push(response.status);
+            if (index === 2) retryAfter = response.headers.get("retry-after");
+            await response.arrayBuffer();
+        }
+        assert.deepEqual(statuses, [200, 200, 429]);
+        assert.equal(retryAfter, "60");
+        return {statuses, retryAfter};
+    });
+    await fs.writeFile("target/stage5/local-validation.json", JSON.stringify(evidence, null, 2) + "\n");
+    console.log(JSON.stringify({detection: {...evaluation, rows: undefined}, ...evidence}, null, 2));
+}
