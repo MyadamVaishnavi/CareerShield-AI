@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import assert from "node:assert/strict";
 import { setTimeout as pause } from "node:timers/promises";
 
@@ -181,7 +181,11 @@ try {
         // Edge can relaunch under a new PID. Close the instance identified by this run's profile.
         const identity = browserIdentity ?? (profile && readBrowserIdentity(profile));
         if (identity) {
-            await closeBrowser(identity);
+            try {
+                await closeBrowser(identity);
+            } catch (error) {
+                console.warn("Graceful DevTools shutdown failed: " + error.message);
+            }
         } else if (edge?.pid && edge.exitCode === null && edge.signalCode === null) {
             edge.kill();
         }
@@ -248,6 +252,15 @@ async function removeProfile(profileDirectory) {
             || fs.lstatSync(profileDirectory).isSymbolicLink()) {
         throw new Error("Refusing to remove a directory outside the owned Edge test profile.");
     }
-    await fs.promises.rm(resolved, { recursive: true, force: true, maxRetries: 12, retryDelay: 250 });
+    try {
+        await fs.promises.rm(resolved, { recursive: true, force: true });
+    } catch (error) {
+        if (process.platform !== "win32" || !["EBUSY", "EPERM", "ENOTEMPTY"].includes(error.code)) throw error;
+        const cleanup = execFileSync("pwsh", [
+            "-NoProfile", "-NonInteractive", "-File", "scripts/close-test-edge.ps1", "-Profile", profileDirectory
+        ], { timeout: 15000, windowsHide: true, encoding: "utf8" });
+        console.log(cleanup.trim());
+        await fs.promises.rm(resolved, { recursive: true, force: true, maxRetries: 6, retryDelay: 250 });
+    }
     if (fs.existsSync(resolved)) throw new Error("The temporary Edge profile was not removed.");
 }
