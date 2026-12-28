@@ -590,3 +590,15 @@ Codex supported repository inspection, inventory, packaging and verification. Th
 Development evidence up to this point describes the separate private baseline. Commit citations were mapped to reconstructed commits where available. Historical screenshots, archived artifacts and the original presentation remain private. See FINAL-PRIVACY-VERIFICATION.md for checks on this copy.
 
 The publication-only verification record is in [FINAL-PRIVACY-VERIFICATION.md](FINAL-PRIVACY-VERIFICATION.md). Codex reconstructed the approved history, audited vendored provenance, built the local release and ran the recorded checks. Exact visible Codex model and reasoning-effort settings were unavailable. The user approved local preparation and supplied an approved public Git identity privately. That approval did not authorize an upload, push or deployment.
+
+## Owner-confirmed private GitHub verification
+
+The owner manually pushed sanitized main at 049a843 to a private GitHub repository. Reported remote inventory was 28 commits and nine milestone tags. Engineering verification workflow #1 succeeded in 3 minutes 28 seconds. Verify succeeded in 3 minutes 24 seconds and Container in 2 minutes 17 seconds. Candidate packaging, ZIP and JAR integrity, container build and smoke, and the runtime image scanning step passed. One Node.js 20 deprecation warning was non-blocking. No scanner finding counts or scan report were provided. These results were supplied by the owner. Codex did not access the private workflow.
+
+Codex reviewed the separately packaged Logback source in both local release formats. The comparison found exactly three path replacements across two files, with license and notice files unchanged. The unmodified upstream archive digest matches the source-availability notice. See PUBLICATION-READINESS.md for remaining approvals and distribution conditions. The original repository and application functionality were preserved. These evidence updates are local.
+
+## Final source documentation review
+
+The owner confirmed rights to publish original project code and included competition evidence. README was clarified to distinguish guided employer verification, disabled integrations, and the limits of rule-based signals. The private Actions page was inaccessible in this session. PUBLICATION-READINESS.md records a manual review procedure covering logs, annotations, artifacts and repository-side content before visibility changes. No application source, milestone tag or existing artifact was changed.
+
+The final local source review verified the approved repository-local and effective Git identities without recording their values. Gitleaks passed for all refs and the pending documentation. The privacy scan found no matching private identifiers across 64,525 scanned payloads, including 238 reachable Git blobs and the reviewed local archives. Build and browser tests were not repeated for this documentation-only update.

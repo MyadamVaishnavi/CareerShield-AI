@@ -25,7 +25,7 @@ The package includes the canonical Apache-2.0 license for original code, upstrea
 | Security | Sensitive files, production defaults, credential scan and runtime dependency checks passed |
 | JAR and ZIP | Archive integrity and SHA-256 verification passed |
 
-Both remote integrations remain disabled. The CI configuration retains verification and omits automatic evidence uploads. Remote GitHub Actions execution, real external-user validation, deployment verification, automated employer source approval and hosted AI approval remain pending. Public release requires a separate owner decision. No remote connection or publication was performed.
+Both remote integrations remain disabled. The CI configuration retains verification and omits automatic evidence uploads. The owner subsequently reported a private GitHub push and successful Engineering verification workflow #1 on main at 049a843, with all nine milestone tags. See PUBLICATION-READINESS.md for the reported durations, checks and warning. The runtime image scan step passed. No vulnerability count was supplied. External-user validation, deployment verification, automated employer source approval and hosted AI approval remain pending. Public release requires a separate owner decision.
 
 ## Runnable artifacts
 
