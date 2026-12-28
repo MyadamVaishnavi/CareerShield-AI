@@ -1,9 +1,10 @@
 param([string]$OutputPath = 'target/security-result.json')
 $ErrorActionPreference = 'Stop'
 $checks = [ordered]@{}
-$existing = git ls-files
+$existing = git ls-files --cached --others --exclude-standard
 if ($LASTEXITCODE -ne 0) { throw 'Cannot inventory tracked files.' }
-$blocked = @($existing | Where-Object {
+$sourceFiles = Get-ChildItem src -Recurse -File -Force | ForEach-Object { $_.Name }
+$blocked = @(($existing + $sourceFiles) | Where-Object {
     $_ -match '(^|/)(\.env($|\.(?!example$))|id_rsa$|credentials\.json$)|\.(pem|pfx|jks|key)$'
 })
 $checks.sensitiveFiles = if ($blocked.Count) { 'FAIL' } else { 'PASS' }
@@ -22,8 +23,14 @@ if (Get-Command gitleaks -ErrorAction SilentlyContinue) {
     # Suppress scanner output that could contain repository contributor metadata.
     gitleaks git --redact=100 --no-banner --exit-code 23 '--log-opts=--all HEAD' . *> $null
     $history = $LASTEXITCODE
-    gitleaks dir --redact=100 --no-banner --exit-code 23 --max-target-megabytes 2 . *> $null
-    $working = $LASTEXITCODE
+    $changes = git diff --no-ext-diff HEAD --
+    $working = 2
+    if ($LASTEXITCODE -eq 0) {
+        if ($changes) {
+            $changes | gitleaks stdin --redact=100 --no-banner --exit-code 23 *> $null
+            $working = $LASTEXITCODE
+        } else { $working = 0 }
+    }
     $checks.credentials = if (23 -in @($history,$working)) { 'FAIL' }
         elseif ($history -ne 0 -or $working -ne 0) { 'UNAVAILABLE' } else { 'PASS' }
 } else {

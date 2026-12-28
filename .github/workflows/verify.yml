@@ -27,6 +27,7 @@ jobs:
         with:
           node-version: '22'
       - name: Install Gitleaks
+        continue-on-error: true
         shell: pwsh
         run: |
           $env:GOBIN = Join-Path $env:RUNNER_TEMP scanner-bin
@@ -36,6 +37,12 @@ jobs:
       - name: Verify and package candidate
         shell: pwsh
         run: ./scripts/build-release.ps1
+      - name: Verify ZIP and JAR checksums
+        shell: pwsh
+        run: |
+          $candidates = @(Get-ChildItem target/automation -Recurse -Filter careershield-ai-stage8-candidate.zip)
+          if ($candidates.Count -ne 1) { throw 'Expected one release candidate.' }
+          ./scripts/verify-release.ps1 -Zip $candidates[0].FullName
       - name: Collect verification evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

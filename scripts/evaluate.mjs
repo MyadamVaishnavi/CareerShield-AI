@@ -50,7 +50,7 @@ try {
                 criterion("Hostname mismatch group: at least 10 cases and ≥90% recall", urls.length >= 10, urls.filter(row => row.actual.includes("url")).length / urls.length >= .9)
             ];
             const current = { ...result, evaluatedUtc: new Date().toISOString(), applicationVersion: version,
-                applicationCommit: commit, jarSha256, frozenRef: approved.get(file), evaluationType: "frozen regression replay", gates: groups };
+                gitHeadAtEvaluation: commit, jarSha256, frozenRef: approved.get(file), evaluationType: "frozen regression replay", gates: groups };
             const table = Object.entries(result.byCategory).map(([name, value]) =>
                 "| " + [name, value.tp, value.fp, value.tn, value.fn, value.precision, value.recall,
                     value.f1, value.falsePositiveRate].map(item => item ?? "N/A").join(" | ") + " |");

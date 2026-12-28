@@ -69,11 +69,14 @@ if ($checks.maven -eq 0 -and $tests.count -gt 0 -and (Test-Path $jar)) {
 
 $commit = git rev-parse HEAD
 if ($LASTEXITCODE) { throw 'Could not resolve Git revision.' }
-$allLocalPassed = $hash -and $evaluationReady -and $checks.Values -notcontains 1 -and
+$changes = git status --porcelain --untracked-files=normal
+if ($LASTEXITCODE) { throw 'Could not verify Git worktree.' }
+$workingTreeDirty = @($changes).Count -gt 0
+$allLocalPassed = !$workingTreeDirty -and $hash -and $evaluationReady -and $checks.Values -notcontains 1 -and
     @($checks.Values | Where-Object { $_ -ne 0 }).Count -eq 0
 $status = if ($allLocalPassed) { 'LOCAL_CHECKS_PASSED_PUBLIC_GATES_OPEN' } else { 'INCOMPLETE_LOCAL_VERIFICATION' }
 $record = [ordered]@{
-    status = $status; commit = $commit; recordedUtc = [datetime]::UtcNow.ToString('o')
+    status = $status; commit = $commit; workingTreeDirty = $workingTreeDirty; recordedUtc = [datetime]::UtcNow.ToString('o')
     artifact = 'careershield-ai-0.1.0-SNAPSHOT.jar'; jarSha256 = $hash; tests = $tests
     checks = $checks; frozenAcceptancePassed = $evaluationReady; screenshots = $screenshots
     dependencyReportPresent = $dependencyChecked; commands = $commands
@@ -81,7 +84,10 @@ $record = [ordered]@{
         'Automated employer source eligibility', 'Hosted AI approval', 'Public release approval')
 }
 $record | ConvertTo-Json -Depth 8 | Set-Content (Join-Path $run 'release-verification.json') -Encoding utf8NoBOM
-if ($hash) {
+$securityJson = Join-Path $run 'security.json'
+$security = if (Test-Path $securityJson) { Get-Content $securityJson -Raw | ConvertFrom-Json }
+if ($hash -and !$workingTreeDirty -and $security.checks.credentials -eq 'PASS' -and
+    $security.checks.sensitiveFiles -eq 'PASS') {
     $contents = New-Item -ItemType Directory (Join-Path $run 'bundle')
     foreach ($entry in @($jar, 'README.md','AGENTS.md','RELEASE-NOTES.md','DEPLOYMENT-GUIDE.md','AUTOMATION.md',
         'CAREERSHIELD-DESIGN.md','TEST-REPORT.md','REVIEW-REPORT.md','FUTURE-SCOPE.md',

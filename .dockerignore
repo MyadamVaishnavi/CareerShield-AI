@@ -5,3 +5,11 @@
 !pom.xml
 !src
 !src/**
+**/.env
+**/.env.*
+**/*.key
+**/*.pem
+**/*.pfx
+**/*.jks
+**/credentials.json
+**/id_rsa
