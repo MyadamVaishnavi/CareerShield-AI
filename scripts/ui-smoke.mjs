@@ -53,11 +53,15 @@ try {
     }, "Edge DevTools");
     const pages = await (await fetch(browserIdentity.origin + "/json/list", { signal: AbortSignal.timeout(3000) })).json();
     socket = await openSocket(pages.find(tab => tab.type === "page").webSocketDebuggerUrl);
-    const pending = new Map(), pageRequests = [];
+    const pending = new Map(), pageRequests = [], submittedForms = [];
     let id = 0;
     socket.addEventListener("message", ({ data }) => {
         const message = JSON.parse(data);
-        if (message.method === "Network.requestWillBeSent") pageRequests.push(message.params.request.url);
+        if (message.method === "Network.requestWillBeSent") {
+            const request = message.params.request;
+            pageRequests.push(request.url);
+            if (request.method === "POST" && request.url === origin + "/checks") submittedForms.push(request);
+        }
         const request = pending.get(message.id);
         if (request) {
             pending.delete(message.id);
@@ -124,7 +128,10 @@ try {
             body:JSON.stringify(fields), signal: AbortSignal.timeout(5000)});
         assert.equal(result.status,200);
         const report = await result.json();
-        const findings = report.checks.flatMap(check => check.indicators.map(f => ({id:f.ruleId,evidence:f.evidence.map(e=>e.text)})));
+        const findings = report.checks.flatMap(check => check.indicators.map(f => ({
+            id: f.ruleId, severity: f.severity, explanation: f.explanation,
+            evidence: [...new Set(f.evidence.map(e => e.text))], action: f.nextAction
+        })));
         assert.ok(report.checks.filter(check => ["OPENING","CONTACT"].includes(check.check)).every(check => check.state === "UNRESOLVED"));
         await send("Page.navigate",{url:origin+"/"});
         await until(()=>evalPage("document.readyState==='complete' && !!document.querySelector('#messageText') && !document.querySelector('#report')"),"UAT landing");
@@ -133,11 +140,41 @@ try {
             document.querySelector('button[type=submit]').click();
         })()`);
         await until(()=>evalPage("document.readyState==='complete' && !!document.querySelector('#report')"),"UAT report");
-        const browser = await evalPage("Array.from(document.querySelectorAll('#report .rule-code'), node => node.textContent).sort()");
-        assert.deepEqual(browser,findings.map(f=>f.id).sort());
-        assert.deepEqual(browser,expected,id);
+        const posted = new URLSearchParams(submittedForms.at(-1).postData);
+        for (const [name, value] of Object.entries(fields)) assert.equal(posted.get(name), value, name);
+        const browser = await evalPage(`Array.from(document.querySelectorAll('#report .finding'), card => {
+            const id = card.querySelector('.rule-code').textContent;
+            return {
+                id,
+                severity: card.querySelector('.severity').textContent,
+                explanation: card.querySelector('h3').textContent,
+                evidence: [...card.querySelectorAll('a[href^="#evidence-"]')].map(link =>
+                    document.querySelector(link.hash + ' blockquote').textContent),
+                action: document.querySelector('#action-' + id + ' span:last-child').textContent
+            };
+        })`);
+        const byId = (a, b) => a.id.localeCompare(b.id);
+        assert.deepEqual([...browser].sort(byId), [...findings].sort(byId), id);
+        assert.deepEqual(browser.map(f => f.id).sort(), expected, id);
+        const severity = { HIGH: 0, MEDIUM: 1, LOW: 2 };
+        assert.deepEqual(browser.map(f => severity[f.severity]), browser.map(f => severity[f.severity]).sort(), id);
+        for (const level of ["HIGH", "MEDIUM"]) {
+            const count = await evalPage(`Number(document.querySelector('.severity-counts .${level.toLowerCase()} span').textContent)`);
+            assert.equal(count, findings.filter(f => f.severity === level).length, id);
+        }
+        const reportText = await evalPage("document.querySelector('#report').innerText");
+        for (const check of report.checks.filter(c => c.state === "UNRESOLVED")) assert.ok(reportText.includes(check.message));
+        assert.equal(reportText.includes("No suspicious indicators were detected"), id === "010", id);
+        if (id === "008") {
+            assert.equal(await evalPage("document.querySelectorAll('.evidence-library blockquote').length"), 1);
+            await evalPage(`(() => {
+                document.querySelector('.evidence-library').open = false;
+                document.querySelector('.finding-links a[href^="#evidence-"]').click();
+            })()`);
+            assert.equal(await evalPage("document.querySelector('.evidence-library').open"), true);
+        }
         await screenshot("manual-uat-02-" + id + ".png",true);
-        console.log(id + " expected " + expected + "; REST/browser " + browser);
+        console.log(id + " exact submitted fields, REST/browser evidence, actions and severity matched: " + expected);
     }
     await setViewport(1920, 1080, false);
     await simulate("package", "LINKEDIN", "PAY-002");
@@ -181,30 +218,48 @@ try {
                 fields.employer ? "CareerShield has not confirmed this opening" : "The opening has not been checked"]) {
                 assert.ok(report.includes(expected), report);
             }
-            assert.ok(await evalPage('Array.from(document.querySelectorAll(".finding")).some(item => item.innerText.includes("PRESS-001") && item.innerText.includes("today"))'));
+            assert.ok(await evalPage(`Array.from(document.querySelectorAll(".finding"))
+                .filter(item => item.innerText.includes("PRESS-001"))
+                .flatMap(item => [...item.querySelectorAll('a[href^="#evidence-"]')])
+                .some(link => document.querySelector(link.hash).innerText.includes("today"))`));
         }
         if (proof) await screenshot(proof, true);
     }
     console.log("Manual UAT: exact message with and without employer, metadata-only controls, fee-free interview and ordinary deadline passed.");
     assert.ok(pageRequests.every(url => url.startsWith(origin + "/") || url === "about:blank" || url.startsWith("data:image/")), pageRequests.join("\n"));
-    for (const width of [768, 1280, 1920]) {
-        await setViewport(width, 900, false);
-        const metrics = await evalPage("({width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth})");
-        assert.equal(metrics.width, metrics.scroll);
-        console.log(width + " px viewport: no horizontal overflow");
+    const widths = [360, 390, 768, 1024, 1280, 1440, 1920];
+    async function assertLayout(width) {
+        await setViewport(width, 900, width < 621);
+        const metrics = await evalPage(`({
+            width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth,
+            clipped: [...document.querySelectorAll('.panel, .finding, blockquote')]
+                .filter(node => node.scrollWidth > node.clientWidth + 1).length
+        })`);
+        assert.equal(metrics.width, metrics.scroll, width.toString());
+        assert.equal(metrics.clipped, 0, width.toString());
+    }
+    for (const width of widths) {
+        await assertLayout(width);
+        if (width === 768) await screenshot("ui-tablet.png", true);
     }
     await send("Page.navigate", { url: origin + "/" });
     await until(() => evalPage("document.readyState === 'complete' && !!document.querySelector('#messageText') && !document.querySelector('#report')"), "accessibility check page");
     assert.equal(await evalPage("Array.from(document.querySelectorAll('input, textarea, select')).every(field => field.labels.length > 0)"), true);
-    await send("Input.dispatchKeyEvent", {type: "keyDown", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9});
-    await send("Input.dispatchKeyEvent", {type: "keyUp", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9});
-    assert.equal(await evalPage("document.activeElement.classList.contains('brand') && document.activeElement.matches(':focus-visible')"), true);
-    await send("Input.dispatchKeyEvent", {type: "keyDown", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9});
-    await send("Input.dispatchKeyEvent", {type: "keyUp", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9});
-    assert.equal(await evalPage("document.activeElement.classList.contains('masthead-link')"), true);
-    await send("Input.dispatchKeyEvent", {type: "keyDown", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9});
-    await send("Input.dispatchKeyEvent", {type: "keyUp", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9});
-    assert.equal(await evalPage("document.activeElement.id"), "source");
+    for (const width of widths) {
+        await assertLayout(width);
+        if ([360, 768, 1280].includes(width)) await screenshot("landing-" + width + ".png", true);
+    }
+    await setViewport(1280, 900, false);
+    console.log("Landing and reports fit at " + widths.join(", ") + " px without horizontal overflow or clipped panels.");
+    for (const selector of [".skip-link", ".brand", 'nav a[href="#check-heading"]', 'nav a[href="#fictional-examples"]', "#source"]) {
+        await send("Input.dispatchKeyEvent", {type: "keyDown", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9});
+        await send("Input.dispatchKeyEvent", {type: "keyUp", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9});
+        assert.equal(await evalPage(`document.activeElement.matches(${JSON.stringify(selector + ":focus-visible")})`), true, selector);
+    }
+    assert.equal(await evalPage("document.querySelectorAll('h1').length"), 1);
+    await send("Emulation.setEmulatedMedia", {features:[{name:"prefers-reduced-motion", value:"reduce"}]});
+    assert.equal(await evalPage("getComputedStyle(document.querySelector('.check-button')).transitionDuration"), "0s");
+    await send("Emulation.setEmulatedMedia", {features:[]});
     const colors = await evalPage(
         "['.intro p', '.check-button', '.masthead-link'].map(selector => {" +
         " const item = document.querySelector(selector); const foreground = getComputedStyle(item).color;" +

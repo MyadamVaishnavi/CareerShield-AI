@@ -47,7 +47,9 @@ class HomeController {
     @PostMapping(path = "/checks", consumes = "application/x-www-form-urlencoded")
     String check(@ModelAttribute CheckRequest checkRequest, Model model, HttpServletResponse response) {
         try {
-            model.addAttribute("report", service.check(checkRequest));
+            var report = service.check(checkRequest);
+            model.addAttribute("report", report);
+            model.addAttribute("reportView", ReportPresentation.from(report));
         } catch (InvalidCheckException exception) {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             model.addAttribute("error", exception.getMessage());

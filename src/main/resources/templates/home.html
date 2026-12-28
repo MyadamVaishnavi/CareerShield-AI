@@ -10,23 +10,129 @@
     <script th:if="${aiAvailable}" th:src="@{/js/ai.js}" defer></script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="masthead">
         <div class="container masthead-inner">
-            <a class="brand" th:href="@{/}">CareerShield AI</a>
-            <a class="masthead-link" href="#fictional-examples">Try an example</a>
+            <a class="brand" th:href="@{/}"><span class="brand-mark" aria-hidden="true"></span><span>CareerShield <span class="brand-ai">AI</span></span></a>
+            <nav aria-label="Main navigation">
+                <a class="masthead-link" href="#check-heading">Check a message</a>
+                <a class="masthead-link" href="#fictional-examples">Examples</a>
+            </nav>
         </div>
     </header>
-    <main class="container page">
-        <section class="intro">
-            <h1>Check before you trust.</h1>
-            <p>Review a recruitment message for suspicious fees, requests for sensitive information, and pressure before you act.</p>
+    <main id="main-content" class="container page" tabindex="-1">
+        <section th:unless="${report}" class="intro" aria-labelledby="intro-title">
+            <h1 id="intro-title">Check a job offer<br class="wide-break"> before you act.</h1>
+            <p>Spot suspicious fees, requests for private information, and pressure in recruitment messages. Know what to verify with the employer.</p>
         </section>
-        <div class="row g-4 align-items-start">
-            <section class="col-lg-7" aria-labelledby="check-heading">
-                <div class="panel">
-                    <h2 id="check-heading">Check a recruitment message</h2>
-                    <form method="post" th:action="@{/checks}" th:object="${checkRequest}">
-                        <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
+        <section th:if="${report}" id="report" class="report" aria-labelledby="report-heading" tabindex="-1">
+            <header class="report-header">
+                <div>
+                    <h1 id="report-heading">Verification report</h1>
+                    <p th:if="${!reportView.indicators.isEmpty()}">Suspicious indicators detected. Review the evidence and recommended actions.</p>
+                    <p th:if="${reportView.messageNotAssessed}">No recruitment message was assessed. Paste the recruitment message to check for suspicious indicators.</p>
+                    <p th:if="${!reportView.messageNotAssessed and reportView.indicators.isEmpty()}">No suspicious indicators were detected by the supported rules. Verify the opportunity through an official source before acting.</p>
+                </div>
+                <a class="secondary-link" href="#check-heading">Check another message <span aria-hidden="true">↓</span></a>
+                <ul class="severity-counts" aria-label="Findings by severity">
+                    <li class="severity high"><span th:text="${reportView.high}"></span> High</li>
+                    <li class="severity medium"><span th:text="${reportView.medium}"></span> Medium</li>
+                    <li class="severity low" th:if="${reportView.low > 0}"><span th:text="${reportView.low}"></span> Low</li>
+                </ul>
+            </header>
+
+            <section class="report-section" aria-labelledby="findings-heading" th:unless="${reportView.indicators.isEmpty()}">
+                <h2 id="findings-heading">Suspicious indicators</h2>
+                <div class="finding-list">
+                    <article class="finding panel" th:each="item : ${reportView.indicators}" th:with="finding=${item.finding}">
+                        <div class="finding-meta">
+                            <span class="severity" th:classappend="${finding.severity.name().toLowerCase()}" th:text="${finding.severity}"></span>
+                            <span class="rule-code" th:text="${finding.ruleId}"></span>
+                        </div>
+                        <h3 th:text="${finding.explanation}"></h3>
+                        <div class="finding-links">
+                            <a th:each="excerpt : ${item.evidence}" th:href="${'#evidence-' + excerpt.number}"
+                               th:text="${'Evidence ' + excerpt.number}"
+                               th:aria-label="${'Evidence ' + excerpt.number + ' for ' + finding.ruleId}"></a>
+                            <a th:href="${'#action-' + finding.ruleId}" th:aria-label="${'Next step for ' + finding.ruleId}">Next step</a>
+                        </div>
+                    </article>
+                </div>
+                <details class="panel evidence-library" open>
+                    <summary>Supporting evidence <span th:text="${reportView.evidence.size()}"></span></summary>
+                    <ol>
+                        <li th:each="excerpt : ${reportView.evidence}" th:id="${'evidence-' + excerpt.number}" tabindex="-1">
+                            <blockquote th:text="${excerpt.text}"></blockquote>
+                        </li>
+                    </ol>
+                </details>
+            </section>
+
+            <section class="panel action-panel report-section" aria-labelledby="actions-heading">
+                <h2 id="actions-heading">What to do next</h2>
+                <ul class="action-list" th:unless="${reportView.indicators.isEmpty()}">
+                    <li th:each="item : ${reportView.indicators}" th:id="${'action-' + item.finding.ruleId}" tabindex="-1">
+                        <span class="rule-code" th:text="${item.finding.ruleId}"></span>
+                        <span th:text="${item.finding.nextAction}"></span>
+                    </li>
+                </ul>
+                <p th:if="${reportView.indicators.isEmpty()}">Find the opening on the employer’s official careers site. Confirm the sender through a contact you find independently.</p>
+            </section>
+
+            <div class="verification-grid report-section">
+                <section class="panel report-summary" th:with="opening=${report.opening}" aria-labelledby="confirmed-heading">
+                    <h2 id="confirmed-heading">Confirmed evidence</h2>
+                    <div th:if="${opening.outcome.name() == 'EXACT_OFFICIAL_MATCH'}">
+                        <p><strong th:text="${opening.posting.title}"></strong></p>
+                        <p th:text="${opening.employerName}"></p>
+                        <p th:if="${opening.posting.location}" th:text="${opening.posting.location}"></p>
+                        <a th:href="${opening.posting.sourceUrl}">Official opening <span th:text="${opening.posting.postingId}"></span></a>
+                        <p><span th:text="${opening.freshnessLabel}"></span> · <time th:datetime="${opening.retrievedAt}" th:text="${opening.retrievedAt}"></time></p>
+                    </div>
+                    <p th:unless="${opening.outcome.name() == 'EXACT_OFFICIAL_MATCH'}">No opening or recruiter has been independently verified in this report.</p>
+                </section>
+                <section class="panel report-summary" aria-labelledby="unresolved-heading">
+                    <h2 id="unresolved-heading">Unresolved information</h2>
+                    <ul class="unresolved-list">
+                        <li th:each="check : ${report.checks}" th:if="${check.state.name() == 'UNRESOLVED'}">
+                            <span th:text="${check.message}"></span>
+                            <small th:text="${check.nextStep}"></small>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+                        <div class="panel opening-guidance report-section" th:with="opening=${report.opening}" th:if="${report.opening.careersUrl != null}">
+                            <h2 th:text="${opening.employerName} + ' official sources'"></h2>
+                            <p th:if="${opening.requisitionFormat}" th:text="${opening.requisitionFormat}"></p>
+                            <ul>
+                                <li><a th:href="${opening.careersUrl}">Official careers site</a></li>
+                                <li th:if="${opening.advisoryUrl}"><a th:href="${opening.advisoryUrl}" th:text="${opening.advisoryLabel}"></a></li>
+                            </ul>
+                            <p th:if="${opening.outcome.name() != 'EXACT_OFFICIAL_MATCH' and opening.retrievedAt != null}">
+                                <span th:text="${opening.freshnessLabel}"></span> ·
+                                <time th:datetime="${opening.retrievedAt}" th:text="${opening.retrievedAt}"></time>
+                            </p>
+                            <p th:if="${opening.outcome.name() == 'STALE_EVIDENCE' and opening.posting != null}">
+                                Historical record: <a th:href="${opening.posting.sourceUrl}" th:text="${opening.posting.title}"></a>
+                            </p>
+                            <p th:if="${opening.outcome.name() == 'SOURCE_UNAVAILABLE'}" th:text="${opening.freshnessLabel}"></p>
+                        </div>
+            <details class="limitations report-section">
+                <summary>Limitations and privacy</summary>
+                <ul>
+                    <li th:each="limitation : ${report.limitations}" th:text="${limitation}"></li>
+                    <li>Reports show selected excerpts. Remove personal and financial details before submitting.</li>
+                </ul>
+            </details>
+        </section>
+
+        <div class="workspace">
+            <section class="panel check-panel" aria-labelledby="check-heading">
+                <h2 id="check-heading" tabindex="-1">Check a recruitment message</h2>
+                <p class="section-copy">Paste a job post, email, chat or interview invitation.</p>
+                    <form id="check-form" method="post" th:action="@{/checks}" th:object="${checkRequest}">
+                        <div th:if="${error}" class="alert alert-danger" role="alert" id="form-error" tabindex="-1"
+                             th:data-field="${errorField}" th:text="${error}"></div>
                         <div class="mb-3 source-field">
                             <label class="form-label" for="source">Recruitment source</label>
                             <select class="form-select" id="source" th:field="*{source}">
@@ -40,9 +146,9 @@
                         </div>
                         <label class="form-label" for="messageText">Message or job posting</label>
                         <textarea class="form-control" id="messageText" th:field="*{messageText}" rows="6"
-                                  maxlength="8000" aria-describedby="privacy-guidance"
+                                  maxlength="8000" aria-describedby="privacy-guidance message-limit"
                                   placeholder="Paste the message, invitation or job posting here."></textarea>
-                        <p class="form-text privacy-note" id="privacy-guidance">Remove names, phone numbers, ID numbers, passwords, and payment details before pasting. This check uses local rules.</p>
+                        <div class="input-notes"><p class="form-text privacy-note" id="privacy-guidance">Remove names, phone numbers, ID numbers, passwords, and payment details before pasting. This check uses local rules.</p><span id="message-limit" class="form-text">8,000 character limit</span></div>
                         <details class="details mb-3" th:attr="open=${errorField != null and errorField != 'messageText' and errorField != 'source'} ? 'open' : null">
                             <summary>Add optional job details</summary>
                             <div class="row g-3 pt-3">
@@ -67,10 +173,11 @@
                                 </div>
                             </div>
                         </details>
-                        <button class="btn check-button" type="submit">Check evidence <span aria-hidden="true">↗</span></button>
+                        <button class="btn check-button" type="submit"><span class="button-label">Check recruitment message</span><span aria-hidden="true">→</span></button>
+                        <p id="check-status" class="visually-hidden" role="status"></p>
                         <details class="details ai-details">
                             <summary>Optional AI extraction</summary>
-                            <p th:unless="${aiAvailable}" class="form-text">Hosted AI is disabled. Use Check evidence for the local rules and employer guidance.</p>
+                            <p th:unless="${aiAvailable}" class="form-text">Hosted AI is disabled. The recruitment check works with local rules and employer guidance.</p>
                             <div th:if="${aiAvailable}" id="ai-workflow"
                                  th:attr="data-preview-url=@{/api/v1/ai/previews},data-extract-url=@{/api/v1/ai/extractions}">
                                 <p class="form-text">Review the redacted text and recipient before you decide whether to send it. Remove anything private from the message first.</p>
@@ -92,12 +199,18 @@
                             </div>
                         </details>
                     </form>
-                </div>
             </section>
-            <aside class="col-lg-5" id="fictional-examples" aria-labelledby="examples-heading">
-                <div class="panel examples">
+            <aside class="workspace-side" aria-label="Help and examples">
+                <section class="panel how-it-works" aria-labelledby="how-heading">
+                    <h2 id="how-heading">How it works</h2>
+                    <ol>
+                        <li><strong>Paste a redacted message</strong><span>Include the request or claim you want to check.</span></li>
+                        <li><strong>Review flagged evidence</strong><span>Local rules highlight fees, pressure, and requests for private information.</span></li>
+                        <li><strong>Verify independently</strong><span>Use official employer channels before paying or sharing details.</span></li>
+                    </ol>
+                </section>
+                <section class="panel examples" id="fictional-examples" aria-labelledby="examples-heading">
                     <h2 id="examples-heading">Try a fictional example</h2>
-                    <p>Load a sample into the form without sharing any personal information.</p>
                     <div class="example-grid">
                         <button type="button" class="example-button" data-demo="package"><strong>LinkedIn to WhatsApp</strong><span>Paid job-access package</span></button>
                         <button type="button" class="example-button" data-demo="fee"><strong>Naukri shortlist</strong><span>Interview platform fee</span></button>
@@ -106,72 +219,10 @@
                     </div>
                     <p id="demo-announcement" class="visually-hidden" role="status"></p>
                     <noscript><p>Enable JavaScript to load a sample, or paste your own redacted text using the form.</p></noscript>
-                </div>
+                </section>
             </aside>
         </div>
-        <section th:if="${report}" id="report" class="report" aria-labelledby="report-heading" tabindex="-1">
-            <h2 id="report-heading">Verification report</h2>
-            <p class="report-note" th:each="limitation : ${report.limitations}" th:text="${limitation}"></p>
-            <div class="row g-3">
-                <section class="col-lg-6">
-                    <div class="panel report-summary" th:with="opening=${report.opening}">
-                        <h3>Confirmed evidence</h3>
-                        <div th:if="${opening.outcome.name() == 'EXACT_OFFICIAL_MATCH'}">
-                            <p><strong th:text="${opening.posting.title}"></strong></p>
-                            <p th:text="${opening.employerName}"></p>
-                            <p th:if="${opening.posting.location}" th:text="${opening.posting.location}"></p>
-                            <a th:href="${opening.posting.sourceUrl}">Official opening <span th:text="${opening.posting.postingId}"></span></a>
-                            <p><span th:text="${opening.freshnessLabel}"></span> ·
-                                <time th:datetime="${opening.retrievedAt}" th:text="${opening.retrievedAt}"></time></p>
-                        </div>
-                        <p th:unless="${opening.outcome.name() == 'EXACT_OFFICIAL_MATCH'}">No opening or recruiter has been independently verified in this report.</p>
-                    </div>
-                </section>
-                <section class="col-lg-6">
-                    <div class="panel report-summary">
-                        <h3>Unresolved information</h3>
-                        <ul class="unresolved-list">
-                            <li th:each="check : ${report.checks}" th:if="${check.state.name() == 'UNRESOLVED'}">
-                                <span th:text="${check.message}"></span>
-                                <small th:text="${check.nextStep}"></small>
-                            </li>
-                        </ul>
-                        <div class="opening-guidance" th:with="opening=${report.opening}" th:if="${report.opening.careersUrl != null}">
-                            <h4 th:text="${opening.employerName} + ' official sources'"></h4>
-                            <p th:if="${opening.requisitionFormat}" th:text="${opening.requisitionFormat}"></p>
-                            <ul>
-                                <li><a th:href="${opening.careersUrl}">Official careers site</a></li>
-                                <li th:if="${opening.advisoryUrl}"><a th:href="${opening.advisoryUrl}" th:text="${opening.advisoryLabel}"></a></li>
-                            </ul>
-                            <p th:if="${opening.outcome.name() != 'EXACT_OFFICIAL_MATCH' and opening.retrievedAt != null}">
-                                <span th:text="${opening.freshnessLabel}"></span> ·
-                                <time th:datetime="${opening.retrievedAt}" th:text="${opening.retrievedAt}"></time>
-                            </p>
-                            <p th:if="${opening.outcome.name() == 'STALE_EVIDENCE' and opening.posting != null}">
-                                Historical record: <a th:href="${opening.posting.sourceUrl}" th:text="${opening.posting.title}"></a>
-                            </p>
-                            <p th:if="${opening.outcome.name() == 'SOURCE_UNAVAILABLE'}" th:text="${opening.freshnessLabel}"></p>
-                        </div>
-                    </div>
-                </section>
-            </div>
-            <section class="panel findings" aria-labelledby="findings-heading"
-                     th:with="messageNotAssessed=${!report.checks.?[code == 'MESSAGE_NOT_PROVIDED'].isEmpty()},
-                              hasIndicators=${!report.checks.?[state.name() == 'SUSPICIOUS_INDICATOR'].isEmpty()}">
-                <h3 id="findings-heading">Suspicious indicators</h3>
-                <p th:if="${messageNotAssessed}">No recruitment message was assessed. Paste the recruitment message to check for suspicious indicators.</p>
-                <p th:if="${!messageNotAssessed and !hasIndicators}">No suspicious indicators were detected by the supported rules. Verify the opportunity through an official source before acting.</p>
-                <th:block th:each="check : ${report.checks}">
-                    <article class="finding" th:each="finding : ${check.indicators}">
-                        <div class="finding-meta"><span class="severity" th:classappend="${finding.severity.name().toLowerCase()}" th:text="${finding.severity}"></span>
-                            <span class="rule-code" th:text="${finding.ruleId}"></span></div>
-                        <p><strong th:text="${finding.explanation}"></strong></p>
-                        <blockquote th:each="item : ${finding.evidence}" th:text="${item.text}"></blockquote>
-                        <p class="next-step"><strong>Next step</strong> <span th:text="${finding.nextAction}"></span></p>
-                    </article>
-                </th:block>
-            </section>
-        </section>
     </main>
+    <footer class="site-footer"><div class="container">CareerShield AI <span>·</span> Recruitment evidence check</div></footer>
 </body>
 </html>

@@ -40,4 +40,48 @@ document.querySelectorAll("[data-demo]").forEach((button) => {
     });
 });
 
-document.getElementById("report")?.focus();
+const messageField = document.getElementById("messageText");
+const count = document.getElementById("message-limit");
+const formatter = new Intl.NumberFormat("en");
+function updateCount() {
+    count.textContent = formatter.format(messageField.value.length) + " / " +
+        formatter.format(messageField.maxLength) + " characters";
+}
+messageField.addEventListener("input", updateCount);
+updateCount();
+
+const checkForm = document.getElementById("check-form");
+const submit = checkForm.querySelector("button[type=submit]");
+const submitLabel = submit.querySelector(".button-label");
+const submitStatus = document.getElementById("check-status");
+const defaultLabel = submitLabel.textContent;
+checkForm.addEventListener("submit", () => {
+    submit.disabled = true;
+    checkForm.setAttribute("aria-busy", "true");
+    submitLabel.textContent = "Checking message…";
+    submitStatus.textContent = "Checking recruitment information.";
+});
+window.addEventListener("pageshow", () => {
+    submit.disabled = false;
+    checkForm.removeAttribute("aria-busy");
+    submitLabel.textContent = defaultLabel;
+    submitStatus.textContent = "";
+});
+
+const evidenceLibrary = document.querySelector(".evidence-library");
+document.querySelectorAll('.finding-links a[href^="#evidence-"]').forEach(link => {
+    link.addEventListener("click", () => { evidenceLibrary.open = true; });
+});
+
+const error = document.getElementById("form-error");
+if (error) {
+    const field = document.getElementById(error.dataset.field);
+    if (field) {
+        field.setAttribute("aria-invalid", "true");
+        const description = [field.getAttribute("aria-describedby"), error.id].filter(Boolean).join(" ");
+        field.setAttribute("aria-describedby", description);
+    }
+    error.focus();
+} else {
+    document.getElementById("report")?.focus();
+}
