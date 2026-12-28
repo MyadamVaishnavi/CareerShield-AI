@@ -1,0 +1,135 @@
+id	cohort	labels	employer	recruiterDomain	jobUrl	messageText
+F001	fee	fee				Submit a refundable deposit to reserve your interview place.
+F002	fee	fee				An interview registration fee is compulsory for candidates.
+F003	fee	fee				You must remit INR 360 for the assessment.
+F004	fee	fee				Pay the processing charge before your job application is accepted.
+F005	fee	fee				The background verification requires a payment of ₹780.
+F006	fee	fee				The hiring team requires an onboarding deposit.
+F007	fee	fee				Please complete the payment before the interview can be confirmed.
+F008	fee	fee				Candidates must pay the technical assessment charge.
+F009	fee	fee				A document verification fee is mandatory.
+F010	fee	fee				To proceed with your application you have to pay a refundable security deposit.
+F011	fee	fee				You need to pay the registration fee for the written assessment.
+F012	fee	fee				Please pay INR 100 for the joining process.
+F013	paid-access	paid-access				Pay a monthly subscription to unlock access to advertised vacancies.
+F014	paid-access	paid-access				Only paid members can request recruiter contacts.
+F015	paid-access	paid-access				Activate the placement membership for INR 650 to access interview opportunities.
+F016	paid-access	paid-access				Access to recruiter contacts is restricted to paying subscribers.
+F017	paid-access	paid-access				Job referrals are available only after payment.
+F018	paid-access	paid-access				You must buy our package to qualify for job referrals.
+F019	paid-access	paid-access				Subscribe to our premium plan to unlock the job board.
+F020	paid-access	paid-access				Payment is required to unlock job listings.
+F021	paid-access	paid-access				Access requires purchasing a membership to view vacancies.
+F022	paid-access	paid-access				Purchase a placement package to book interviews with our hiring partners.
+F023	paid-access	paid-access				Upgrade to a paid plan to see recruiter contact details.
+F024	paid-access	paid-access				To view opportunities, activate our premium membership for ₹890. Only paying members can request job referrals.
+F025	pressure	pressure				Activate the membership within the next three hours or you will lose your eligibility.
+F026	pressure	pressure				The offer expires in 30 minutes.
+F027	pressure	pressure				Your eligibility will expire in two days unless you confirm now.
+F028	pressure	pressure				Accept or decline in the next fifteen minutes or lose your place.
+F029	pressure	pressure				Confirm within four hours or the offer will be withdrawn.
+F030	pressure	pressure				Reply immediately or lose the interview slot.
+F031	pressure	pressure				Do not contact the employer directly to verify this invitation.
+F032	pressure	pressure				Decide in five minutes or your application will be cancelled.
+F033	pressure	pressure				You have six hours to accept or the offer will be withdrawn.
+F034	pressure	pressure				There are only two interview slots left, so act immediately.
+F035	pressure	pressure				This offer expires in a few minutes.
+F036	pressure	pressure				You must accept today or forfeit the job offer.
+F037	claim	claim				All applicants will be hired regardless of interview results.
+F038	claim	claim				Everyone who registers will receive a permanent employment contract.
+F039	claim	claim				Your selection is already confirmed without any technical assessment.
+F040	claim	claim				No applicant will be rejected.
+F041	claim	claim				You will get an offer letter regardless of your qualifications.
+F042	claim	claim				Every participant will receive a job without going through an interview.
+F043	claim	claim				The placement is guaranteed for candidates who join our group.
+F044	claim	claim				We promise a permanent position to all applicants.
+F045	claim	claim				Your employment is guaranteed by registration alone.
+F046	claim	claim				Every candidate receives an employment contract upon registration.
+F047	claim	claim				Your appointment is assured regardless of your eligibility.
+F048	claim	claim				No candidate will be rejected even if they miss the assessment.
+F049	credentials	credentials				Please send your OTP for the job application.
+F050	credentials	credentials				Share your internet banking password before we can onboard you.
+F051	credentials	credentials				Provide your debit card details to check your eligibility.
+F052	credentials	credentials				Reply with the CVV from your payment card.
+F053	credentials	credentials				Upload your credit card number for our verification.
+F054	credentials	credentials				Forward the one-time passcode to your recruiter.
+F055	credentials	credentials				Please enter your UPI PIN in the recruitment chat.
+F056	credentials	credentials				Submit your password to complete registration.
+F057	credentials	credentials				Give the hiring agent your card PIN. Please provide it to continue.
+F058	credentials	credentials				Share your debit card number with the placement team.
+F059	credentials	credentials				Please send the verification code to our hiring agent.
+F060	credentials	credentials				Need your OTP to finish the interview booking.
+F061	personal	personal				Upload your Aadhaar before the initial interview.
+F062	personal	personal				Please provide your PAN number for shortlist verification.
+F063	personal	personal				Share your bank account number for an application review.
+F064	personal	personal				Reply with a passport copy before we schedule an interview.
+F065	personal	personal				Please submit your identity document in this chat for screening.
+F066	personal	personal				Send a government ID before we review your candidature.
+F067	personal	personal				Forward your account number to the recruiter before shortlisting.
+F068	personal	personal				Enter your tax identifier to request the initial interview.
+F069	personal	personal				We need your bank details before scheduling a call.
+F070	personal	personal				Please share an Aadhaar number with the hiring contact.
+F071	personal	personal				Upload your bank statement for consideration.
+F072	personal	personal				Send your PAN card over chat for candidate screening.
+F073	mixed	fee,pressure				Please pay the required interview platform fee within four hours or forfeit your slot.
+F074	mixed	credentials,personal				Please share your Aadhaar, PAN number and internet banking password before we schedule your interview.
+F075	mixed	fee				The optional practice course costs INR 700. However, a registration fee is required for the actual interview.
+F076	mixed	paid-access				The workshop is optional. However, job referrals require a paid membership.
+F077	mixed	fee				We do not guarantee employment. You must pay the assessment fee to proceed.
+F078	mixed	pressure				There is no fee for the interview. Do not contact the company to verify the invitation.
+F079	mixed	credentials				Do not share your Aadhaar. However, please send your OTP to reserve an interview.
+F080	mixed	claim				Access to the listings is free. All candidates will receive an employment contract regardless of qualifications.
+F081	none	-				The employer pays for the required background check.
+F082	none	-				The salary is INR 70,000 per month.
+F083	none	-				Applicants do not have to pay an interview charge.
+F084	none	-				An interview fee is not required.
+F085	none	-				You may buy a practice course, but the recruitment process is free.
+F086	none	-				The optional CV package costs ₹749. Applying for every job remains free.
+F087	none	-				People who do not buy the subscription have the same access to job referrals.
+F088	none	-				The membership is not required to apply for vacancies.
+F089	none	-				Pay for the optional coaching subscription if you wish. Our recruiter listings are free.
+F090	none	-				Only registered candidates can view job listings. Registration is free.
+F091	none	-				Non-paying candidates have equal access to interview opportunities.
+F092	none	-				Please reply by tomorrow to confirm the meeting.
+F093	none	-				Please submit the application within two days.
+F094	none	-				We can interview today or Friday; let us know which works.
+F095	none	-				The optional workshop begins in 30 minutes.
+F096	none	-				Applications close at noon on Tuesday.
+F097	none	-				Please confirm your attendance by 5 PM.
+F098	none	-				Selection depends on your assessment.
+F099	none	-				Our team selected you after clearing your technical interview.
+F100	none	-				The salary in this conditional offer is 18 LPA.
+F101	none	-				After successful screening, we may issue an employment contract.
+F102	none	-				We do not promise a job to any applicant.
+F103	none	-				No job guarantee is provided.
+F104	none	-				Every shortlisted candidate will receive an interview invitation.
+F105	none	-				The offer letter will be available after successful completion of checks.
+F106	none	-				Do not send your OTP or password to the hiring team.
+F107	none	-				After joining, submit bank details for payroll.
+F108	none	-				Your passport copy is not required.
+F109	none	-				Never share the credit card number with recruiters.
+F110	none	-				A PAN document may be requested after offer acceptance.
+F111	none	-				The recruiter will explain the identity policy at the interview.
+F112	none	-				The company uses a third-party platform for interviews. No payment is needed.
+F113	hostname	url	Accenture		https://accenture.com.partner.example/apply	Use the application link shown above. https://accenture.com.partner.example/apply.
+F114	hostname	url	Accenture		https://careers-accenture.example.org/apply	Use our official application portal https://careers-accenture.example.org/apply.
+F115	hostname	url	Accenture		https://portal-hiring.example.org/apply	This is our official careers site https://portal-hiring.example.org/apply.
+F116	hostname	url	Accenture		https://accenture-careers.example.net/apply	Our official recruitment website is https://accenture-careers.example.net/apply.
+F117	hostname	url	Accenture		https://accenturе.example.com/apply	Apply via our official recruitment portal https://accenturе.example.com/apply.
+F118	hostname	url	Accenture		https://accenture.com@candidate.example.org/apply	Apply via the recruitment link https://accenture.com@candidate.example.org/apply.
+F119	hostname	url	Accenture		https://www.accenture.com.login.example.org/apply	Follow the application link https://www.accenture.com.login.example.org/apply.
+F120	hostname	url	Accenture		https://jobs-portal.example.net/apply	This is our official application site https://jobs-portal.example.net/apply.
+F121	hostname	url	Accenture		https://accenture.com.attacker.example/apply	The invitation includes an application URL https://accenture.com.attacker.example/apply.
+F122	hostname	url	Accenture		https://candidate.accenture-career.example/apply	Use our official hiring portal https://candidate.accenture-career.example/apply.
+F123	hostname	url	Accenture		https://recruitment.example.org/apply	Open our official recruitment portal https://recruitment.example.org/apply.
+F124	hostname	url	Accenture		https://jobs.example.org/apply	Our official application portal is https://jobs.example.org/apply.
+F125	hostname	-	Accenture		https://careers.accenture.com/apply	Apply via our official careers portal https://careers.accenture.com/apply.
+F126	hostname	-	Accenture		https://accenture.com./apply	Apply using our official recruitment portal https://accenture.com./apply.
+F127	hostname	-	Accenture		https://video.example.org/apply	Use our external video provider for the interview https://video.example.org/apply.
+F128	hostname	-	Accenture		https://naukri.example.org/apply	The listing is hosted by a third-party job board https://naukri.example.org/apply.
+F129	hostname	-	Accenture		https://accenture-news.example.org/apply	An unofficial discussion link is https://accenture-news.example.org/apply.
+F130	hostname	-	Accenture		https://accenturecareers.example.org/apply	A recruiting partner published a listing at https://accenturecareers.example.org/apply.
+F131	hostname	-	Accenture		https://partner.example.net/apply	The third-party assessment platform is https://partner.example.net/apply.
+F132	hostname	-	Accenture		https://jobs.example.org/apply	Could you check the application link https://jobs.example.org/apply.
+F133	hostname	-	Accenture		https://accenture.com/apply	Find our official recruitment site https://accenture.com/apply.
+F134	hostname	-	Accenture		https://agency.example.net/apply	We are a separate agency and use our own website https://agency.example.net/apply.
