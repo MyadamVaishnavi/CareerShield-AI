@@ -1,5 +1,9 @@
 # CareerShield AI · Stage 5 test report
 
+## Detection Improvement 02 · Context regression and frozen comparison
+
+The initial fixtures reproduced five missing findings and one optional-service false positive. All seven corrected reports now agree across the engine, REST and native Edge form. Maven clean verification passed 144 tests. Production smoke, checked privacy and security controls, and local browser smoke passed. V5 improved from 89/134 to 134/134 exact label sets and met every proposed category threshold on the 134 fictional cases. Historical V4 improved from 16/24 to 21/24. Three older paid-access or pressure misses remain. V1 through V3 were unchanged. See the [detection improvement report](DETECTION-IMPROVEMENT-REPORT.md) for full metrics, case-by-case changes and screenshots.
+
 ## Manual Testing Improvement 01 · Report assessment state
 
 During manual UAT, the builder observed the no-indicators summary after entering a fictional Naukri message containing a mandatory refundable interview fee, an Aadhaar and bank-account request, and time pressure. The exact input did not reproduce the all-clear in the engine, REST or browser on the checksum-verified baseline JAR or in the existing local application on port 8080. The original browser request was unavailable. A metadata-only submission did reproduce the same summary alongside `MESSAGE_NOT_PROVIDED`.

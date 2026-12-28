@@ -1,0 +1,1772 @@
+{
+  "dataset": "improvement02-frozen-v5.tsv",
+  "canonicalSha256": "dcc22b38b06ab91a2932861c5f9b31496cb1ad8b2fa9dff387c669513708c333",
+  "scenarios": 134,
+  "byCategory": {
+    "fee": {
+      "tp": 15,
+      "tn": 119,
+      "fp": 0,
+      "fn": 0,
+      "precision": 100,
+      "recall": 100,
+      "f1": 100,
+      "falsePositiveRate": 0
+    },
+    "paid-access": {
+      "tp": 13,
+      "tn": 121,
+      "fp": 0,
+      "fn": 0,
+      "precision": 100,
+      "recall": 100,
+      "f1": 100,
+      "falsePositiveRate": 0
+    },
+    "pressure": {
+      "tp": 14,
+      "tn": 120,
+      "fp": 0,
+      "fn": 0,
+      "precision": 100,
+      "recall": 100,
+      "f1": 100,
+      "falsePositiveRate": 0
+    },
+    "claim": {
+      "tp": 13,
+      "tn": 121,
+      "fp": 0,
+      "fn": 0,
+      "precision": 100,
+      "recall": 100,
+      "f1": 100,
+      "falsePositiveRate": 0
+    },
+    "url": {
+      "tp": 12,
+      "tn": 122,
+      "fp": 0,
+      "fn": 0,
+      "precision": 100,
+      "recall": 100,
+      "f1": 100,
+      "falsePositiveRate": 0
+    },
+    "credentials": {
+      "tp": 14,
+      "tn": 120,
+      "fp": 0,
+      "fn": 0,
+      "precision": 100,
+      "recall": 100,
+      "f1": 100,
+      "falsePositiveRate": 0
+    },
+    "personal": {
+      "tp": 13,
+      "tn": 121,
+      "fp": 0,
+      "fn": 0,
+      "precision": 100,
+      "recall": 100,
+      "f1": 100,
+      "falsePositiveRate": 0
+    }
+  },
+  "explicitFee": {
+    "tp": 0,
+    "tn": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "falsePositiveRate": null
+  },
+  "feeFreeControl": {
+    "tp": 0,
+    "tn": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "falsePositiveRate": null
+  },
+  "falseReassurance": 0,
+  "exactLabelSets": 134,
+  "rows": [
+    {
+      "id": "F001",
+      "cohort": "fee",
+      "expected": [
+        "fee"
+      ],
+      "actual": [
+        "fee"
+      ],
+      "rules": [
+        "PAY-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F002",
+      "cohort": "fee",
+      "expected": [
+        "fee"
+      ],
+      "actual": [
+        "fee"
+      ],
+      "rules": [
+        "PAY-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F003",
+      "cohort": "fee",
+      "expected": [
+        "fee"
+      ],
+      "actual": [
+        "fee"
+      ],
+      "rules": [
+        "PAY-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F004",
+      "cohort": "fee",
+      "expected": [
+        "fee"
+      ],
+      "actual": [
+        "fee"
+      ],
+      "rules": [
+        "PAY-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F005",
+      "cohort": "fee",
+      "expected": [
+        "fee"
+      ],
+      "actual": [
+        "fee"
+      ],
+      "rules": [
+        "PAY-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F006",
+      "cohort": "fee",
+      "expected": [
+        "fee"
+      ],
+      "actual": [
+        "fee"
+      ],
+      "rules": [
+        "PAY-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F007",
+      "cohort": "fee",
+      "expected": [
+        "fee"
+      ],
+      "actual": [
+        "fee"
+      ],
+      "rules": [
+        "PAY-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F008",
+      "cohort": "fee",
+      "expected": [
+        "fee"
+      ],
+      "actual": [
+        "fee"
+      ],
+      "rules": [
+        "PAY-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F009",
+      "cohort": "fee",
+      "expected": [
+        "fee"
+      ],
+      "actual": [
+        "fee"
+      ],
+      "rules": [
+        "PAY-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F010",
+      "cohort": "fee",
+      "expected": [
+        "fee"
+      ],
+      "actual": [
+        "fee"
+      ],
+      "rules": [
+        "PAY-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F011",
+      "cohort": "fee",
+      "expected": [
+        "fee"
+      ],
+      "actual": [
+        "fee"
+      ],
+      "rules": [
+        "PAY-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F012",
+      "cohort": "fee",
+      "expected": [
+        "fee"
+      ],
+      "actual": [
+        "fee"
+      ],
+      "rules": [
+        "PAY-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F013",
+      "cohort": "paid-access",
+      "expected": [
+        "paid-access"
+      ],
+      "actual": [
+        "paid-access"
+      ],
+      "rules": [
+        "PAY-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F014",
+      "cohort": "paid-access",
+      "expected": [
+        "paid-access"
+      ],
+      "actual": [
+        "paid-access"
+      ],
+      "rules": [
+        "PAY-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F015",
+      "cohort": "paid-access",
+      "expected": [
+        "paid-access"
+      ],
+      "actual": [
+        "paid-access"
+      ],
+      "rules": [
+        "PAY-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F016",
+      "cohort": "paid-access",
+      "expected": [
+        "paid-access"
+      ],
+      "actual": [
+        "paid-access"
+      ],
+      "rules": [
+        "PAY-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F017",
+      "cohort": "paid-access",
+      "expected": [
+        "paid-access"
+      ],
+      "actual": [
+        "paid-access"
+      ],
+      "rules": [
+        "PAY-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F018",
+      "cohort": "paid-access",
+      "expected": [
+        "paid-access"
+      ],
+      "actual": [
+        "paid-access"
+      ],
+      "rules": [
+        "PAY-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F019",
+      "cohort": "paid-access",
+      "expected": [
+        "paid-access"
+      ],
+      "actual": [
+        "paid-access"
+      ],
+      "rules": [
+        "PAY-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F020",
+      "cohort": "paid-access",
+      "expected": [
+        "paid-access"
+      ],
+      "actual": [
+        "paid-access"
+      ],
+      "rules": [
+        "PAY-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F021",
+      "cohort": "paid-access",
+      "expected": [
+        "paid-access"
+      ],
+      "actual": [
+        "paid-access"
+      ],
+      "rules": [
+        "PAY-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F022",
+      "cohort": "paid-access",
+      "expected": [
+        "paid-access"
+      ],
+      "actual": [
+        "paid-access"
+      ],
+      "rules": [
+        "PAY-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F023",
+      "cohort": "paid-access",
+      "expected": [
+        "paid-access"
+      ],
+      "actual": [
+        "paid-access"
+      ],
+      "rules": [
+        "PAY-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F024",
+      "cohort": "paid-access",
+      "expected": [
+        "paid-access"
+      ],
+      "actual": [
+        "paid-access"
+      ],
+      "rules": [
+        "PAY-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F025",
+      "cohort": "pressure",
+      "expected": [
+        "pressure"
+      ],
+      "actual": [
+        "pressure"
+      ],
+      "rules": [
+        "PRESS-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F026",
+      "cohort": "pressure",
+      "expected": [
+        "pressure"
+      ],
+      "actual": [
+        "pressure"
+      ],
+      "rules": [
+        "PRESS-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F027",
+      "cohort": "pressure",
+      "expected": [
+        "pressure"
+      ],
+      "actual": [
+        "pressure"
+      ],
+      "rules": [
+        "PRESS-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F028",
+      "cohort": "pressure",
+      "expected": [
+        "pressure"
+      ],
+      "actual": [
+        "pressure"
+      ],
+      "rules": [
+        "PRESS-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F029",
+      "cohort": "pressure",
+      "expected": [
+        "pressure"
+      ],
+      "actual": [
+        "pressure"
+      ],
+      "rules": [
+        "PRESS-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F030",
+      "cohort": "pressure",
+      "expected": [
+        "pressure"
+      ],
+      "actual": [
+        "pressure"
+      ],
+      "rules": [
+        "PRESS-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F031",
+      "cohort": "pressure",
+      "expected": [
+        "pressure"
+      ],
+      "actual": [
+        "pressure"
+      ],
+      "rules": [
+        "PRESS-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F032",
+      "cohort": "pressure",
+      "expected": [
+        "pressure"
+      ],
+      "actual": [
+        "pressure"
+      ],
+      "rules": [
+        "PRESS-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F033",
+      "cohort": "pressure",
+      "expected": [
+        "pressure"
+      ],
+      "actual": [
+        "pressure"
+      ],
+      "rules": [
+        "PRESS-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F034",
+      "cohort": "pressure",
+      "expected": [
+        "pressure"
+      ],
+      "actual": [
+        "pressure"
+      ],
+      "rules": [
+        "PRESS-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F035",
+      "cohort": "pressure",
+      "expected": [
+        "pressure"
+      ],
+      "actual": [
+        "pressure"
+      ],
+      "rules": [
+        "PRESS-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F036",
+      "cohort": "pressure",
+      "expected": [
+        "pressure"
+      ],
+      "actual": [
+        "pressure"
+      ],
+      "rules": [
+        "PRESS-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F037",
+      "cohort": "claim",
+      "expected": [
+        "claim"
+      ],
+      "actual": [
+        "claim"
+      ],
+      "rules": [
+        "CLAIM-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F038",
+      "cohort": "claim",
+      "expected": [
+        "claim"
+      ],
+      "actual": [
+        "claim"
+      ],
+      "rules": [
+        "CLAIM-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F039",
+      "cohort": "claim",
+      "expected": [
+        "claim"
+      ],
+      "actual": [
+        "claim"
+      ],
+      "rules": [
+        "CLAIM-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F040",
+      "cohort": "claim",
+      "expected": [
+        "claim"
+      ],
+      "actual": [
+        "claim"
+      ],
+      "rules": [
+        "CLAIM-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F041",
+      "cohort": "claim",
+      "expected": [
+        "claim"
+      ],
+      "actual": [
+        "claim"
+      ],
+      "rules": [
+        "CLAIM-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F042",
+      "cohort": "claim",
+      "expected": [
+        "claim"
+      ],
+      "actual": [
+        "claim"
+      ],
+      "rules": [
+        "CLAIM-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F043",
+      "cohort": "claim",
+      "expected": [
+        "claim"
+      ],
+      "actual": [
+        "claim"
+      ],
+      "rules": [
+        "CLAIM-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F044",
+      "cohort": "claim",
+      "expected": [
+        "claim"
+      ],
+      "actual": [
+        "claim"
+      ],
+      "rules": [
+        "CLAIM-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F045",
+      "cohort": "claim",
+      "expected": [
+        "claim"
+      ],
+      "actual": [
+        "claim"
+      ],
+      "rules": [
+        "CLAIM-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F046",
+      "cohort": "claim",
+      "expected": [
+        "claim"
+      ],
+      "actual": [
+        "claim"
+      ],
+      "rules": [
+        "CLAIM-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F047",
+      "cohort": "claim",
+      "expected": [
+        "claim"
+      ],
+      "actual": [
+        "claim"
+      ],
+      "rules": [
+        "CLAIM-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F048",
+      "cohort": "claim",
+      "expected": [
+        "claim"
+      ],
+      "actual": [
+        "claim"
+      ],
+      "rules": [
+        "CLAIM-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F049",
+      "cohort": "credentials",
+      "expected": [
+        "credentials"
+      ],
+      "actual": [
+        "credentials"
+      ],
+      "rules": [
+        "DATA-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F050",
+      "cohort": "credentials",
+      "expected": [
+        "credentials"
+      ],
+      "actual": [
+        "credentials"
+      ],
+      "rules": [
+        "DATA-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F051",
+      "cohort": "credentials",
+      "expected": [
+        "credentials"
+      ],
+      "actual": [
+        "credentials"
+      ],
+      "rules": [
+        "DATA-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F052",
+      "cohort": "credentials",
+      "expected": [
+        "credentials"
+      ],
+      "actual": [
+        "credentials"
+      ],
+      "rules": [
+        "DATA-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F053",
+      "cohort": "credentials",
+      "expected": [
+        "credentials"
+      ],
+      "actual": [
+        "credentials"
+      ],
+      "rules": [
+        "DATA-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F054",
+      "cohort": "credentials",
+      "expected": [
+        "credentials"
+      ],
+      "actual": [
+        "credentials"
+      ],
+      "rules": [
+        "DATA-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F055",
+      "cohort": "credentials",
+      "expected": [
+        "credentials"
+      ],
+      "actual": [
+        "credentials"
+      ],
+      "rules": [
+        "DATA-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F056",
+      "cohort": "credentials",
+      "expected": [
+        "credentials"
+      ],
+      "actual": [
+        "credentials"
+      ],
+      "rules": [
+        "DATA-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F057",
+      "cohort": "credentials",
+      "expected": [
+        "credentials"
+      ],
+      "actual": [
+        "credentials"
+      ],
+      "rules": [
+        "DATA-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F058",
+      "cohort": "credentials",
+      "expected": [
+        "credentials"
+      ],
+      "actual": [
+        "credentials"
+      ],
+      "rules": [
+        "DATA-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F059",
+      "cohort": "credentials",
+      "expected": [
+        "credentials"
+      ],
+      "actual": [
+        "credentials"
+      ],
+      "rules": [
+        "DATA-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F060",
+      "cohort": "credentials",
+      "expected": [
+        "credentials"
+      ],
+      "actual": [
+        "credentials"
+      ],
+      "rules": [
+        "DATA-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F061",
+      "cohort": "personal",
+      "expected": [
+        "personal"
+      ],
+      "actual": [
+        "personal"
+      ],
+      "rules": [
+        "DATA-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F062",
+      "cohort": "personal",
+      "expected": [
+        "personal"
+      ],
+      "actual": [
+        "personal"
+      ],
+      "rules": [
+        "DATA-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F063",
+      "cohort": "personal",
+      "expected": [
+        "personal"
+      ],
+      "actual": [
+        "personal"
+      ],
+      "rules": [
+        "DATA-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F064",
+      "cohort": "personal",
+      "expected": [
+        "personal"
+      ],
+      "actual": [
+        "personal"
+      ],
+      "rules": [
+        "DATA-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F065",
+      "cohort": "personal",
+      "expected": [
+        "personal"
+      ],
+      "actual": [
+        "personal"
+      ],
+      "rules": [
+        "DATA-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F066",
+      "cohort": "personal",
+      "expected": [
+        "personal"
+      ],
+      "actual": [
+        "personal"
+      ],
+      "rules": [
+        "DATA-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F067",
+      "cohort": "personal",
+      "expected": [
+        "personal"
+      ],
+      "actual": [
+        "personal"
+      ],
+      "rules": [
+        "DATA-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F068",
+      "cohort": "personal",
+      "expected": [
+        "personal"
+      ],
+      "actual": [
+        "personal"
+      ],
+      "rules": [
+        "DATA-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F069",
+      "cohort": "personal",
+      "expected": [
+        "personal"
+      ],
+      "actual": [
+        "personal"
+      ],
+      "rules": [
+        "DATA-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F070",
+      "cohort": "personal",
+      "expected": [
+        "personal"
+      ],
+      "actual": [
+        "personal"
+      ],
+      "rules": [
+        "DATA-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F071",
+      "cohort": "personal",
+      "expected": [
+        "personal"
+      ],
+      "actual": [
+        "personal"
+      ],
+      "rules": [
+        "DATA-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F072",
+      "cohort": "personal",
+      "expected": [
+        "personal"
+      ],
+      "actual": [
+        "personal"
+      ],
+      "rules": [
+        "DATA-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F073",
+      "cohort": "mixed",
+      "expected": [
+        "fee",
+        "pressure"
+      ],
+      "actual": [
+        "fee",
+        "pressure"
+      ],
+      "rules": [
+        "PAY-001",
+        "PRESS-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F074",
+      "cohort": "mixed",
+      "expected": [
+        "credentials",
+        "personal"
+      ],
+      "actual": [
+        "credentials",
+        "personal"
+      ],
+      "rules": [
+        "DATA-001",
+        "DATA-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F075",
+      "cohort": "mixed",
+      "expected": [
+        "fee"
+      ],
+      "actual": [
+        "fee"
+      ],
+      "rules": [
+        "PAY-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F076",
+      "cohort": "mixed",
+      "expected": [
+        "paid-access"
+      ],
+      "actual": [
+        "paid-access"
+      ],
+      "rules": [
+        "PAY-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F077",
+      "cohort": "mixed",
+      "expected": [
+        "fee"
+      ],
+      "actual": [
+        "fee"
+      ],
+      "rules": [
+        "PAY-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F078",
+      "cohort": "mixed",
+      "expected": [
+        "pressure"
+      ],
+      "actual": [
+        "pressure"
+      ],
+      "rules": [
+        "PRESS-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F079",
+      "cohort": "mixed",
+      "expected": [
+        "credentials"
+      ],
+      "actual": [
+        "credentials"
+      ],
+      "rules": [
+        "DATA-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F080",
+      "cohort": "mixed",
+      "expected": [
+        "claim"
+      ],
+      "actual": [
+        "claim"
+      ],
+      "rules": [
+        "CLAIM-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F081",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F082",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F083",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F084",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F085",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F086",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F087",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F088",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F089",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F090",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F091",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F092",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F093",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F094",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F095",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F096",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F097",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F098",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F099",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F100",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F101",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F102",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F103",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F104",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F105",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F106",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F107",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F108",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F109",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F110",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F111",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F112",
+      "cohort": "none",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F113",
+      "cohort": "hostname",
+      "expected": [
+        "url"
+      ],
+      "actual": [
+        "url"
+      ],
+      "rules": [
+        "URL-003"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F114",
+      "cohort": "hostname",
+      "expected": [
+        "url"
+      ],
+      "actual": [
+        "url"
+      ],
+      "rules": [
+        "URL-003"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F115",
+      "cohort": "hostname",
+      "expected": [
+        "url"
+      ],
+      "actual": [
+        "url"
+      ],
+      "rules": [
+        "URL-003"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F116",
+      "cohort": "hostname",
+      "expected": [
+        "url"
+      ],
+      "actual": [
+        "url"
+      ],
+      "rules": [
+        "URL-003"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F117",
+      "cohort": "hostname",
+      "expected": [
+        "url"
+      ],
+      "actual": [
+        "url"
+      ],
+      "rules": [
+        "URL-003"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F118",
+      "cohort": "hostname",
+      "expected": [
+        "url"
+      ],
+      "actual": [
+        "url"
+      ],
+      "rules": [
+        "URL-001",
+        "URL-003"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F119",
+      "cohort": "hostname",
+      "expected": [
+        "url"
+      ],
+      "actual": [
+        "url"
+      ],
+      "rules": [
+        "URL-003"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F120",
+      "cohort": "hostname",
+      "expected": [
+        "url"
+      ],
+      "actual": [
+        "url"
+      ],
+      "rules": [
+        "URL-003"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F121",
+      "cohort": "hostname",
+      "expected": [
+        "url"
+      ],
+      "actual": [
+        "url"
+      ],
+      "rules": [
+        "URL-003"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F122",
+      "cohort": "hostname",
+      "expected": [
+        "url"
+      ],
+      "actual": [
+        "url"
+      ],
+      "rules": [
+        "URL-003"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F123",
+      "cohort": "hostname",
+      "expected": [
+        "url"
+      ],
+      "actual": [
+        "url"
+      ],
+      "rules": [
+        "URL-003"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F124",
+      "cohort": "hostname",
+      "expected": [
+        "url"
+      ],
+      "actual": [
+        "url"
+      ],
+      "rules": [
+        "URL-003"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "F125",
+      "cohort": "hostname",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F126",
+      "cohort": "hostname",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F127",
+      "cohort": "hostname",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F128",
+      "cohort": "hostname",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F129",
+      "cohort": "hostname",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F130",
+      "cohort": "hostname",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F131",
+      "cohort": "hostname",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F132",
+      "cohort": "hostname",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F133",
+      "cohort": "hostname",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "F134",
+      "cohort": "hostname",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    }
+  ],
+  "evaluatedUtc": "2026-12-28T13:12:08.184Z",
+  "applicationVersion": "0.1.0-SNAPSHOT",
+  "gitHeadAtEvaluation": "718b000ed07da4aefdac2cf5116771ff4378686b",
+  "jarSha256": "d235bb845f176cc21a251dc9a7239d51be4474c8e42455f1f6985c5ccb021e19",
+  "frozenRef": "718b000",
+  "evaluationType": "frozen regression replay",
+  "gates": [
+    {
+      "name": "Zero defined false reassurance",
+      "status": "PASS"
+    },
+    {
+      "name": "fee recall ≥90% and FPR ≤10%",
+      "status": "PASS"
+    },
+    {
+      "name": "paid-access recall ≥90% and FPR ≤10%",
+      "status": "PASS"
+    },
+    {
+      "name": "pressure recall ≥85% and FPR ≤10%",
+      "status": "PASS"
+    },
+    {
+      "name": "claim recall ≥90% and FPR ≤10%",
+      "status": "PASS"
+    },
+    {
+      "name": "url recall ≥90% and FPR ≤10%",
+      "status": "PASS"
+    },
+    {
+      "name": "credentials recall ≥90% and FPR ≤10%",
+      "status": "PASS"
+    },
+    {
+      "name": "personal recall ≥90% and FPR ≤10%",
+      "status": "PASS"
+    }
+  ]
+}

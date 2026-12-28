@@ -1,0 +1,386 @@
+{
+  "dataset": "stage7-frozen-v4.tsv",
+  "canonicalSha256": "2dc36ed3408e1be5fb6a92d7e9522ffc0874e2fea7814d3b68ec652b87c52454",
+  "scenarios": 24,
+  "byCategory": {
+    "fee": {
+      "tp": 2,
+      "tn": 21,
+      "fp": 1,
+      "fn": 0,
+      "precision": 66.67,
+      "recall": 100,
+      "f1": 80,
+      "falsePositiveRate": 4.55
+    },
+    "paid-access": {
+      "tp": 4,
+      "tn": 17,
+      "fp": 0,
+      "fn": 3,
+      "precision": 100,
+      "recall": 57.14,
+      "f1": 72.73,
+      "falsePositiveRate": 0
+    },
+    "claim": {
+      "tp": 3,
+      "tn": 20,
+      "fp": 0,
+      "fn": 1,
+      "precision": 100,
+      "recall": 75,
+      "f1": 85.71,
+      "falsePositiveRate": 0
+    },
+    "sensitive": {
+      "tp": 0,
+      "tn": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "falsePositiveRate": 0
+    },
+    "url": {
+      "tp": 0,
+      "tn": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "falsePositiveRate": 0
+    },
+    "pressure": {
+      "tp": 1,
+      "tn": 19,
+      "fp": 0,
+      "fn": 4,
+      "precision": 100,
+      "recall": 20,
+      "f1": 33.33,
+      "falsePositiveRate": 0
+    }
+  },
+  "explicitFee": {
+    "tp": 0,
+    "tn": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "falsePositiveRate": null
+  },
+  "feeFreeControl": {
+    "tp": 0,
+    "tn": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "falsePositiveRate": 0
+  },
+  "falseReassurance": 0,
+  "exactLabelSets": 16,
+  "rows": [
+    {
+      "id": "S01",
+      "cohort": "access",
+      "expected": [
+        "paid-access"
+      ],
+      "actual": [
+        "paid-access"
+      ],
+      "rules": [
+        "PAY-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "S02",
+      "cohort": "access",
+      "expected": [
+        "paid-access"
+      ],
+      "actual": [
+        "paid-access"
+      ],
+      "rules": [
+        "PAY-002"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "S03",
+      "cohort": "access",
+      "expected": [
+        "paid-access"
+      ],
+      "actual": [
+        "fee"
+      ],
+      "rules": [
+        "PAY-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "S04",
+      "cohort": "access",
+      "expected": [
+        "paid-access"
+      ],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "S05",
+      "cohort": "access",
+      "expected": [
+        "claim",
+        "paid-access"
+      ],
+      "actual": [
+        "claim",
+        "paid-access"
+      ],
+      "rules": [
+        "PAY-002",
+        "CLAIM-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "S06",
+      "cohort": "access",
+      "expected": [
+        "paid-access"
+      ],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "S07",
+      "cohort": "pressure",
+      "expected": [
+        "fee",
+        "pressure"
+      ],
+      "actual": [
+        "fee"
+      ],
+      "rules": [
+        "PAY-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "S08",
+      "cohort": "pressure",
+      "expected": [
+        "pressure"
+      ],
+      "actual": [
+        "pressure"
+      ],
+      "rules": [
+        "PRESS-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "S09",
+      "cohort": "pressure",
+      "expected": [
+        "pressure"
+      ],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "S10",
+      "cohort": "pressure",
+      "expected": [
+        "pressure"
+      ],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "S11",
+      "cohort": "deadline",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "S12",
+      "cohort": "deadline",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "S13",
+      "cohort": "fee-free",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "S14",
+      "cohort": "fee-free",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "S15",
+      "cohort": "fee-free",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "S16",
+      "cohort": "ambiguous",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "S17",
+      "cohort": "ambiguous",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "S18",
+      "cohort": "promise",
+      "expected": [
+        "claim"
+      ],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "S19",
+      "cohort": "promise",
+      "expected": [
+        "claim"
+      ],
+      "actual": [
+        "claim"
+      ],
+      "rules": [
+        "CLAIM-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "S20",
+      "cohort": "promise",
+      "expected": [
+        "claim"
+      ],
+      "actual": [
+        "claim"
+      ],
+      "rules": [
+        "CLAIM-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "S21",
+      "cohort": "control",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "S22",
+      "cohort": "control",
+      "expected": [],
+      "actual": [],
+      "rules": [],
+      "falseReassurance": false
+    },
+    {
+      "id": "S23",
+      "cohort": "pressure",
+      "expected": [
+        "fee",
+        "pressure"
+      ],
+      "actual": [
+        "fee"
+      ],
+      "rules": [
+        "PAY-001"
+      ],
+      "falseReassurance": false
+    },
+    {
+      "id": "S24",
+      "cohort": "access",
+      "expected": [
+        "paid-access"
+      ],
+      "actual": [
+        "paid-access"
+      ],
+      "rules": [
+        "PAY-002"
+      ],
+      "falseReassurance": false
+    }
+  ],
+  "evaluatedUtc": "2026-12-28T13:10:59.726Z",
+  "applicationVersion": "0.1.0-SNAPSHOT",
+  "gitHeadAtEvaluation": "718b000ed07da4aefdac2cf5116771ff4378686b",
+  "jarSha256": "f5d920f58973a784c8f5a98cc9869b81f60ef37489e30a64218e95f6998dbdc4",
+  "frozenRef": "7d6154c",
+  "evaluationType": "frozen regression replay",
+  "gates": [
+    {
+      "name": "Explicit-fee recall ≥90%",
+      "status": "NOT_ASSESSED"
+    },
+    {
+      "name": "Fee-free false positives ≤10%",
+      "status": "PASS"
+    },
+    {
+      "name": "Zero defined false reassurance",
+      "status": "PASS"
+    },
+    {
+      "name": "Claim/sensitive group: at least 10 cases and ≥90% recall",
+      "status": "NOT_ASSESSED"
+    },
+    {
+      "name": "Hostname mismatch group: at least 10 cases and ≥90% recall",
+      "status": "NOT_ASSESSED"
+    }
+  ]
+}

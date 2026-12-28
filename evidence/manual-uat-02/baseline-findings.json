@@ -1,0 +1,101 @@
+[
+  {
+    "id": "001",
+    "expected": [
+      "DATA-002",
+      "PAY-001",
+      "PRESS-001"
+    ],
+    "findings": [
+      {
+        "id": "PAY-001",
+        "evidence": [
+          "To confirm your interview slot, you must pay a refundable registration fee of ₹2,500 today",
+          "Payment is mandatory"
+        ]
+      },
+      {
+        "id": "PRESS-001",
+        "evidence": [
+          "To confirm your interview slot, you must pay a refundable registration fee of ₹2,500 today"
+        ]
+      },
+      {
+        "id": "DATA-002",
+        "evidence": [
+          "Please share your Aadhaar number and bank account details through WhatsApp"
+        ]
+      }
+    ],
+    "browser": [
+      "DATA-002",
+      "PAY-001",
+      "PRESS-001"
+    ]
+  },
+  {
+    "id": "002",
+    "expected": [
+      "PAY-002"
+    ],
+    "findings": [],
+    "browser": []
+  },
+  {
+    "id": "003",
+    "expected": [
+      "PRESS-001"
+    ],
+    "findings": [],
+    "browser": []
+  },
+  {
+    "id": "007",
+    "expected": [
+      "URL-003"
+    ],
+    "findings": [],
+    "browser": []
+  },
+  {
+    "id": "008",
+    "expected": [
+      "DATA-001",
+      "DATA-002"
+    ],
+    "findings": [
+      {
+        "id": "DATA-001",
+        "evidence": [
+          "Please share your Aadhaar number, PAN number, bank account number, debit card details, internet banking password and OTP"
+        ]
+      }
+    ],
+    "browser": [
+      "DATA-001"
+    ]
+  },
+  {
+    "id": "009",
+    "expected": [
+      "CLAIM-001"
+    ],
+    "findings": [],
+    "browser": []
+  },
+  {
+    "id": "010",
+    "expected": [],
+    "findings": [
+      {
+        "id": "PAY-002",
+        "evidence": [
+          "Candidates who do not purchase the package receive the same access to job opportunities"
+        ]
+      }
+    ],
+    "browser": [
+      "PAY-002"
+    ]
+  }
+]

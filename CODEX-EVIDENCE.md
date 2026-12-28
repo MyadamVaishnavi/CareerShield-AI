@@ -1,5 +1,9 @@
 # CareerShield AI · Codex Evidence Pack
 
+## Improvement 02 · Contextual risk detection
+
+The builder approved focused detection changes after manual UAT. Codex reproduced the seven cases across engine, REST and native Edge before editing the rules. Froze 134 fictional labels at `718b000` and implemented the verified changes at `7ea8d64`. Exact visible model and reasoning effort remained unavailable. Early Maven tests isolated an overbroad fee-to-access reclassification. Codex narrowed the commercial gating check before scoring the improved build on V5. The final clean verification passed 144 tests. Edge, production smoke, privacy and security checks passed. V5 improved from 89/134 to 134/134 exact labels, and historical V4 from 16/24 to 21/24. See the [improvement report](DETECTION-IMPROVEMENT-REPORT.md) for actual commands, metrics, remaining misses, screenshots and local evidence. Both remote integrations stayed disabled and archived release hashes matched.
+
 ## Manual Testing Improvement 01 · Approved local correction
 
 The builder approved correcting the metadata-only report wording and adding regressions, preserving baseline `b6d4d2f` and all milestones and archived releases. Exact visible Codex model and reasoning-effort settings were unavailable. Codex traced the exact fictional message through the verified JAR, local process, REST and native Edge form. The original all-clear could not be reproduced. The headline was reproducible on a control with no message because the Thymeleaf predicate did not distinguish absence of findings from `MESSAGE_NOT_PROVIDED`.
