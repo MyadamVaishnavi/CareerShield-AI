@@ -11,6 +11,9 @@ import java.net.InetSocketAddress;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
+import java.time.Duration;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -118,6 +121,37 @@ class GreenhouseEmployerAdapterTest {
                     .isInstanceOf(IOException.class).hasStackTraceContaining("HTTP response exceeded the byte limit");
         } finally {
             loopback.stop(0);
+        }
+    }
+
+    @Test
+    void productionTransportTimesOutAnUnresponsiveFixture() throws Exception {
+        var executor = Executors.newSingleThreadExecutor();
+        var received = new CountDownLatch(1);
+        var release = new CountDownLatch(1);
+        HttpServer loopback = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        loopback.setExecutor(executor);
+        loopback.createContext("/feed", exchange -> {
+            received.countDown();
+            try {
+                release.await();
+            } catch (InterruptedException interrupted) {
+                Thread.currentThread().interrupt();
+            } finally {
+                exchange.close();
+            }
+        });
+        loopback.start();
+        try {
+            Instant start = Instant.now();
+            assertThatThrownBy(() -> GreenhouseTransport.boundedHttpClient().get(loopbackUri(loopback)))
+                    .isInstanceOf(IOException.class).hasMessage("Employer request unavailable");
+            assertThat(received.getCount()).isZero();
+            assertThat(Duration.between(start, Instant.now()).toMillis()).isBetween(2_500L, 7_000L);
+        } finally {
+            release.countDown();
+            loopback.stop(0);
+            executor.shutdownNow();
         }
     }
 

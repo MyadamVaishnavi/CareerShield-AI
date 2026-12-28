@@ -26,6 +26,11 @@ class RuleBasedRiskEngineTest {
             No application fee, but pay ₹499 to attend the interview. | PAY-001
             No application fee, pay INR 499 to attend the interview. | PAY-001
             A background verification fee is required. | PAY-001
+            This onboarding round requires a document processing charge. | PAY-001
+            There is no registration fee, although the screening interview requires a deposit. | PAY-001
+            Buy an entry pass for the interview. | PAY-001
+            Job listings become available only after a subscription. | PAY-002
+            Your tax identifier must be submitted before the screening interview. | DATA-002
             Purchase our premium package to access job openings at other companies. | PAY-002
             Jobs are available only after payment. | PAY-002
             Pay for access to job listings. | PAY-002

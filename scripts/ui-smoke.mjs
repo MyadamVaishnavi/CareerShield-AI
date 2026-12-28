@@ -98,7 +98,7 @@ try {
         else assert.ok(report.includes("No suspicious indicators"), report);
         console.log(name + ": " + (finding ?? "no rule indicator") + ", opening and recruiter unresolved");
     }
-    await setViewport(1440, 1000, false);
+    await setViewport(1920, 1080, false);
     await simulate("package", "LINKEDIN", "PAY-002");
     await screenshot("ui-desktop.png", true);
     await simulate("interview", "EMAIL", null);
@@ -109,12 +109,48 @@ try {
     assert.deepEqual(size, { width: 360, scroll: 360 });
     await screenshot("ui-mobile.png", true);
     assert.ok(pageRequests.every(url => url.startsWith(origin + "/") || url === "about:blank" || url.startsWith("data:image/")), pageRequests.join("\n"));
-    for (const width of [768, 1280]) {
+    for (const width of [768, 1280, 1920]) {
         await setViewport(width, 900, false);
         const metrics = await evalPage("({width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth})");
         assert.equal(metrics.width, metrics.scroll);
         console.log(width + " px viewport: no horizontal overflow");
     }
+    await send("Page.navigate", { url: origin + "/" });
+    await until(() => evalPage("document.readyState === 'complete' && !!document.querySelector('#messageText') && !document.querySelector('#report')"), "accessibility check page");
+    assert.equal(await evalPage("Array.from(document.querySelectorAll('input, textarea, select')).every(field => field.labels.length > 0)"), true);
+    await send("Input.dispatchKeyEvent", {type: "keyDown", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9});
+    await send("Input.dispatchKeyEvent", {type: "keyUp", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9});
+    assert.equal(await evalPage("document.activeElement.classList.contains('brand') && document.activeElement.matches(':focus-visible')"), true);
+    await send("Input.dispatchKeyEvent", {type: "keyDown", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9});
+    await send("Input.dispatchKeyEvent", {type: "keyUp", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9});
+    assert.equal(await evalPage("document.activeElement.classList.contains('masthead-link')"), true);
+    await send("Input.dispatchKeyEvent", {type: "keyDown", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9});
+    await send("Input.dispatchKeyEvent", {type: "keyUp", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9});
+    assert.equal(await evalPage("document.activeElement.id"), "source");
+    const colors = await evalPage(
+        "['.intro p', '.check-button', '.masthead-link'].map(selector => {" +
+        " const item = document.querySelector(selector); const foreground = getComputedStyle(item).color;" +
+        " for (let node = item; node; node = node.parentElement) {" +
+        "   const background = getComputedStyle(node).backgroundColor;" +
+        "   if (!background.endsWith(', 0)')) return [foreground, background];" +
+        " } return [foreground, 'rgb(255, 255, 255)'];" +
+        "})");
+    function luminance(color) {
+        const channels = color.match(/\d+(?:\.\d+)?/g).slice(0, 3).map(value => Number(value) / 255)
+            .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+        return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+    }
+    const contrast = colors.map(([foreground, background]) => {
+        const first = luminance(foreground), second = luminance(background);
+        return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
+    });
+    assert.ok(contrast.every(ratio => ratio >= 4.5), contrast);
+    await evalPage("document.querySelector('button[type=submit]').click()");
+    await until(() => evalPage("document.readyState === 'complete' && !!document.querySelector('[role=alert]')"), "blank-form validation");
+    assert.ok((await evalPage("document.querySelector('[role=alert]').textContent")).includes("Enter a recruitment message"));
+    assert.equal(await evalPage("document.querySelector('#ai-send') === null"), true);
+    console.log("Form labels and keyboard focus checked. Contrast ratios (intro, submit, header link): " +
+        contrast.map(ratio => ratio.toFixed(2)).join(", ") + ". Empty form displays an error.");
     const marker = "FICTIONAL_BROWSER_LOG_PROBE";
     const reply = await fetch(origin + "/api/v1/checks", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messageText: "Share your password: " + marker + " for the interview." }) });

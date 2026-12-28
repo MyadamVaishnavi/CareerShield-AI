@@ -12,16 +12,17 @@ final class MessageRules {
 
     // Separate adjacent claims so a no-fee statement cannot suppress a subsequent demand.
     private static final Pattern CLAUSE_BREAK = Pattern.compile(
-            "(?i)[\\r\\n!;]+|(?<=\\?)\\s+|(?<!\\brs)\\.(?=\\s|$)|(?<=\\s)(?:but|however)\\b,?"
+            "(?i)[\\r\\n!;]+|(?<=\\?)\\s+|(?<!\\brs)\\.(?=\\s|$)|(?<=\\s)(?:but|however|although|yet)\\b,?"
                     + "|,(?=\\s*(?:please\\s+)?(?:pay|send|transfer|upload|share)\\b)");
     private static final Pattern PAYMENT = words("pay|payment|fees?|charges?|deposits?|money|upi|₹|inr|rs\\.?");
     private static final Pattern PAYMENT_DIRECTIVE = pattern(
             "\\b(?:pay|send|transfer|deposit|remit)\\s+(?:a\\s+|the\\s+|us\\s+|via\\s+|to\\s+)?"
                     + "(?:₹|inr\\b|rs\\.?\\s*\\d|\\d|(?:platform\\s+|interview\\s+|registration\\s+|processing\\s+|"
-                    + "refundable\\s+|security\\s+|training\\s+|verification\\s+|onboarding\\s+)*(?:fee|deposit|money|amount|charge)\\b)"
-                    + "|\\b(?:pay\\s+(?:via|using|by)\\s+upi|(?:make|complete)\\s+(?:a|the|your)\\s+payment)\\b");
+                    + "refundable\\s+|security\\s+|training\\s+|verification\\s+|onboarding\\s+)*(?:fee|deposit|money|amount|charge|payment)\\b)"
+                    + "|\\b(?:pay\\s+(?:via|using|by)\\s+upi|(?:make|complete)\\s+(?:a|the|your)\\s+payment)\\b"
+                    + "|\\b(?:purchase|buy)\\b.{0,48}\\b(?:entry\\s+)?(?:voucher|ticket|pass)\\b");
     private static final Pattern PAYMENT_REQUIREMENT = pattern(
-            "\\b(?:must|need to|have to|required|mandatory|compulsory|only after|you will need to|will need to)\\b");
+            "\\b(?:must|need to|have to|requir(?:e[ds]?|ing)|mandatory|compulsory|only after|you will need to|will need to)\\b");
     private static final Pattern RECRUITMENT_STEP = words(
             "interviews?|shortlist(?:ed|ing)?|recruitment|hiring|onboarding|joining|recruiting|"
                     + "application|registration|assessments?|jobs?|offers?|selection|background\\s+(?:check|verification)|document\\s+verification");
@@ -31,8 +32,9 @@ final class MessageRules {
                     + ".{0,55}\\b(?:job(?:s|\\s+(?:listings|openings|leads|access))?|referrals|interview\\s+slots|placement)\\b"
                     + "|\\b(?:pay\\s+for|purchase|buy|subscribe\\s+for)\\s+(?:access\\s+to\\s+)?"
                     + "(?:job\\s+(?:listings|openings|leads|access)|referrals|interview\\s+slots)\\b"
-                    + "|\\b(?:jobs?|interviews?|referrals)\\s+(?:are\\s+)?(?:available|unlocked|accessible)\\s+"
-                    + "(?:only\\s+)?(?:after|with|through)\\s+(?:payment|a\\s+paid\\s+package|a\\s+subscription)\\b");
+                    + "|\\b(?:jobs?|job\\s+listings|interviews?|referrals)\\s+(?:are\\s+|become\\s+)?(?:available|unlocked|accessible)\\s+"
+                    + "(?:only\\s+)?(?:after|with|through)\\s+(?:payment|a\\s+paid\\s+package|a\\s+subscription)\\b"
+                    + "|\\baccess\\s+requires\\s+(?:buying|purchasing)\\b.{0,65}\\b(?:roles|vacancies|jobs|referrals)\\b");
     private static final Pattern OPTIONAL = pattern(
             "\\b(?:optional|voluntary|if\\s+you\\s+(?:choose|wish)|separate\\s+from\\s+hiring|"
                     + "at\\s+your\\s+discretion|without\\s+(?:paying|payment))\\b");
@@ -51,13 +53,14 @@ final class MessageRules {
     private static final Pattern QUESTION = pattern(
             "^\\s*(?:is|are|was|were|will|do|does|did|can|should|must|would|could|how\\s+much)\\b.*\\?\\s*$");
     private static final Pattern REQUEST = words(
-            "send|share|provide|submit|upload|enter|reply\\s+with|disclose|forward|required|need\\s+(?:your|to)");
+            "send|share|provide|submit|upload|enter|reply\\s+with|disclose|forward|required|need\\s+(?:your|to)|"
+                    + "must\\s+be\\s+(?:entered|submitted|provided|uploaded)");
     private static final Pattern SECRET = words(
             "otp|one[- ]time\\s+(?:password|passcode|code)|verification\\s+code|password|passcode|"
                     + "cvv|upi\\s+pin|card\\s+pin|credit\\s+card\\s+(?:number|details)|debit\\s+card\\s+(?:number|details)");
     private static final Pattern PERSONAL_DATA = words(
             "aadhaar|aadhar|pan\\s+(?:card|number)|passport(?:\\s+(?:number|copy))?|government\\s+id|"
-                    + "bank\\s+(?:account|details|statement)|account\\s+number|identity\\s+(?:card|document)");
+                    + "bank\\s+(?:account|details|statement)|account\\s+number|identity\\s+(?:card|document)|tax\\s+identifier");
     private static final Pattern SENSITIVE_NEGATED = pattern(
             "\\b(?:do\\s+not|don't|don’t|never)\\s+(?:send|share|provide|submit|upload|enter|disclose|ask|request)|"
                     + "\\bno\\s+(?:password|otp|documents?|bank\\s+details)\\s+(?:is\\s+|are\\s+)?(?:required|needed)|"
@@ -69,7 +72,8 @@ final class MessageRules {
             "\\b(?:guaranteed?\\s+(?:a\\s+|your\\s+)?(?:job(?:\\s+placement)?|employment|placement|selection|offer)|"
                     + "(?:job|employment|placement|selection|offer)\\s+(?:is\\s+)?guaranteed|"
                     + "100\\s*%\\s+(?:job\\s+placement|selection|employment|placement)|"
-                    + "(?:automatic|assured)\\s+(?:job\\s+)?(?:selection|employment|placement))\\b");
+                    + "(?:automatic|assured)\\s+(?:job\\s+)?(?:selection|employment|placement)|"
+                    + "promise\\s+(?:a\\s+)?(?:permanent\\s+)?(?:position|job|employment)\\s+to\\s+(?:every|all))\\b");
     private static final Pattern GUARANTEE_NEGATED = pattern(
             "\\b(?:no\\s+(?:job\\s+|placement\\s+)?guarantee|not\\s+guaranteed|"
                     + "(?:do\\s+not|don't|don’t|cannot|never)\\s+guarantee)\\b");

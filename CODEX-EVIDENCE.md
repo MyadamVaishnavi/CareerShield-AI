@@ -1,5 +1,17 @@
 # CareerShield AI · Codex Evidence Pack
 
+## Stage 5 · Test · Ready for builder review
+
+**Builder decision and Codex session 016:** The builder approved Stage 4 and requested Stage 5 only. Exact visible Codex model and reasoning-effort settings were unavailable. Used Codex to prepare pre-labeled cases, run deterministic integration and browser tests, interpret errors, make scoped corrections and retest. Chose fixture-based verification for consent and source behavior to keep both production integrations disabled.
+
+**Frozen evaluation:** Committed 72 labeled fictional cases before scoring (`8abf528`). V1 detected 17/22 explicit fees, below the 90% target. Preserved the original results and froze 64 fresh cases before measuring the corrected rules (`b83a075`). V2 detected 19/20 explicit fees, with 0/20 fee-free false positives and 0/64 defined false reassurance cases. Two V2 label sets were missed. Repeating V2 after the dependency-only patch produced identical results. The original broader category coverage gate and real-user validation are still open. Neither synthetic run estimates field accuracy.
+
+**Commands and evidence:** See [TEST-REPORT.md](./TEST-REPORT.md) for category confusion matrices, HTTP status checks, privacy and security boundaries, working set, latency, acceptance checklist and limitations. Ran Maven clean verification, OSV batch scanning of the runtime coordinates, `node scripts/stage5-validate.mjs evaluation/stage5-frozen-v2.tsv`, and `node scripts/ui-smoke.mjs`. The final Maven suite has 119 passing tests and no failures, errors or skips. Eight synthetic privacy markers stayed out of the checked preview, fixture-provider payload and captured application output. Updated [desktop](./evidence/stage5-desktop.png) and [mobile](./evidence/stage5-mobile.png) screenshots preserve earlier evidence. Final loopback P95 was 6.80 ms sequentially and 22.16 ms at eight-way concurrency.
+
+**Defects and fixes:** Expanded payment, clause-negation boundaries, and narrower supporting patterns for paid access, sensitive requests and unconditional promises after V1. Added regressions and a loopback timeout case. The runtime scan matched the original Tomcat 11.0.27 to GHSA-hjgg-fgrg-v37h. Spring Boot 4.2.1 resolves Tomcat 11.0.30, and a follow-up query returned zero matches for the 46 runtime coordinates. No exploit reproduction, hosted model call, live employer check, purchase, publication, or push occurred.
+
+**Commit reference:** The local `milestone-testing` tag identifies the Stage 5 closeout. Stage 4 and all earlier milestone references remain intact. Pause for Stage 6 approval.
+
 ## Stage 4 · Build · Optional AI and future-scope closeout
 
 **Builder decisions and Codex session 015:** The builder approved guided employer integration, adapter design and browser cleanup and authorized the remaining Stage 4 implementation. Preserve `ae80b7e` and all milestone history. Exact visible Codex model and reasoning effort were unavailable and were not changed. Used local provider fixtures and all-core regression tests because hosted provider selection, privacy, retention and cost approval remain open.
@@ -460,7 +472,7 @@ The labels below are a provisional working sequence. Align them to the challenge
 | 2. Plan | Approved | Prioritized backlog, schedule, dependencies, release gates and capacity adjustment |
 | 3. Design | Approved | Architecture, data flows, threat model, decision records, AI boundaries and traceability |
 | 4. Build | Project Foundation | Prompt references, reviewed changes, commit references, feature demo |
-| 5. Test | Pending | Test setup, fixtures, commands, observed results, defects |
+| 5. Test | Ready for builder review | Frozen evaluations, regression results, dependency and privacy checks, performance, and pending real-user checklist |
 | 6. Review | Pending | Review findings, accepted fixes, remaining risks and decisions |
 | 7. Deploy | Pending | Deployment configuration, smoke checks, demo URL or recording |
 | 8. Operate and reflect | Pending | Operational checks, user feedback, measured outcomes, retrospective |
