@@ -1,5 +1,18 @@
 # CareerShield AI · Codex Evidence Pack
 
+## Stage 6 · Review · Ready for builder review
+
+**Builder decision and Codex session 017:** The builder approved Stage 5 and asked for a comprehensive engineering review, targeted fixes and deployment readiness assessment. Exact visible Codex model and reasoning effort were unavailable. Reviewed the existing source, architecture and recorded outcomes. Used reproducible local tests and fresh fictional inputs to keep review evidence separate from the prior holdouts.
+
+**Changes:** Corrected missing payment obligation wording and corresponding negation in `MessageRules`. Cleared submitted fields on rejected browser forms in `HomeController`, kept the no-store response and added a fictional marker regression. Updated the empty findings guidance in `home.html` and corrected same-session receipt replacement at capacity in `AiConsentStore`. [Review report](REVIEW-REPORT.md)
+
+**Commands and observed outcomes:** `mvnw.cmd --offline --batch-mode --no-transfer-progress clean verify` succeeded on Java 17.0.21.1 with 122 tests, zero failures, zero errors and zero skips. `node scripts/stage5-validate.mjs evaluation/stage6-frozen-v3.tsv` scored a separately frozen 64-case set, including 20/20 explicit fees, 0/21 fee-free false positives, 0/64 defined false reassurance and 64/64 exact label sets. The local JAR probes confirmed request limiting and the absence of the fictional log marker. [Frozen set](evaluation/stage6-frozen-v3.tsv) · [Detection output](evaluation/results/stage6-v3-detection.json) · [Runtime output](evaluation/results/stage6-local-validation.json)
+
+**Browser smoke:** The Stage 6 run and a retry of `node scripts/ui-smoke.mjs` reported DevTools timeouts at `Page.navigate` and `Page.enable`, with temporary profile cleanup. Prior Stage 5 browser evidence remains available. Stage 6 browser confirmation remains open.
+
+**History and gates:** Stage 5 stays at `e65f9c5` and `milestone-testing` with original datasets and reports. V3 was committed before scoring at `ad57644`. The Stage 6 review is identified by `milestone-review`. Guided baseline is ready for Stage 7 planning after builder review. Broader category coverage, real-user validation, Docker and hosted operational checks remain open. Production automated employer verification and hosted AI remain disabled. Source reuse permission, the original two-day gate and hosted model approval remain unresolved. No live integrations were exercised.
+
+
 ## Stage 5 · Test · Ready for builder review
 
 **Builder decision and Codex session 016:** The builder approved Stage 4 and requested Stage 5 only. Exact visible Codex model and reasoning-effort settings were unavailable. Used Codex to prepare pre-labeled cases, run deterministic integration and browser tests, interpret errors, make scoped corrections and retest. Chose fixture-based verification for consent and source behavior to keep both production integrations disabled.
@@ -473,7 +486,7 @@ The labels below are a provisional working sequence. Align them to the challenge
 | 3. Design | Approved | Architecture, data flows, threat model, decision records, AI boundaries and traceability |
 | 4. Build | Project Foundation | Prompt references, reviewed changes, commit references, feature demo |
 | 5. Test | Ready for builder review | Frozen evaluations, regression results, dependency and privacy checks, performance, and pending real-user checklist |
-| 6. Review | Pending | Review findings, accepted fixes, remaining risks and decisions |
+| 6. Review | Ready for builder review | Review findings, accepted fixes, remaining risks and decisions |
 | 7. Deploy | Pending | Deployment configuration, smoke checks, demo URL or recording |
 | 8. Operate and reflect | Pending | Operational checks, user feedback, measured outcomes, retrospective |
 

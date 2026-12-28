@@ -22,6 +22,7 @@ class RuleBasedRiskEngineTest {
             Pay INR 899 to attend the interview. | PAY-001
             To attend the interview you must pay a refundable platform fee. | PAY-001
             The interview platform fee is mandatory. | PAY-001
+            The candidate needs to pay an administration charge for the screening interview. | PAY-001
             You have been shortlisted. Pay Rs. 500. | PAY-001
             No application fee, but pay ₹499 to attend the interview. | PAY-001
             No application fee, pay INR 499 to attend the interview. | PAY-001
@@ -57,6 +58,7 @@ class RuleBasedRiskEngineTest {
     @ParameterizedTest
     @ValueSource(strings = {
             "There is no interview fee.",
+            "The applicant does not need to pay an interview fee.",
             "The interview platform fee is not required.",
             "We do not charge an application fee.",
             "If a scammer asks you to pay a fee to attend an interview, report the message.",

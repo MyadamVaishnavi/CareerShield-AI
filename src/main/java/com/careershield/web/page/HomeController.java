@@ -52,8 +52,8 @@ class HomeController {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             model.addAttribute("error", exception.getMessage());
             model.addAttribute("errorField", exception.getField());
-            return "home";
         }
+        // A rendered response should not repopulate submitted recruitment details on either path.
         model.addAttribute("checkRequest", CheckRequest.empty());
         return "home";
     }

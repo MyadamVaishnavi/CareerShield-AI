@@ -125,6 +125,15 @@ class VerificationWorkflowTest {
     }
 
     @Test
+    void rejectedFormDoesNotRepopulateSensitiveText() throws Exception {
+        mvc.perform(post("/checks").contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                        .content("messageText=FICTIONAL_PASSWORD_821&recruiterDomain=bad%20domain"))
+                .andExpect(status().isBadRequest())
+                .andExpect(header().string("Cache-Control", "no-store"))
+                .andExpect(content().string(not(containsString("FICTIONAL_PASSWORD_821"))));
+    }
+
+    @Test
     void servesBootstrapLocallyAndRejectsCrossSiteSubmissions() throws Exception {
         mvc.perform(get("/webjars/bootstrap/5.3.8/css/bootstrap.min.css")).andExpect(status().isOk());
         mvc.perform(post("/api/v1/checks").contentType(MediaType.APPLICATION_JSON)

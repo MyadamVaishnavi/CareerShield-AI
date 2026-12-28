@@ -22,7 +22,7 @@ final class MessageRules {
                     + "|\\b(?:pay\\s+(?:via|using|by)\\s+upi|(?:make|complete)\\s+(?:a|the|your)\\s+payment)\\b"
                     + "|\\b(?:purchase|buy)\\b.{0,48}\\b(?:entry\\s+)?(?:voucher|ticket|pass)\\b");
     private static final Pattern PAYMENT_REQUIREMENT = pattern(
-            "\\b(?:must|need to|have to|requir(?:e[ds]?|ing)|mandatory|compulsory|only after|you will need to|will need to)\\b");
+            "\\b(?:must|needs?\\s+to|ha(?:ve|s)\\s+to|requir(?:e[ds]?|ing)|mandatory|compulsory|only after)\\b");
     private static final Pattern RECRUITMENT_STEP = words(
             "interviews?|shortlist(?:ed|ing)?|recruitment|hiring|onboarding|joining|recruiting|"
                     + "application|registration|assessments?|jobs?|offers?|selection|background\\s+(?:check|verification)|document\\s+verification");
@@ -46,6 +46,7 @@ final class MessageRules {
                     + "never\\s+(?:pay|charge|ask\\s+for)|(?:do\\s+not|don't|don’t)\\s+(?:pay|send\\s+money)|"
                     + "(?:fee|payment|charge|deposit)\\s+(?:is\\s+)?not\\s+required|"
                     + "not\\s+(?:required|asked|expected)\\s+to\\s+pay|free\\s+of\\s+charge|"
+                    + "(?:do\\s+not|does\\s+not|don't|doesn't|don’t|doesn’t)\\s+(?:need|have)\\s+to\\s+pay|"
                     + "no\\s+cost|(?:does\\s+not|doesn't|doesn’t|not)\\s+charge)\\b");
     private static final Pattern WARNING = pattern(
             "\\b(?:scammers?|fraudsters?|beware|watch\\s+out|report\\s+(?:any|a)\\s+(?:payment|fee)\\s+request|"

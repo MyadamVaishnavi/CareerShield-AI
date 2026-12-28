@@ -1,0 +1,95 @@
+{
+  "functional": {
+    "fictional offer": {
+      "status": 200,
+      "token": "CLAIM-001"
+    },
+    "guided mixed evidence": {
+      "status": 200,
+      "token": "PAY-001"
+    },
+    "unknown employer": {
+      "status": 200,
+      "token": "UNSUPPORTED_EMPLOYER"
+    },
+    "missing message": {
+      "status": 200,
+      "token": "MESSAGE_NOT_PROVIDED"
+    },
+    "maximum message": {
+      "status": 200,
+      "token": "RULES_ONLY"
+    },
+    "empty": {
+      "status": 400,
+      "token": "INVALID_INPUT"
+    },
+    "over field limit": {
+      "status": 400,
+      "token": "INVALID_INPUT"
+    },
+    "over request limit": {
+      "status": 413,
+      "token": "PAYLOAD_TOO_LARGE"
+    },
+    "invalid hostname": {
+      "status": 400,
+      "token": "INVALID_INPUT"
+    },
+    "disabled preview": {
+      "status": 503,
+      "token": "AI_DISABLED"
+    },
+    "invalidJson": 400,
+    "syntheticLogMarkerAbsent": true,
+    "environmentEndpoint": 404,
+    "syntheticEnvironmentMarkerAbsent": true
+  },
+  "startupMs": 7311,
+  "idleMiB": 201,
+  "postLoadMiB": 192.1,
+  "warmup": {
+    "requests": 12,
+    "concurrency": 1,
+    "statuses": {
+      "200": 12
+    },
+    "wallMs": 208,
+    "medianMs": 16.67,
+    "p95Ms": 19.69,
+    "p99Ms": 19.69,
+    "errorRate": 0
+  },
+  "sequential": {
+    "requests": 60,
+    "concurrency": 1,
+    "statuses": {
+      "200": 60
+    },
+    "wallMs": 727,
+    "medianMs": 11.34,
+    "p95Ms": 16.64,
+    "p99Ms": 23.16,
+    "errorRate": 0
+  },
+  "concurrent": {
+    "requests": 120,
+    "concurrency": 8,
+    "statuses": {
+      "200": 120
+    },
+    "wallMs": 622,
+    "medianMs": 39.97,
+    "p95Ms": 56.43,
+    "p99Ms": 67.62,
+    "errorRate": 0
+  },
+  "rateLimit": {
+    "statuses": [
+      200,
+      200,
+      429
+    ],
+    "retryAfter": "60"
+  }
+}

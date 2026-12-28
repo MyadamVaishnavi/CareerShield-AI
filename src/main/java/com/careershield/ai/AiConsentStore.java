@@ -28,11 +28,11 @@ final class AiConsentStore {
     synchronized Ticket issue(String session, String excerpt) {
         Instant now = clock.instant();
         receipts.values().removeIf(receipt -> !now.isBefore(receipt.expiresAt()));
+        // Replacing this session's preview does not consume an additional slot.
+        receipts.values().removeIf(receipt -> receipt.session().equals(session));
         if (receipts.size() >= MAX_RECEIPTS) {
             throw new AiProblem(HttpStatus.TOO_MANY_REQUESTS, "PREVIEW_LIMIT", "Try creating a new preview later.");
         }
-        // A session needs only the latest preview. Editing or starting over replaces it.
-        receipts.values().removeIf(receipt -> receipt.session().equals(session));
         String id = token();
         String csrf = token();
         receipts.put(id, new Receipt(session, digest(csrf), digest(excerpt), now.plus(TTL), false));
