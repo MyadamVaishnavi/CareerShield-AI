@@ -1,5 +1,9 @@
 # CareerShield AI · Stage 5 test report
 
+## Improvement 03 · UI and accessibility regression
+
+Final Maven clean verification passed 144 tests. Native Edge and production smoke passed. All seven UAT results matched the REST report. The optional service, ordinary deadline and metadata-only cases passed. Intake and report layouts were checked at seven widths, and the shared UAT-008 excerpt remained associated with both findings. The frozen V1–V5 results matched Improvement 02 at the case, metric and gate levels. See [UI/UX report](UI-UX-IMPROVEMENT-REPORT.md) for actual commands, screenshots, accessibility scope and limitations.
+
 ## Detection Improvement 02 · Context regression and frozen comparison
 
 The initial fixtures reproduced five missing findings and one optional-service false positive. All seven corrected reports now agree across the engine, REST and native Edge form. Maven clean verification passed 144 tests. Production smoke, checked privacy and security controls, and local browser smoke passed. V5 improved from 89/134 to 134/134 exact label sets and met every proposed category threshold on the 134 fictional cases. Historical V4 improved from 16/24 to 21/24. Three older paid-access or pressure misses remain. V1 through V3 were unchanged. See the [detection improvement report](DETECTION-IMPROVEMENT-REPORT.md) for full metrics, case-by-case changes and screenshots.

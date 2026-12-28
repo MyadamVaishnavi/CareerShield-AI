@@ -1,0 +1,9 @@
+{
+  "evaluatedUtc": "2026-12-28T16:31:53.3224691Z",
+  "checks": {
+    "sensitiveFiles": "PASS",
+    "productionDefaults": "PASS",
+    "credentials": "PASS",
+    "runtimeDependencies": "PASS"
+  }
+}

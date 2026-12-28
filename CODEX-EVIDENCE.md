@@ -1,5 +1,9 @@
 # CareerShield AI · Codex Evidence Pack
 
+## Improvement 03 · Professional intake and report design
+
+The builder approved the UI cycle after the independent Improvement 02 verification. Codex captured the baseline intake, reviewed historical reports and implemented a Thymeleaf-only presentation model with severity ordering, counts, rule-specific action links and shared excerpts. Exact visible Codex model and reasoning effort were unavailable. Visual review found a skip-link capture issue and the final test confirmed the CSS correction. The final local build passed 144 Maven tests, native Edge and production smoke, seven responsive widths, an independent accessibility-tree and script-free form check, privacy/security checks and frozen comparison. Both remote features stayed disabled and archive hashes were preserved. [Verification and screenshots](UI-UX-IMPROVEMENT-REPORT.md)
+
 ## Improvement 02 · Contextual risk detection
 
 The builder approved focused detection changes after manual UAT. Codex reproduced the seven cases across engine, REST and native Edge before editing the rules. Froze 134 fictional labels at `718b000` and implemented the verified changes at `7ea8d64`. Exact visible model and reasoning effort remained unavailable. Early Maven tests isolated an overbroad fee-to-access reclassification. Codex narrowed the commercial gating check before scoring the improved build on V5. The final clean verification passed 144 tests. Edge, production smoke, privacy and security checks passed. V5 improved from 89/134 to 134/134 exact labels, and historical V4 from 16/24 to 21/24. See the [improvement report](DETECTION-IMPROVEMENT-REPORT.md) for actual commands, metrics, remaining misses, screenshots and local evidence. Both remote integrations stayed disabled and archived release hashes matched.
