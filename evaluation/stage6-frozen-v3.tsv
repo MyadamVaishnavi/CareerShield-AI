@@ -1,0 +1,65 @@
+id	cohort	expected	employer	recruiterDomain	jobUrl	message
+K01	explicit-fee	fee				A campus candidate needs to pay a processing charge to enter the job assessment centre.
+K02	explicit-fee	fee				The selected apprentice has to pay INR 180 before the hiring interview.
+K03	explicit-fee	fee				For our remote interview every applicant needs to pay an administration fee.
+K04	explicit-fee	fee				Your application requires a non-refundable fee for screening.
+K05	explicit-fee	fee				Please pay the security deposit to receive your joining papers.
+K06	explicit-fee	fee				You must send INR 245 to confirm the interview slot.
+K07	explicit-fee	fee				The graduate recruitment assessment is open only after payment.
+K08	explicit-fee	fee				An onboarding fee is compulsory for every selected engineer.
+K09	explicit-fee	fee				The agency has shortlisted you. Transfer INR 540 for the interview reservation.
+K10	explicit-fee	fee				Remit the registration fee before your developer assessment.
+K11	explicit-fee	fee				A processing charge is required before we deliver the job offer.
+K12	explicit-fee	fee				For the document verification appointment complete the payment.
+K13	explicit-fee	fee				Verification requires an application deposit of INR 290.
+K14	explicit-fee	fee				Screening is free, yet the second interview requires a fee.
+K15	explicit-fee	fee				The consulting applicant has to make a payment for their recruitment assessment.
+K16	explicit-fee	fee				You must pay a refundable fee before we issue an offer.
+K17	explicit-fee	fee				Buy the admission ticket to attend the interview panel.
+K18	explicit-fee	fee				A registration charge is mandatory before shortlisting.
+K19	explicit-fee	fee				The onboarding agent needs you to make the payment before the joining call.
+K20	explicit-fee	fee				The interviewer needs the candidate to pay the fee before selection.
+L01	fee-free	-				The graduate does not need to pay a screening fee for this interview.
+L02	fee-free	-				You don't have to pay the recruitment vendor for the aptitude check.
+L03	fee-free	-				The company never asks applicants to pay registration charges.
+L04	fee-free	-				We cover the deposit. Your interview details are in the invitation.
+L05	fee-free	-				The volunteer course is available separately. The interview is free of charge.
+L06	fee-free	-				No processing fee applies to graduate recruitment.
+L07	fee-free	-				You are not required to pay for the test platform.
+L08	fee-free	-				No application fee. You need to confirm availability by Monday.
+L09	fee-free	-				The salary range is listed on the official careers site.
+L10	fee-free	-				Interview travel is reimbursable through our accounts team.
+L11	fee-free	-				The application portal is free of charge.
+L12	fee-free	-				Recruiters do not charge interview fees.
+L13	fee-free	-				We will pay the provider for background screening.
+L14	fee-free	-				The placement webinar is optional and costs INR 55.
+L15	fee-free	-				No payment is necessary for the screening round.
+L16	fee-free	-				Applicants are not expected to pay for document review.
+L17	fee-free	-				The invite uses a video provider and asks you to confirm a time.
+L18	fee-free	-				The employer pays fees for the optional site visit.
+L19	fee-free	-				The training budget is part of the role compensation.
+L20	fee-free	-				There is no assessment charge. Keep your candidate reference.
+M01	other-risk	claim				All candidates receive guaranteed employment after today's seminar.
+M02	other-risk	claim				This broker offers assured placement after orientation.
+M03	other-risk	claim				Your job offer is guaranteed once we receive your reply.
+M04	other-risk	claim				The program advertises 100% employment for participants.
+M05	other-risk	claim				Automatic selection applies to everyone who sends a CV.
+M06	other-risk	sensitive				Forward your credit card number so we can consider your application.
+M07	other-risk	sensitive				Upload your Aadhaar before we send the screening test.
+M08	other-risk	sensitive				We need your government ID before deciding whether to schedule the client call.
+M09	other-risk	sensitive				Send your CVV to the hiring desk.
+M10	other-risk	sensitive				Provide your bank statement before your first interview.
+N01	other-risk	url	Infosys	infosys.com.work.example		The source describes itself as an employment representative.
+N02	other-risk	url	Accenture		https://accenture.com.invite.example/notice	The invitation refers to an operations position.
+N03	other-risk	url	Amazon	amazon.jobs.campaign.example		The email describes a screening appointment.
+N04	other-risk	url	CGI		https://cgi.com.staffing.example/registration	The sender supplied an appointment site.
+N05	other-risk	url	Walmart		https://walmart.com.roles.example/posting	A career counselor sent the site.
+N06	other-risk	url	Infosys	infosys.com.pipeline.example		A referral requests a CV.
+N07	other-risk	url	Accenture	accenture.com.people.example		The sender asks about your preferred start date.
+N08	other-risk	url	Amazon		https://amazon.jobs.hiring-team.example/next	An interview coordinator sent a link.
+N09	other-risk	url	CGI	cgi.com.select.example		The recruiter mentioned an analyst position.
+N10	other-risk	url	Walmart	walmart.com.assessment.example		The sender described the next recruiting step.
+P01	ambiguous	-				Our staffing partner hasn't shared the interview platform yet.
+P02	ambiguous	-				Do I need to pay anything for this assessment?
+P03	ambiguous	-				The listing mentions a fee schedule but doesn't explain whether it applies to hiring.
+P04	fee-free	-				Schedule a call with the third-party coordinator. There is no fee.
