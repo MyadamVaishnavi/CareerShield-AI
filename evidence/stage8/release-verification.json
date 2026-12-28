@@ -1,0 +1,85 @@
+{
+  "status": "LOCAL_CHECKS_PASSED_PUBLIC_GATES_OPEN",
+  "commit": "48bf7282c50b79dd0a22a7d45d4f2710355c3bcf",
+  "workingTreeDirty": false,
+  "recordedUtc": "2026-12-28T12:09:49.9453718Z",
+  "artifact": "careershield-ai-0.1.0-SNAPSHOT.jar",
+  "jarSha256": "f5d920f58973a784c8f5a98cc9869b81f60ef37489e30a64218e95f6998dbdc4",
+  "tests": {
+    "count": 122,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "checks": {
+    "maven": 0,
+    "productionSmoke": 0,
+    "browserSmoke": 0,
+    "evaluation": 0,
+    "security": 0
+  },
+  "frozenAcceptancePassed": true,
+  "screenshots": [
+    "ui-desktop.png",
+    "ui-mobile.png"
+  ],
+  "dependencyReportPresent": true,
+  "commands": [
+    {
+      "program": ".\\mvnw.cmd",
+      "arguments": [
+        "--offline",
+        "--batch-mode",
+        "--no-transfer-progress",
+        "clean",
+        "verify"
+      ],
+      "startedUtc": "2026-12-28T12:07:16.4568705Z",
+      "exitCode": 0
+    },
+    {
+      "program": "node",
+      "arguments": [
+        "scripts/release-smoke.mjs"
+      ],
+      "startedUtc": "2026-12-28T12:08:52.4097372Z",
+      "exitCode": 0
+    },
+    {
+      "program": "node",
+      "arguments": [
+        "scripts/ui-smoke.mjs"
+      ],
+      "startedUtc": "2026-12-28T12:08:59.1069280Z",
+      "exitCode": 0
+    },
+    {
+      "program": "node",
+      "arguments": [
+        "scripts/evaluate.mjs"
+      ],
+      "startedUtc": "2026-12-28T12:09:18.0628003Z",
+      "exitCode": 0
+    },
+    {
+      "program": "pwsh",
+      "arguments": [
+        "-NoProfile",
+        "-File",
+        "scripts/security-check.ps1",
+        "-OutputPath",
+        "target\\automation\\release-290f5a273f024009a2569eab6e9f7276\\security.json"
+      ],
+      "startedUtc": "2026-12-28T12:09:28.2343188Z",
+      "exitCode": 0
+    }
+  ],
+  "openGates": [
+    "Paid-access and pressure coverage",
+    "Real-user validation",
+    "Docker and ingress verification",
+    "Automated employer source eligibility",
+    "Hosted AI approval",
+    "Public release approval"
+  ]
+}
