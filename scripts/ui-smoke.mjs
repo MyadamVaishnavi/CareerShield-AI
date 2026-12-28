@@ -24,6 +24,7 @@ try {
     async function until(action, label) {
         for (let attempt = 0; attempt < 160; attempt++) {
             if (startupError) throw startupError;
+            if (app.exitCode !== null) throw new Error("Application exited before the browser check completed.");
             const result = await action();
             if (result) return result;
             await pause(200);
@@ -32,6 +33,14 @@ try {
     }
     const port = await until(() => appLog.match(/Tomcat started on port (\d+)/)?.[1], "Spring Boot startup");
     const origin = "http://127.0.0.1:" + port;
+    await until(async () => {
+        try {
+            const response = await fetch(origin + "/healthz", { signal: AbortSignal.timeout(1500) });
+            return response.ok && await response.text() === "ok";
+        } catch {
+            return false;
+        }
+    }, "application HTTP readiness");
     profile = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), "careershield-edge-"));
     edge = spawn(edgePath, ["--headless=new", "--disable-gpu", "--disable-background-networking", "--no-first-run",
         "--remote-debugging-port=0", "--user-data-dir=" + profile, "about:blank"], { windowsHide: true, stdio: "ignore" });
@@ -59,7 +68,7 @@ try {
             const timer = setTimeout(() => {
                 pending.delete(commandId);
                 reject(new Error("DevTools command timed out: " + method));
-            }, 5000);
+            }, 15000);
             pending.set(commandId, {
                 resolve(value) { clearTimeout(timer); resolve(value); },
                 reject(error) { clearTimeout(timer); reject(error); }

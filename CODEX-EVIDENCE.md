@@ -1,5 +1,22 @@
 # CareerShield AI · Codex Evidence Pack
 
+## Stage 7 · Deploy · Local release candidate
+
+**Builder decision and Codex session 018:** Builder approved Stage 6 and authorized local release preparation. Exact visible Codex model and reasoning effort were unavailable. Used Codex to create a minimal production profile and health endpoint, separate environment verification from detection testing, investigate browser startup timing, review deployment options, and document launch gates. No external resources were provisioned.
+
+**Production and Docker:** Added the `prod` profile, loopback default bind, PORT override, 20-second graceful shutdown phase, secure cookies, generic errors and a no-store `/healthz` endpoint. Forwarding remains disabled. The multi-stage Dockerfile uses Java 17, numeric non-root UID, a 50% JVM heap limit and a bounded health probe. Docker CLI was unavailable. Image build, shutdown, scanning and resource measurements remain open.
+
+**Browser:** The previous Stage 6 runs timed out in Page.enable or Page.navigate. The runner had used a Tomcat startup log as its readiness signal and allowed five seconds per DevTools command. Added an actual HTTP readiness probe, a process-exit check, and increased the bounded command timeout to 15 seconds. The subsequent run and a repeat with the prod profile passed all four fictional flows, 360/768/1280/1920 px checks, local request checks, basic keyboard and contrast checks, and reported removal of its owned temporary profile. The original timeout was not independently isolated to one variable. [Desktop](evidence/stage7-desktop.png) · [Mobile](evidence/stage7-mobile.png)
+
+**Detection:** Froze 24 additional fictional cases at `7d6154c`, before running `node scripts/stage5-validate.mjs evaluation/stage7-frozen-v4.tsv`. Results: paid access 4/7, pressure 1/5, misleading claims 3/4, fee flags 2/2 plus one extra fee-category finding on a job package. All three fee-free controls and both ordinary deadline notifications stayed clear of risk flags. Exact label sets matched in 16/24 and the runner recorded zero defined false-reassurance outcomes. Sensitive-data and URL categories had no positive cases in this set. No rules were changed in Stage 7. Preserve the misses as follow-up work and use a fresh set if the rules change. [Frozen cases](evaluation/stage7-frozen-v4.tsv) · [Detection output](evaluation/results/stage7-v4-detection.json) · [Runtime output](evaluation/results/stage7-local-validation.json)
+
+**Verification and artifact:** `mvnw.cmd --offline --batch-mode --no-transfer-progress clean verify` passed with 122 tests and zero failures, errors or skips on Java 17.0.21.1. `node scripts/release-smoke.mjs` started the executable JAR from a temporary working directory. Health, landing, REST, no-store, unresolved employer and contact states, AI disablement, omitted actuator environment endpoint, forwarded-header rate limiting and absence of a fictional request marker in captured application logs were observed. A refreshed OSV query returned HTTP 200 and zero advisory matches for 46 Maven runtime coordinates. This is a dated dependency check. It excludes image and platform dependencies. [Release notes](RELEASE-NOTES.md) · [OSV results](evaluation/results/stage7-dependency-audit.json)
+
+**Repository and hosting:** Reviewed every reachable commit with path and content signature searches. No matches for screened token/private-key patterns, common personal mail domains or local-user path patterns. Tracked images reviewed as project evidence by provenance. Git author/committer email is exposed by repository history and requires owner review before publication. Pattern searches are limited. No license was applied, and existing history was preserved. Render Free is the preferred conditional judging host at an estimated $0 within allowances, with Railway and Koyeb documented alternatives. [Deployment guide](DEPLOYMENT-GUIDE.md)
+
+**Next gates:** Stage 6 remains at `4c7ec10` and `milestone-review`. Stage 7 is referenced by the local `milestone-deployment-prep` tag. Live employer permission and two-day checks remain open. AI approval, broader detection and user validation, Docker execution and hosted TLS, privacy, limits and ingress checks remain open. Public deployment and repository publication require separate approval. Stage 8 awaits builder review.
+
+
 ## Stage 6 · Review · Ready for builder review
 
 **Builder decision and Codex session 017:** The builder approved Stage 5 and asked for a comprehensive engineering review, targeted fixes and deployment readiness assessment. Exact visible Codex model and reasoning effort were unavailable. Reviewed the existing source, architecture and recorded outcomes. Used reproducible local tests and fresh fictional inputs to keep review evidence separate from the prior holdouts.
@@ -487,7 +504,7 @@ The labels below are a provisional working sequence. Align them to the challenge
 | 4. Build | Project Foundation | Prompt references, reviewed changes, commit references, feature demo |
 | 5. Test | Ready for builder review | Frozen evaluations, regression results, dependency and privacy checks, performance, and pending real-user checklist |
 | 6. Review | Ready for builder review | Review findings, accepted fixes, remaining risks and decisions |
-| 7. Deploy | Pending | Deployment configuration, smoke checks, demo URL or recording |
+| 7. Deploy | Local release candidate | Deployment configuration, smoke checks, demo URL or recording |
 | 8. Operate and reflect | Pending | Operational checks, user feedback, measured outcomes, retrospective |
 
 ## Codex session log
