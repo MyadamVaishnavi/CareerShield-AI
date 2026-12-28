@@ -1,5 +1,9 @@
 # CareerShield AI · Codex Evidence Pack
 
+## Revised user validation · Local evaluation
+
+The builder approved Improvement 03 after functional verification and visual review and reported being the only available human user. Codex documented earlier manual reports and approval as developer-led UAT and conducted five fictional persona scenarios in a separate production-profile Edge process. The scenario harness verified exact form submission, privacy text and field association, visible evidence and next steps, unresolved verification, and the assessed and unassessed summaries. All five scripted checks passed. Browser requests stayed local and the temporary profile was removed. The five-participant external objective, including the original comprehension and timing targets, remains deferred. No external sessions, satisfaction data or new human feedback were collected. Exact visible Codex model and reasoning-effort settings were unavailable. [User validation report](USER-VALIDATION-REPORT.md)
+
 ## Improvement 03 · Professional intake and report design
 
 The builder approved the UI cycle after the independent Improvement 02 verification. Codex captured the baseline intake, reviewed historical reports and implemented a Thymeleaf-only presentation model with severity ordering, counts, rule-specific action links and shared excerpts. Exact visible Codex model and reasoning effort were unavailable. Visual review found a skip-link capture issue and the final test confirmed the CSS correction. The final local build passed 144 Maven tests, native Edge and production smoke, seven responsive widths, an independent accessibility-tree and script-free form check, privacy/security checks and frozen comparison. Both remote features stayed disabled and archive hashes were preserved. [Verification and screenshots](UI-UX-IMPROVEMENT-REPORT.md)

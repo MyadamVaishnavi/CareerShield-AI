@@ -1,5 +1,9 @@
 # CareerShield AI · Stage 5 test report
 
+## Revised user validation · Developer-led and fictional scenarios
+
+The developer's previous manual testing and approval of the Improvement 03 visual review are recorded as developer-led UAT. The developer was the only available human user. An isolated Edge run verified five fictional usability scenarios covering fees, sensitive data, a legitimate scheduling control, a claimed official-domain mismatch and metadata-only intake. Privacy guidance, rule evidence and actions, unresolved verification and the distinction between an assessed message and an unassessed report were observed. The original five-person external requirement and comprehension and timing targets are deferred. No external participants were tested. [User validation report](USER-VALIDATION-REPORT.md)
+
 ## Improvement 03 · UI and accessibility regression
 
 Final Maven clean verification passed 144 tests. Native Edge and production smoke passed. All seven UAT results matched the REST report. The optional service, ordinary deadline and metadata-only cases passed. Intake and report layouts were checked at seven widths, and the shared UAT-008 excerpt remained associated with both findings. The frozen V1–V5 results matched Improvement 02 at the case, metric and gate levels. See [UI/UX report](UI-UX-IMPROVEMENT-REPORT.md) for actual commands, screenshots, accessibility scope and limitations.
@@ -126,7 +130,7 @@ node scripts/ui-smoke.mjs
 
 Stage 5 evidence is ready for review. Remaining gates include the broader detection coverage above, five real participant sessions, authorized employer-source reuse and the original two-day live employer gate, hosted-model approval, and deployment-specific privacy/security verification. Hosted AI and automated employer verification remain disabled. No public release was attempted.
 
-## User acceptance checklist · pending
+## User acceptance checklist · Deferred external objective
 
 Recruit five consenting India-based freshers or IT professionals with up to five years of experience. Use pseudonymous IDs U01–U05 and fictional content only. Explain that one example uses simulated source evidence. Do not ask participants to provide their own messages or personal data.
 
@@ -140,4 +144,4 @@ Recruit five consenting India-based freshers or IT professionals with up to five
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | U01–U05 | Pending | Pending | Pending | Pending | Pending | Pending | Pending |
 
-Acceptance targets: at least four of five participants distinguish an opening match from recruiter authorization. Target a 30% lower median time to the official next step while preserving accuracy. Record missing or incomplete attempts, participant count and task order before calculating outcomes. No participants, times or feedback have been observed.
+Acceptance targets: at least four of five participants distinguish an opening match from recruiter authorization. Target a 30% lower median time to the official next step while preserving accuracy. Record missing or incomplete attempts, participant count and task order before calculating outcomes. No external participants, timings or feedback have been recorded for this objective.
