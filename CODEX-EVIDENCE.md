@@ -1,5 +1,13 @@
 # CareerShield AI · Codex Evidence Pack
 
+## Manual Testing Improvement 01 · Approved local correction
+
+The builder approved correcting the metadata-only report wording and adding regressions, preserving baseline `b6d4d2f` and all milestones and archived releases. Exact visible Codex model and reasoning-effort settings were unavailable. Codex traced the exact fictional message through the verified JAR, local process, REST and native Edge form. The original all-clear could not be reproduced. The headline was reproducible on a control with no message because the Thymeleaf predicate did not distinguish absence of findings from `MESSAGE_NOT_PROVIDED`.
+
+The fix is confined to `home.html`. Extended `VerificationWorkflowTest` and `ui-smoke.mjs` with the same fictional fixture, presence and absence of Accenture, metadata-only inputs and benign controls. Maven clean verification passed with 131 tests. Native Edge, production smoke and security checks passed. Replayed all four frozen datasets on the baseline and new builds and compared fixture hashes, rows, categories and acceptance gates. All matched across builds. The exact all-clear observation remains unresolved, and the isolated spelled-out offer expiry remains a known pressure-rule limitation. [Test report and screenshots](TEST-REPORT.md#manual-testing-improvement-01--report-assessment-state)
+
+Commands included `mvnw.cmd --offline --batch-mode --no-transfer-progress clean verify`, `node scripts/ui-smoke.mjs`, `node scripts/release-smoke.mjs`, `node scripts/evaluate.mjs stage5-frozen-v1.tsv stage5-frozen-v2.tsv stage6-frozen-v3.tsv stage7-frozen-v4.tsv`, and `pwsh -NoProfile -File scripts/security-check.ps1`. Scoped diagnostic copies under ignored build output verified the archived JAR and compared both replay outputs. Stage 7 archived JAR and ZIP and the Stage 8 candidate ZIP checksums were checked. Hosted AI and automated employer verification remained disabled. Deployment and publication remain pending.
+
 ## Local lifecycle closeout · Builder approved
 
 The builder approved Stage 8 and closed all eight provisional stages locally. Stage 8 evidence remains at `4bac37c` and `milestone-automation`. The Stage 7 release and earlier milestones are preserved. The lifecycle names are provisional. Local completion records the engineering work and its evidence. Public deployment and competition submission remain pending.

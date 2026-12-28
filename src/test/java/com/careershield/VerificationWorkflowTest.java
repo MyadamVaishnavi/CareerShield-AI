@@ -1,19 +1,27 @@
 package com.careershield;
 
+import com.careershield.risk.RiskFinding;
+import com.careershield.risk.RiskInput;
+import com.careershield.risk.RuleBasedRiskEngine;
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.net.InetSocketAddress;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -28,8 +36,78 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @ExtendWith(OutputCaptureExtension.class)
 class VerificationWorkflowTest {
 
+    private static final String NO_INDICATORS = "No suspicious indicators were detected by the supported rules.";
+    private static final String NOT_ASSESSED =
+            "No recruitment message was assessed. Paste the recruitment message to check for suspicious indicators.";
+
     @Autowired
     private MockMvc mvc;
+
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void exactManualReportKeepsAllFindingsAndOpeningIndependence(boolean includeEmployer) throws Exception {
+        String message = new ClassPathResource("manual-uat-01.txt").getContentAsString(StandardCharsets.UTF_8).stripTrailing();
+        String employer = includeEmployer ? "Accenture" : "";
+        String openingCode = includeEmployer ? "GUIDED_VERIFICATION_REQUIRED" : "EMPLOYER_REQUIRED";
+        var findings = new RuleBasedRiskEngine().evaluate(
+                new RiskInput(message, null, null, includeEmployer ? Set.of("accenture.com") : Set.of()));
+        assertThat(findings).extracting(RiskFinding::ruleId)
+                .containsExactlyInAnyOrder("PAY-001", "DATA-002", "PRESS-001");
+        assertThat(findings).filteredOn(finding -> finding.ruleId().equals("DATA-002")).singleElement()
+                .satisfies(finding -> assertThat(finding.evidence()).extracting(RiskFinding.Evidence::text)
+                        .anySatisfy(text -> assertThat(text).contains("Aadhaar", "bank account details")));
+        assertThat(findings).filteredOn(finding -> finding.ruleId().equals("PRESS-001")).singleElement()
+                .satisfies(finding -> assertThat(finding.evidence()).extracting(RiskFinding.Evidence::text)
+                        .anySatisfy(text -> assertThat(text).contains("pay", "today")));
+
+        mvc.perform(post("/api/v1/checks").contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"source":"NAUKRI","employer":"%s","messageText":"%s"}
+                                """.formatted(employer, message)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.checks[0].state").value("UNRESOLVED"))
+                .andExpect(jsonPath("$.checks[0].code").value(openingCode))
+                .andExpect(jsonPath("$.checks[1].state").value("UNRESOLVED"))
+                .andExpect(jsonPath("$.checks[2].indicators[0].ruleId").value("PAY-001"))
+                .andExpect(jsonPath("$.checks[4].indicators[0].ruleId").value("PRESS-001"))
+                .andExpect(jsonPath("$.checks[4].indicators[0].evidence[0].text", containsString("today")))
+                .andExpect(jsonPath("$.checks[4].indicators[1].ruleId").value("DATA-002"))
+                .andExpect(jsonPath("$.checks[4].indicators[1].evidence[0].text", containsString("Aadhaar")))
+                .andExpect(jsonPath("$.checks[4].indicators[1].evidence[0].text", containsString("bank account details")));
+
+        mvc.perform(post("/checks").contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                        .content("source=NAUKRI&employer=" + employer + "&messageText="
+                                + URLEncoder.encode(message, StandardCharsets.UTF_8)))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("PAY-001")))
+                .andExpect(content().string(containsString("DATA-002")))
+                .andExpect(content().string(containsString("PRESS-001")))
+                .andExpect(content().string(containsString("Recruiter authorization has not been corroborated")))
+                .andExpect(content().string(containsString(includeEmployer
+                        ? "CareerShield has not confirmed this opening" : "The opening has not been checked")))
+                .andExpect(content().string(not(containsString(NO_INDICATORS))));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"employer=Accenture", "jobUrl=https%3A%2F%2Fexample.org%2Fcareers",
+            "requisitionId=EX-123", "employer=Accenture&messageText=", "employer=Accenture&messageText=%20%20%09"})
+    void metadataOnlyNeverImpliesMessageAssessment(String form) throws Exception {
+        mvc.perform(post("/checks").contentType(MediaType.APPLICATION_FORM_URLENCODED).content(form))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString(NOT_ASSESSED)))
+                .andExpect(content().string(not(containsString(NO_INDICATORS))))
+                .andExpect(content().string(containsString("Recruiter authorization has not been corroborated")));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"There is no fee for this interview.", "Please submit your application by Friday at 5 PM."})
+    void assessedOrdinaryMessagesRetainNoIndicatorsSummary(String message) throws Exception {
+        mvc.perform(post("/checks").contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                        .content("messageText=" + URLEncoder.encode(message, StandardCharsets.UTF_8)))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString(NO_INDICATORS)))
+                .andExpect(content().string(not(containsString(NOT_ASSESSED))));
+    }
 
     @ParameterizedTest
     @CsvSource(delimiter = '|', textBlock = """

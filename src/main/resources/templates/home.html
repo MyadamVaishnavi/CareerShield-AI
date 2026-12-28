@@ -155,9 +155,12 @@
                     </div>
                 </section>
             </div>
-            <section class="panel findings" aria-labelledby="findings-heading">
+            <section class="panel findings" aria-labelledby="findings-heading"
+                     th:with="messageNotAssessed=${!report.checks.?[code == 'MESSAGE_NOT_PROVIDED'].isEmpty()},
+                              hasIndicators=${!report.checks.?[state.name() == 'SUSPICIOUS_INDICATOR'].isEmpty()}">
                 <h3 id="findings-heading">Suspicious indicators</h3>
-                <p th:if="${report.checks.?[state.name() == 'SUSPICIOUS_INDICATOR'].isEmpty()}">No suspicious indicators were detected by the supported rules. Verify the opportunity through an official source before acting.</p>
+                <p th:if="${messageNotAssessed}">No recruitment message was assessed. Paste the recruitment message to check for suspicious indicators.</p>
+                <p th:if="${!messageNotAssessed and !hasIndicators}">No suspicious indicators were detected by the supported rules. Verify the opportunity through an official source before acting.</p>
                 <th:block th:each="check : ${report.checks}">
                     <article class="finding" th:each="finding : ${check.indicators}">
                         <div class="finding-meta"><span class="severity" th:classappend="${finding.severity.name().toLowerCase()}" th:text="${finding.severity}"></span>

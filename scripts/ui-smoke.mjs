@@ -10,7 +10,8 @@ const proof = path.join(root, "target", "browser-evidence");
 fs.mkdirSync(proof, { recursive: true });
 const java = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, "bin", "java.exe") : "java";
 const edgePath = process.env.CAREERSHIELD_EDGE_PATH ?? "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
-const app = spawn(java, ["-jar", "target/careershield-ai-0.1.0-SNAPSHOT.jar", "--server.address=127.0.0.1", "--server.port=0"], { windowsHide: true });
+const app = spawn(java, ["-jar", "target/careershield-ai-0.1.0-SNAPSHOT.jar", "--server.address=127.0.0.1",
+    "--server.port=0", "--careershield.checks-per-minute=40"], { windowsHide: true });
 let appLog = "";
 app.stdout.on("data", data => appLog += data);
 app.stderr.on("data", data => appLog += data);
@@ -120,6 +121,43 @@ try {
     const size = await evalPage("({width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth})");
     assert.deepEqual(size, { width: 360, scroll: 360 });
     await screenshot("ui-mobile.png", true);
+    await setViewport(1280, 900, false);
+    const exact = fs.readFileSync("src/test/resources/manual-uat-01.txt", "utf8").trimEnd();
+    const noIndicators = "No suspicious indicators were detected by the supported rules.";
+    const notAssessed = "No recruitment message was assessed. Paste the recruitment message to check for suspicious indicators.";
+    const manualCases = [
+        { fields: { messageText: exact, employer: "Accenture" }, proof: "manual-uat-01-indicators.png", risk: true },
+        { fields: { messageText: exact }, risk: true },
+        { fields: { employer: "Accenture" }, proof: "manual-uat-01-not-assessed.png" },
+        { fields: { jobUrl: "https://example.org/careers" } },
+        { fields: { requisitionId: "EX-123" } },
+        { fields: { employer: "Accenture", messageText: "  \t  " } },
+        { fields: { messageText: "There is no fee for this interview." }, assessed: true, proof: "manual-uat-01-no-indicators.png" },
+        { fields: { messageText: "Please submit your application by Friday at 5 PM." }, assessed: true }
+    ];
+    for (const {fields, proof, risk, assessed} of manualCases) {
+        await send("Page.navigate", { url: origin + "/" });
+        await until(() => evalPage("document.readyState === 'complete' && !!document.querySelector('#messageText') && !document.querySelector('#report')"), "manual case landing");
+        await evalPage(`(() => {
+            const fields = ${JSON.stringify({source: "NAUKRI", ...fields})};
+            for (const [id, value] of Object.entries(fields)) document.getElementById(id).value = value;
+            document.querySelector('button[type=submit]').click();
+        })()`);
+        await until(() => evalPage("document.readyState === 'complete' && !!document.querySelector('#report')"), "manual case report");
+        const report = await evalPage("document.querySelector('#report').innerText");
+        assert.ok(report.includes("Recruiter authorization has not been corroborated"), report);
+        assert.equal(report.includes(noIndicators), Boolean(assessed), report);
+        assert.equal(report.includes(notAssessed), !assessed && !risk, report);
+        if (risk) {
+            for (const expected of ["PAY-001", "DATA-002", "PRESS-001", "Aadhaar", "bank account details",
+                fields.employer ? "CareerShield has not confirmed this opening" : "The opening has not been checked"]) {
+                assert.ok(report.includes(expected), report);
+            }
+            assert.ok(await evalPage('Array.from(document.querySelectorAll(".finding")).some(item => item.innerText.includes("PRESS-001") && item.innerText.includes("today"))'));
+        }
+        if (proof) await screenshot(proof, true);
+    }
+    console.log("Manual UAT: exact message with and without employer, metadata-only controls, fee-free interview and ordinary deadline passed.");
     assert.ok(pageRequests.every(url => url.startsWith(origin + "/") || url === "about:blank" || url.startsWith("data:image/")), pageRequests.join("\n"));
     for (const width of [768, 1280, 1920]) {
         await setViewport(width, 900, false);

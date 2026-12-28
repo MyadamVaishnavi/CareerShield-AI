@@ -1,5 +1,24 @@
 # CareerShield AI · Stage 5 test report
 
+## Manual Testing Improvement 01 · Report assessment state
+
+During manual UAT, the builder observed the no-indicators summary after entering a fictional Naukri message containing a mandatory refundable interview fee, an Aadhaar and bank-account request, and time pressure. The exact input did not reproduce the all-clear in the engine, REST or browser on the checksum-verified baseline JAR or in the existing local application on port 8080. The original browser request was unavailable. A metadata-only submission did reproduce the same summary alongside `MESSAGE_NOT_PROVIDED`.
+
+The Thymeleaf findings panel previously used the absence of a suspicious check as the sole condition for the no-indicators summary. The panel now uses the existing `MESSAGE_NOT_PROVIDED` code to label an unassessed message. With an assessed message, the no-indicators summary appears only if the report has no suspicious indicators. Employer guidance and unresolved opening and recruiter states remain independent. Detection rules and report mapping were unchanged.
+
+The shared fictional fixture runs through the engine, REST, MVC report and native browser form with and without Accenture. The checks assert `PAY-001`, `DATA-002` with Aadhaar and bank account evidence, and `PRESS-001` on the payment due today. Opening and recruiter authorization remain unresolved. Controls cover employer-only, job URL-only, requisition-only, blank and whitespace-only messages with valid metadata, a fee-free interview and an ordinary application deadline.
+
+| Verification | Observed result |
+| --- | --- |
+| Maven clean verify | 131 passed, zero failures, errors or skips on Java 17. |
+| Edge native form | Both exact-message variants, metadata-only variants and benign controls passed. Widths 360, 768, 1280 and 1920 px, local-only requests, keyboard checks and temporary profile cleanup also passed. |
+| Privacy and security | Existing HTML escaping, no-store, log privacy, outbound destination, disabled-integration and consent tests passed. Production JAR smoke passed. Gitleaks, configuration and sensitive file checks passed. OSV returned HTTP 200 with zero matches across 46 runtime Maven coordinates. |
+| Frozen regression | Ran V1 through V4 against both the protected Stage 8 JAR and the newly built JAR. Fixture hashes, per-case labels and rule IDs, category metrics and gates matched across builds. Exact label sets were 71/72, 63/64, 64/64 and 16/24 respectively. These are today’s replays on two builds with the same detection rules. The historical Stage 5 measurements are preserved below. |
+
+[Indicators detected](evidence/manual-uat-01/manual-uat-01-indicators.png) · [Assessed with no indicators](evidence/manual-uat-01/manual-uat-01-no-indicators.png) · [Message not assessed](evidence/manual-uat-01/manual-uat-01-not-assessed.png)
+
+The isolated sentence “This offer expires in two hours” did not trigger pressure independently. The full fixture triggered pressure from the payment due today. Paid-access, urgency and misleading-promise limitations are unchanged and remain separate detection work. The rendering fix does not establish what caused the original screenshot outcome.
+
 ## Objectives and method
 
 Evaluate the delivered rules-only MVP, guided employer checks and consent-gated AI boundary against the approved Stage 1 acceptance gates. Review the [design](CAREERSHIELD-DESIGN.md), preserve Stage 4 at `bd6e8cc`, and distinguish local behavior, synthetic classification results and real-user evidence.
