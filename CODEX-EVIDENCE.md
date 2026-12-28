@@ -1,5 +1,16 @@
 # CareerShield AI · Codex Evidence Pack
 
+## Local lifecycle closeout · Builder approved
+
+The builder approved Stage 8 and closed all eight provisional stages locally. Stage 8 evidence remains at `4bac37c` and `milestone-automation`. The Stage 7 release and earlier milestones are preserved. The lifecycle names are provisional. Local completion records the engineering work and its evidence. Public deployment and competition submission remain pending.
+
+**Baseline candidate:** The verified Stage 8 ZIP remains in `target/automation/release-290f5a273f024009a2569eab6e9f7276/`. Keep [its checksum](evidence/stage8/careershield-ai-stage8-candidate.zip.sha256) and [verification manifest](evidence/stage8/release-verification.json) with the bundle. Hosted AI and automated employer verification remain disabled.
+
+**Open acceptance and release gates:** Complete real-user validation and broader independent detection coverage. Preserve the V4 limitations of 4/7 paid-access, 1/5 pressure and 3/4 misleading promise cases. Automated employer verification still requires documented metadata reuse permission and the original verification gate across two real days. Hosted AI remains subject to provider, retention, privacy and cost approval. Docker runtime and image scanning, remote CI, and hosted TLS, rate limiting, privacy and ingress checks remain pending. Repository identity metadata review and explicit publication and deployment approval remain outstanding. Final competition requirements and submission status remain unconfirmed.
+
+Development is paused at the builder's instruction. Future marketplace features remain documented in [FUTURE-SCOPE.md](FUTURE-SCOPE.md).
+
+
 ## Stage 8 · Automate · Locally verified candidate
 
 **Builder decision and Codex session 019:** The builder approved Stage 7 and tasked Codex with reproducible CI, security verification, browser smoke, frozen evaluations, deployment preparation and evidence packaging. Exact visible model and reasoning-effort settings were unavailable. Reused the existing Maven, browser and rule evaluation paths to keep the automation consistent with the tested product. No detection or marketplace features changed.
@@ -515,14 +526,14 @@ The labels below are a provisional working sequence. Align them to the challenge
 
 | Stage | Status | Evidence planned |
 | --- | --- | --- |
-| 1. Understand | Approved | Problem, discovery inputs, competitor sources, approved requirements and decisions |
-| 2. Plan | Approved | Prioritized backlog, schedule, dependencies, release gates and capacity adjustment |
-| 3. Design | Approved | Architecture, data flows, threat model, decision records, AI boundaries and traceability |
-| 4. Build | Project Foundation | Prompt references, reviewed changes, commit references, feature demo |
-| 5. Test | Ready for builder review | Frozen evaluations, regression results, dependency and privacy checks, performance, and pending real-user checklist |
-| 6. Review | Ready for builder review | Review findings, accepted fixes, remaining risks and decisions |
-| 7. Deploy | Local release candidate | Deployment configuration, smoke checks, demo URL or recording |
-| 8. Operate and reflect | Pending | Operational checks, user feedback, measured outcomes, retrospective |
+| 1. Understand | Locally completed | Problem, discovery inputs, competitor sources, approved requirements and decisions |
+| 2. Plan | Locally completed | Prioritized backlog, schedule, dependencies, release gates and capacity adjustment |
+| 3. Design | Locally completed | Architecture, data flows, threat model, decision records, AI boundaries and traceability |
+| 4. Build | Locally completed | Prompt references, reviewed changes, commit references, feature demo |
+| 5. Test | Locally completed | Frozen evaluations, regression results, dependency and privacy checks, performance, and pending real-user checklist |
+| 6. Review | Locally completed | Review findings, accepted fixes, remaining risks and decisions |
+| 7. Deploy | Locally completed | Deployment configuration, smoke checks, demo URL or recording |
+| 8. Automate | Locally completed | Local automation, verification manifest, frozen replay and pending remote gates |
 
 ## Codex session log
 
